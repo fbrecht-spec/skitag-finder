@@ -1,0 +1,19 @@
+name: Diagnose
+on: workflow_dispatch
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'P'
+          import daten, collections, datetime as dt
+          f = daten.Abruf()
+          areas = daten.gebiete(f)
+          c = collections.Counter()
+          for g in areas[:40]:
+              r = daten.parse_detail(f(daten.detail_url(g), 1, 'Snowcard') if callable(f) else f.holen(daten.detail_url(g), 1, 'Snowcard'))
+              c[(r['stand'], r['status'])] += 1
+          print(dt.date.today(), dt.datetime.now())
+          for k, v in sorted(c.items(), key=str): print(k, v)
+          P
