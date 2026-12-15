@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / 'cache'
 ORTE = ROOT / 'orte.json'
 VERLAUF = ROOT / 'verlauf.json'
+BERICHTE = ROOT / 'berichte.json'  # neuester bekannter Bericht je Gebiet
 CONFIG = json.loads((ROOT / 'config.json').read_text(encoding='utf-8'))
 if (ROOT / 'config.lokal.json').exists():  # persönliche Werte, nicht im Repository
     CONFIG.update(json.loads((ROOT / 'config.lokal.json').read_text(encoding='utf-8')))
@@ -231,6 +232,26 @@ def saeubern(r, heute):
     return r
 
 
+def neueste(bekannt, geholt):
+    """Je Gebiet der neuere Bericht. Die Snowcard fällt manchmal auf einen alten Stand zurück, der zählt dann nicht."""
+    def alter(r):
+        return (r['stand'] or '', r['zeit'] or '')
+    out = {i: dict(r, behalten=False) for i, r in geholt.items()}
+    for i, r in bekannt.items():
+        if i not in out or alter(out[i]) < alter(r):
+            out[i] = dict(r, behalten=True)
+    return out
+
+
+def berichte_merken(geholt):
+    bekannt = json.loads(BERICHTE.read_text(encoding='utf-8')) if BERICHTE.exists() else {}
+    out = neueste(bekannt, geholt)
+    tmp = BERICHTE.with_suffix('.tmp')
+    tmp.write_text(json.dumps(out, ensure_ascii=False, indent=0, sort_keys=True), encoding='utf-8')
+    tmp.replace(BERICHTE)
+    return out
+
+
 def veraltet_hinweis(reports):
     """Warnung, wenn viele Berichte älter als 3 Tage sind (sie werden nicht gewertet), sonst None."""
     alt = sum(not r['aktuell'] for r in reports.values())
@@ -266,7 +287,8 @@ def zusammenfassen(areas, reports, places, route):
 def schneeverlauf(resorts, heute):
     """Merkt sich die gemeldete Schneehöhe je Tag und ergänzt die Änderung zum letzten früheren Tag (max. 3 Tage)."""
     log = json.loads(VERLAUF.read_text(encoding='utf-8')) if VERLAUF.exists() else {}
-    log[heute] = {g['id']: g['bericht']['schnee_max'] for g in resorts if g['bericht'] and g['bericht']['schnee_max']}
+    log[heute] = {g['id']: g['bericht']['schnee_max'] for g in resorts
+                  if g['bericht'] and g['bericht']['schnee_max'] and not g['bericht'].get('behalten')}
     earlier = [d for d in sorted(log) if d < heute and (dt.date.fromisoformat(heute) - dt.date.fromisoformat(d)).days <= 3]
     for g in resorts:
         old = log[earlier[-1]].get(g['id']) if earlier else None
@@ -300,7 +322,12 @@ def laden():
     for g, r in zip(areas, raw):
         if r and g['id'] == '2911':  # Gerlosstein zeigt die Zahlen der ganzen Zillertal Arena
             r.update(lifte_offen=None, lifte=None, km_offen=None, km=None)
-    reports = {g['id']: saeubern(r, heute) for g, r in zip(areas, raw) if r}
+    geholt = {g['id']: r for g, r in zip(areas, raw) if r}
+    roh = safe('Gemerkte Berichte', lambda: berichte_merken(geholt)) or geholt
+    reports = {g['id']: saeubern(roh[g['id']], heute) for g in areas if g['id'] in roh}
+    behalten = sum(r['aktuell'] and r.get('behalten', False) for r in reports.values())
+    if behalten > len(reports) * .1:
+        warn.append(f'Die Snowcard zeigt gerade ältere Werte als zuvor. Für {behalten} Einträge gilt der letzte neuere Bericht.')
     if veraltet_hinweis(reports):
         warn.append(veraltet_hinweis(reports))
     resorts = zusammenfassen(areas, reports, places, route.result())

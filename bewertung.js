@@ -80,7 +80,9 @@
         schneehoehe: r.schnee_max ? clamp(r.schnee_max / 120) : .5,
         neuschnee: clamp(neu / 30) * (1 - clamp(w.regen / 5)),
       };
-      const hinweise = [], tal = g.wetter_tal[datum];
+      const hinweise = [];
+      if (r.behalten) hinweise.push(`Lifte, Pisten und Schnee vom ${r.stand.slice(8)}.${r.stand.slice(5, 7)}., neuere Werte fehlen`);
+      const tal = g.wetter_tal[datum];
       if (w.boeen >= 60) hinweise.push('Sturmböen: obere Lifte können stehen');
       if (w.regen >= 1) hinweise.push('Regen bis auf den Berg möglich');
       if (tal && tal.tmittel < w.tmittel) hinweise.push('Oben wärmer als im Tal: im Tal ist Nebel möglich');

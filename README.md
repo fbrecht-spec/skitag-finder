@@ -10,6 +10,7 @@ Start: Doppelklick auf `Start.command` (oder `python3 app.py`), dann http://127.
 - `bauen.py`  erzeugt die Seite zum Veröffentlichen (`python3 bauen.py site`)
 - `.github/workflows/`  Zeitplan: holt alle 30 Minuten Daten und veröffentlicht über GitHub Pages
 - `index.html`  Oberfläche mit Panorama, Wettersymbolen und Karte (alles eingebettet, keine fremden Skripte)
+- `berichte.json`  neuester bekannter Bericht je Gebiet (entsteht von selbst), ältere Werte der Snowcard ersetzen ihn nicht
 - `config.json`  Verkehrszuschläge (pauschale Schätzung), bayerische Ferien bis Ostern 2027, Startort München
 - `config.lokal.json`  dein echter Startort, nur lokal (steht in `.gitignore`)
 - `orte.json`  je Gebiet: Anfahrtsziel `punkt` [lon, lat], Berg- und Talpunkt [lon, lat, Höhe]

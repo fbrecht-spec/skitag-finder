@@ -58,6 +58,18 @@ class Berichte(unittest.TestCase):
         self.assertIn(daten.parse_detail('Letzte Aktualisierung: 29.02., 10:00 Uhr')['stand'] or '', ('', '2024-02-29', '2028-02-29'))
 
 
+class Neueste(unittest.TestCase):
+    def test_alter_stand_ersetzt_keinen_neueren(self):
+        def r(stand, zeit='08:00', lifte=1):
+            return dict(stand=stand, zeit=zeit, lifte_offen=lifte)
+        bekannt = dict(a=r('2026-12-14', lifte=9), b=r('2026-12-14'), c=r('2026-12-14'), d=r('2026-12-14'), weg=r('2026-12-14'))
+        geholt = dict(a=r('2026-12-03'), b=r('2026-12-15', lifte=5), c=r('2026-12-14', lifte=7), d=r(None, None), neu=r('2026-12-01'))
+        x = daten.neueste(bekannt, geholt)
+        self.assertEqual({i: v['behalten'] for i, v in x.items()},
+                         dict(a=True, b=False, c=False, d=True, weg=True, neu=False))
+        self.assertEqual((x['a']['lifte_offen'], x['b']['lifte_offen'], x['c']['lifte_offen']), (9, 5, 7))
+
+
 class Veraltet(unittest.TestCase):
     def test_warnung_erst_ab_einem_viertel(self):
         neu, alt = dict(aktuell=True), dict(aktuell=False)

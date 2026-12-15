@@ -28,11 +28,12 @@ jobs:
           python3 -m unittest
           node --test
 
-      # Schneeverlauf und Fahrzeiten bleiben zwischen den Läufen erhalten
+      # Schneeverlauf, neueste Berichte und Fahrzeiten bleiben zwischen den Läufen erhalten
       - uses: actions/cache@v4
         with:
           path: |
             verlauf.json
+            berichte.json
             cache/lang
           key: verlauf-${{ github.run_id }}
           restore-keys: verlauf-

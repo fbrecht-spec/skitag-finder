@@ -27,6 +27,12 @@ test('unbekannte Schneehöhe zählt neutral und warnt', () => {
   assert.ok(t.hinweise.some(h => h.includes('Schneehöhe')));
 });
 
+test('gemerkter Bericht wird mit Datum gekennzeichnet', () => {
+  const h = b => liste([gebiet('a', b)]).treffer[0].hinweise.join();
+  assert.match(h({ behalten: true, stand: '2026-12-14' }), /vom 14\.12\./);
+  assert.doesNotMatch(h({ behalten: false, stand: '2026-12-14' }), /vom 14/);
+});
+
 test('Wetterpunkte: Sonne gut, Sturm und Extremtemperaturen schlecht', () => {
   const w = wetter(), p = B.wetterpunkte;
   assert.ok(p({ ...w, sonne: 1 }) > p(w));
