@@ -231,6 +231,13 @@ def saeubern(r, heute):
     return r
 
 
+def veraltet_hinweis(reports):
+    """Warnung, wenn viele Berichte älter als 3 Tage sind (sie werden nicht gewertet), sonst None."""
+    alt = sum(not r['aktuell'] for r in reports.values())
+    if reports and alt > len(reports) * .25:
+        return f'{alt} von {len(reports)} Snowcard-Berichten sind älter als 3 Tage. Diese Gebiete werden nicht gewertet.'
+
+
 def zusammenfassen(areas, reports, places, route):
     """Ein Eintrag je Skigebiet. Im Verbund zählt der vollständigste aktuelle Bericht, der nächste Einstieg zuerst."""
     group = {i: name for name, ids in VERBUND.items() for i in ids}
@@ -294,6 +301,8 @@ def laden():
         if r and g['id'] == '2911':  # Gerlosstein zeigt die Zahlen der ganzen Zillertal Arena
             r.update(lifte_offen=None, lifte=None, km_offen=None, km=None)
     reports = {g['id']: saeubern(r, heute) for g, r in zip(areas, raw) if r}
+    if veraltet_hinweis(reports):
+        warn.append(veraltet_hinweis(reports))
     resorts = zusammenfassen(areas, reports, places, route.result())
     points = {(g['id'], k): g[k] for g in resorts for k in ('berg', 'tal') if g[k]}
     weather = safe('Wetter', lambda: wetter(fetch, points))

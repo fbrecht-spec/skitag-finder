@@ -58,6 +58,15 @@ class Berichte(unittest.TestCase):
         self.assertIn(daten.parse_detail('Letzte Aktualisierung: 29.02., 10:00 Uhr')['stand'] or '', ('', '2024-02-29', '2028-02-29'))
 
 
+class Veraltet(unittest.TestCase):
+    def test_warnung_erst_ab_einem_viertel(self):
+        neu, alt = dict(aktuell=True), dict(aktuell=False)
+        self.assertIsNone(daten.veraltet_hinweis({}))
+        self.assertIsNone(daten.veraltet_hinweis({i: neu for i in range(3)} | {9: alt}))  # 1 von 4 = genau ein Viertel
+        text = daten.veraltet_hinweis({i: neu for i in range(2)} | {8: alt, 9: alt})
+        self.assertIn('2 von 4 Snowcard-Berichten', text)
+
+
 class Verbund(unittest.TestCase):
     def test_ein_eintrag_naechster_einstieg_bester_bericht(self):
         areas = [dict(id=i, name=n, path='/x_' + i, lat=47, lon=11) for i, n in (('60', 'Söll - SkiWelt'), ('62', 'Scheffau - SkiWelt'))]
