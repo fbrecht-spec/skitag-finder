@@ -254,7 +254,7 @@ const bald = () => { merken(); rechnen(); };
 function karte(t) {
   const r = t.bericht, w = t.wetter, e = t.einstiege[0], fav = ein.fav.includes(t.id), f = daten.tag.faktor;
   const diff = t.schnee_diff && t.schnee_diff.cm ? `${t.schnee_diff.cm > 0 ? '+' : '−'}${de(Math.abs(t.schnee_diff.cm))} cm seit ${tagText(t.schnee_diff.seit, { weekday: 'short' })}, ` : '';
-  const route = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(daten.start)}&destination=${e.ziel[1]},${e.ziel[0]}`;
+  const route = `https://www.google.com/maps/dir/?api=1&destination=${e.ziel[1]},${e.ziel[0]}`;
   return `<article class="card ${stufe(t.punkte)}" data-id="${esc(t.id)}">
   <div class="kopf">${ring(t.punkte, t.id)}<div><h3>${t.rang}. ${esc(t.name)}</h3>
     <div class="muted">${t.einstiege.length > 1 ? `Einstieg ${esc(e.name)}, ` : ''}${de(w.sonne * 100)} % Sonne, ${de(w.tmin)} bis ${de(w.tmax)} °C, Böen ${de(w.boeen)} km/h</div></div>
