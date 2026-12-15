@@ -1,0 +1,7 @@
+cache/
+site/
+__pycache__/
+verlauf.json
+config.lokal.json
+.DS_Store
+.claude/

@@ -1,0 +1,28 @@
+{
+ "start": [
+  11.5755,
+  48.1374
+ ],
+ "start_name": "München",
+ "_verkehr": "Pauschale Schätzung, kein Messwert. Faktor auf die Fahrzeit ohne Verkehr; der höchste zutreffende gilt.",
+ "verkehr": {
+  "samstag": 1.25,
+  "sonntag": 1.15,
+  "ferien": 1.2
+ },
+ "_ferien": "Bayern, Quelle openholidaysapi.org, abgerufen 15.12.2026",
+ "ferien": [
+  [
+   "2026-12-24",
+   "2027-01-08"
+  ],
+  [
+   "2027-02-08",
+   "2027-02-12"
+  ],
+  [
+   "2027-03-22",
+   "2027-04-02"
+  ]
+ ]
+}

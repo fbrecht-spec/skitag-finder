@@ -1,0 +1,58 @@
+name: Daten aktualisieren und Seite veröffentlichen
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'   # alle 30 Minuten (GitHub kann um einige Minuten verzögern)
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tests
+        run: |
+          python3 -m unittest
+          node --test
+
+      # Schneeverlauf und Fahrzeiten bleiben zwischen den Läufen erhalten
+      - uses: actions/cache@v4
+        with:
+          path: |
+            verlauf.json
+            cache/lang
+          key: verlauf-${{ github.run_id }}
+          restore-keys: verlauf-
+
+      - name: Daten holen und Seite bauen
+        env:
+          SKITAG_START: ${{ secrets.SKITAG_START }}
+          SKITAG_START_NAME: ${{ secrets.SKITAG_START_NAME }}
+        run: python3 bauen.py site
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  veroeffentlichen:
+    needs: bauen
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.seite.outputs.page_url }}
+    steps:
+      - id: seite
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skitag-Finder</title>
+<meta name="theme-color" content="#0b63b0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Skitag">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="bewertung.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:#e9f1f8;--card:#fff;--feld:#f2f7fb;--text:#0f2438;--muted:#4c6478;--line:#d3e0eb;--accent:#0b63b0;--on:#fff;--soft:#dcebf9;
+--top:#0b7a45;--gut:#0b63b0;--ok:#ad5207;--mau:#a8324a;--gruen:#d8f2e3;--gruentext:#075a32;--gelb:#ffecc7;--gelbtext:#7a4300;
+--wolke:#a9bccd;--tropfen:#1e7fd0;--flocke:#3f9fe0;--sonne:#ffac1c;--land:#cfe2f1;--schatten:0 1px 2px #0f24380f,0 8px 24px #0f24381a;--zahl:ui-rounded,"SF Pro Rounded",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1722;--card:#152534;--feld:#1c3042;--text:#eaf3fb;--muted:#a3b9cc;--line:#294055;--accent:#78bdff;--on:#08192a;--soft:#1d3d5b;
+--top:#4fd493;--gut:#6db8ff;--ok:#ffb45e;--mau:#ff8fa3;--gruen:#123f2b;--gruentext:#9aeec1;--gelb:#443110;--gelbtext:#ffd995;--wolke:#93a9bd;--tropfen:#6fbcff;--flocke:#a8dcff;--land:#223c53;--schatten:0 8px 24px #0005}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,sans-serif}
+h1,h2,h3,p{margin:0}
+button,summary{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.icon{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;width:1.25em;height:1.25em;vertical-align:-.25em;flex:none}
+.muted{color:var(--muted);font-size:.875rem}
+.breite{max-width:1180px;margin:auto;padding:0 20px}
+
+/* Panorama: der Himmel folgt dem Wetter des gewählten Tages */
+.hero{position:relative;overflow:hidden;color:#fff;min-height:400px;background:linear-gradient(#0a4c97,#1f7ac9 45%,#8ccdf3 85%);isolation:isolate}
+.hero[data-w=heiter]{background:linear-gradient(#174f8c,#3577b3 45%,#a9cfe6 85%)}
+.hero[data-w=wolken]{background:linear-gradient(#33495e,#536d84 45%,#a9bccb 85%)}
+.hero[data-w=schnee]{background:linear-gradient(#24466b,#42698f 45%,#b4cfe4 85%)}
+.hero[data-w=regen]{background:linear-gradient(#22313f,#3c5264 45%,#8497a6 85%)}
+.szene{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.berge{position:absolute;bottom:-3px;left:0;width:100%;height:230px}
+.gestirn{position:absolute;right:30%;top:34px;width:150px;height:150px;opacity:0;transition:opacity .6s}
+[data-w=sonne] .gestirn,[data-w=heiter] .gestirn{opacity:1}
+.strahlen{transform-origin:0 0;animation:drehen 60s linear infinite}
+.zug{position:absolute;top:24px;left:0;width:100%;opacity:0;transition:opacity .6s;animation:ziehen 50s ease-in-out infinite alternate}
+[data-w=heiter] .zug{opacity:.75}[data-w=wolken] .zug,[data-w=schnee] .zug,[data-w=regen] .zug{opacity:.5}
+.fall i{position:absolute;top:-20px;left:var(--x);display:none;animation:fallen var(--d) linear var(--v) infinite}
+[data-w=schnee] .fall i{display:block;width:var(--g);height:var(--g);border-radius:50%;background:#fff;opacity:.85}
+[data-w=regen] .fall i{display:block;width:1.5px;height:16px;background:#cfe6f7;opacity:.6;animation-duration:calc(var(--d)/7)}
+.gondel{animation:fahren 45s linear infinite}
+@keyframes drehen{to{transform:rotate(1turn)}}
+@keyframes ziehen{from{transform:translateX(-4%)}to{transform:translateX(5%)}}
+@keyframes fallen{to{transform:translate(30px,460px)}}
+@keyframes fahren{from{transform:translate(1500px,-18px)}to{transform:translate(620px,187px)}}
+.leiste{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:18px}
+.leiste h1{font-size:1.05rem;font-weight:700;display:flex;gap:8px;align-items:center}
+.leiste div{font-size:.875rem}
+.sieger{display:flex;align-items:center;gap:24px;padding:26px 0 150px;text-shadow:0 1px 10px #0a2a4a66}
+.sieger p{font-size:1rem}
+.sieger h2{font:800 clamp(2rem,6vw,3.5rem)/1.05 var(--zahl);margin:2px 0 10px;text-wrap:balance}
+.fakten{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:600}
+.fakten span{display:inline-flex;gap:6px;align-items:center}
+
+.ring{position:relative;width:60px;height:60px;flex:none;display:grid;place-items:center;font:800 1.3rem var(--zahl);color:var(--text)}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9;stroke:var(--line)}
+.ring circle+circle{stroke:var(--f);stroke-linecap:round;stroke-dasharray:264}
+.ring.gross{width:112px;height:112px;font-size:2.5rem;background:#fff;color:#0f2438;border-radius:50%;text-shadow:none;--line:#dbe7f1;box-shadow:0 6px 24px #0a2a4a44}
+.ring.gross.top{--f:#0b7a45}.ring.gross.gut{--f:#0b63b0}.ring.gross.ok{--f:#d97706}.ring.gross.mau{--f:#a8324a}
+.top{--f:var(--top)}.gut{--f:var(--gut)}.ok{--f:var(--ok)}.mau{--f:var(--mau)}
+
+#tage{display:flex;gap:10px;overflow-x:auto;padding:6px 20px 14px;margin:-104px auto 0;max-width:1180px;position:relative;scroll-snap-type:x proximity;scroll-padding:20px}
+#tage button{flex:0 0 112px;scroll-snap-align:start;background:var(--card);border:2px solid transparent;border-radius:16px;padding:10px 8px;text-align:center;line-height:1.3;box-shadow:var(--schatten);transition:transform .18s,border-color .18s}
+#tage button:hover{transform:translateY(-4px)}
+#tage button[aria-pressed=true]{border-color:var(--accent);background:var(--soft)}
+#tage strong,#tage small{display:block}
+#tage strong{font-size:.875rem}
+#tage .wetter{width:44px;height:44px;margin:4px auto 0;display:block}
+#tage b{font:800 1.35rem var(--zahl);color:var(--f)}
+#tage small{color:var(--muted);font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.knoepfe{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pille{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 15px;display:inline-flex;gap:7px;align-items:center;text-decoration:none;color:var(--text);transition:background .15s,transform .1s}
+.pille:hover{background:var(--soft)}
+.pille:active{transform:scale(.96)}
+.pille[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600}
+.pille.klein{padding:5px 12px;font-size:.875rem}
+.card{background:var(--card);border-radius:20px;padding:18px;box-shadow:var(--schatten)}
+#filter{margin:14px 0}
+.regler{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px 28px;margin-top:16px}
+.regler label{font-size:.9rem}
+.regler output{float:right;font:700 1rem var(--zahl)}
+input[type=range]{width:100%;accent-color:var(--accent);margin:6px 0 0}
+.warn{background:var(--gelb);color:var(--gelbtext);border-radius:14px;padding:10px 14px;margin:14px 0;font-size:.9rem}
+.spalten{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;align-items:start;margin-top:18px}
+.seite{position:sticky;top:16px}
+.listenkopf{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.listenkopf h2{font:800 1.35rem var(--zahl)}
+#liste{display:grid;gap:14px}
+#liste.laedt{opacity:.6;transition:opacity .2s .15s}
+#liste .card{border:2px solid transparent;scroll-margin:16px;transition:border-color .2s}
+#liste .card:hover,#liste .card.aktiv{border-color:var(--f)}
+.kopf{display:flex;gap:14px;align-items:center}
+.kopf h3{font:800 1.25rem/1.2 var(--zahl)}
+.stern{margin-left:auto;background:none;border:0;padding:6px;color:var(--muted);align-self:start}
+.stern .icon{width:28px;height:28px;display:block;transition:transform .2s}
+.stern:hover .icon{transform:scale(1.15) rotate(-8deg)}
+.stern[aria-pressed=true]{color:var(--sonne)}
+.stern[aria-pressed=true] .icon{fill:currentColor}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{border-radius:99px;padding:3px 11px;font-size:.82rem;font-weight:600;background:var(--gruen);color:var(--gruentext)}
+.chip.minus{background:var(--gelb);color:var(--gelbtext)}
+.stunden{display:grid;grid-template-columns:repeat(7,1fr);background:var(--feld);border-radius:14px;padding:8px 4px;margin:14px 0 4px;text-align:center;font-size:.8rem}
+.stunden .wetter{display:block;width:34px;height:34px;margin:1px auto}
+.stunden b{font:700 .95rem var(--zahl)}
+.werte{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0 12px}
+.werte>div{min-width:0}
+.werte span{color:var(--muted);font-size:.8rem;display:block}
+.werte b{font:700 1.2rem/1.3 var(--zahl);display:block}
+.bar{height:7px;background:var(--line);border-radius:9px;overflow:hidden;margin:4px 0}
+.bar i{display:block;height:100%;border-radius:9px;background:var(--k,var(--accent))}
+.hinweise{margin:10px 0;padding:0;list-style:none;font-size:.875rem;color:var(--gelbtext)}
+.teile{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:12px 0;font-size:.82rem}
+details p{margin:8px 0}
+.card .knoepfe{margin-top:12px}
+#karte{width:100%;display:block;touch-action:manipulation}
+.pin{cursor:pointer;outline:none}
+.pin circle{stroke:var(--card);stroke-width:2;fill:var(--f);transition:r .15s}
+.pin text{fill:var(--card);font:800 10.5px var(--zahl);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pin:hover circle,.pin:focus-visible circle,.pin.aktiv circle{r:14px;stroke:var(--text)}
+.punkt{fill:var(--muted);opacity:.45}
+.punkt:hover{opacity:1}
+#kartentext{min-height:2.9em;margin-top:8px;font-size:.9rem}
+.legende{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:var(--muted)}
+.legende span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--f);margin-right:5px}
+#rausBox{margin-top:14px}
+#rausBox li{margin:5px 0}
+footer{padding:24px 0 40px}
+[hidden]{display:none!important}
+@media(max-width:960px){.spalten{grid-template-columns:minmax(0,1fr)}.seite{position:static;order:-1;max-width:560px;width:100%;margin:auto}}
+@media(max-width:1100px){.gestirn{right:10px;top:62px;width:120px;height:120px}}
+@media(max-width:600px){.breite{padding:0 14px}#tage{padding:6px 14px 14px;scroll-padding:14px}.gestirn{right:4px;top:170px;width:110px;height:110px}.sieger{gap:16px;justify-content:space-between}.ring.gross{width:84px;height:84px;font-size:1.9rem}.werte{grid-template-columns:1fr 1fr}.teile{grid-template-columns:1fr 1fr}.card{padding:15px}.stunden .wetter{width:28px;height:28px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.gondel{transform:translate(1060px,84px)}[data-w=schnee] .fall i,[data-w=regen] .fall i{top:calc(var(--o)*1%)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="wo"><path d="M12 37a8 8 0 0 1 1-16 12 12 0 0 1 23-2 9 9 0 0 1 1 18z" fill="var(--wolke)"/></g>
+    <g id="so"><circle r="9" fill="var(--sonne)"/><path d="M0-13v-5M0 13v5M13 0h5M-13 0h-5M9.200 9.200l3.500 3.500M-9.200-9.200l-3.500-3.500M9.200-9.200l3.500-3.500M-9.200 9.200l-3.500 3.500" stroke="var(--sonne)" stroke-width="3" stroke-linecap="round"/></g>
+  </defs>
+  <symbol id="w-sonne" viewBox="0 0 48 48"><use href="#so" transform="translate(24 24)"/></symbol>
+  <symbol id="w-heiter" viewBox="0 0 48 48"><use href="#so" transform="translate(30 17) scale(.85)"/><use href="#wo" transform="translate(-1 9) scale(.85)"/></symbol>
+  <symbol id="w-wolken" viewBox="0 0 48 48"><use href="#wo" transform="translate(16 3) scale(.65)" opacity=".6"/><use href="#wo" transform="translate(-1 4)"/></symbol>
+  <symbol id="w-schnee" viewBox="0 0 48 48"><use href="#wo" transform="translate(0 -6)"/><g stroke="var(--flocke)" stroke-width="2.200" stroke-linecap="round"><path id="fl" d="M13 35v8M9.500 37l7 4M16.500 37l-7 4"/><use href="#fl" x="11" y="2"/><use href="#fl" x="22"/></g></symbol>
+  <symbol id="w-regen" viewBox="0 0 48 48"><use href="#wo" transform="translate(0 -6)"/><path d="M15 35l-3 8M25 35l-3 8M35 35l-3 8" stroke="var(--tropfen)" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="i-auto" viewBox="0 0 24 24"><path d="M3 16v-4l2-5.500A2 2 0 0 1 7 5h10a2 2 0 0 1 2 1.500l2 5.500v4zM3 12h18M5 16v3M19 16v3M7 14h.01M17 14h.01"/></symbol>
+    <symbol id="i-berg" viewBox="0 0 24 24"><path d="M2 20 9 6l4 7 2.500-4L22 20zM6.500 11l2.500 2 2-1.500"/></symbol>
+    <symbol id="i-lift" viewBox="0 0 24 24"><path d="M3 6l18-4M12 4v5M6 9h12v8a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3zM6 14h12M12 9v5"/></symbol>
+    <symbol id="i-flocke" viewBox="0 0 24 24"><path d="M12 2v20M3.300 7l17.400 10M20.700 7 3.300 17M9 3.500l3 2.500 3-2.500M9 20.500l3-2.500 3 2.500"/></symbol>
+    <symbol id="i-sonne" viewBox="0 0 24 24"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500 19 19M19 5l-1.500 1.500M6.500 17.500 5 19"/></symbol>
+    <symbol id="i-waage" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M4 7h16M4 7l-2.500 6a3 3 0 0 0 5 0zM20 7l-2.500 6a3 3 0 0 0 5 0z"/></symbol>
+    <symbol id="i-temp" viewBox="0 0 24 24"><path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0zM12 9v9"/></symbol>
+    <symbol id="i-stern" viewBox="0 0 24 24"><path d="m12 3 2.700 5.800 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3.100 1.200-6.200L3 9.600l6.300-.8z"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 2.500 20h19zM12 10v4M12 17h.01"/></symbol>
+</svg>
+
+<header class="hero" id="hero" data-w="heiter">
+  <div class="szene" aria-hidden="true">
+    <svg class="gestirn" viewBox="-75 -75 150 150"><circle r="70" fill="#ffe9a8" opacity=".18"/><circle r="50" fill="#ffe08a" opacity=".3"/><g class="strahlen" stroke="#ffd866" stroke-width="4" stroke-linecap="round"><path id="str" d="M0-44v-12M0 44v12M44 0h12M-44 0h-12"/><use href="#str" transform="rotate(30)"/><use href="#str" transform="rotate(60)"/></g><circle r="33" fill="#ffcb3d"/></svg>
+    <svg class="zug" viewBox="0 0 1440 200" fill="#fff"><path d="M700 130a28 28 0 0 1 4-56 44 44 0 0 1 84-8 34 34 0 0 1 4 64z"/><path d="M930 90a22 22 0 0 1 3-44 35 35 0 0 1 67-6 27 27 0 0 1 3 50z" opacity=".8"/><path d="M1210 150a28 28 0 0 1 4-56 44 44 0 0 1 84-8 34 34 0 0 1 4 64z"/></svg>
+    <svg class="berge" viewBox="0 0 1440 230" preserveAspectRatio="xMidYMax slice">
+      <path d="M0 150 130 70l90 55L370 30l120 95 90-50 150 85L880 45l130 95 110-70 130 75 190-95v180H0z" fill="#7fa9cc"/>
+      <path d="M370 30 318 63l28-4 18 14 22-17 34 13zM880 45l-52 41 32-8 18 14 24-19 34 12zM1440 50l-66 33 30-2 36 12zM130 70l-32 20 22-1 14 9 24-11z" fill="#f4faff"/>
+      <path d="M0 190 170 100l120 70 170-95 160 100 140-70 170 85 160-105 150 95 200-70v130H0z" fill="#3f719c"/>
+      <path d="M460 75l-57 32 33-3 20 17 27-20 33 9zM1090 85l-52 34 30-5 22 15 26-19 32 12zM170 100l-38 20 25-1 16 11 27-12z" fill="#fff"/>
+      <path d="M560 206 1500 -14" stroke="#16324a" stroke-width="1.500"/>
+      <g class="gondel"><path d="M0 4v12" stroke="#16324a" stroke-width="2.500"/><rect x="-15" y="16" width="30" height="22" rx="6" fill="#e2452f"/><path d="M-11 20h9v8h-9zM2 20h9v8H2z" fill="#d9effd"/></g>
+      <path d="M0 205c200-30 380-25 600-5s520 15 840-20v90H0z" fill="var(--bg)"/>
+      <g fill="#1d4a3c"><path id="ta" d="M60 206l9-20h-5l8-16h-4l8-17 8 17h-4l8 16h-5l9 20z"/><use href="#ta" x="34" y="3"/><use href="#ta" x="290" y="-6"/><use href="#ta" x="1180" y="-6"/><use href="#ta" x="1215" y="-9"/><use href="#ta" x="1290" y="-15"/></g>
+    </svg>
+    <div class="fall" id="fall"></div>
+  </div>
+  <div class="breite">
+    <div class="leiste"><h1><svg class="icon" aria-hidden="true"><use href="#i-berg"/></svg>Skitag-Finder</h1><div id="stand" role="status">Lade aktuelle Daten …</div></div>
+    <div class="sieger" id="sieger"></div>
+  </div>
+</header>
+<nav id="tage" aria-label="Skitag wählen"></nav>
+<main class="breite">
+  <div class="knoepfe" id="profile" role="group" aria-label="Worauf kommt es dir an?"></div>
+  <details class="card" id="filter"><summary><b>Filter und Gewichtung</b> <span class="muted" id="kurz"></span></summary><div class="regler" id="regler"></div></details>
+  <div id="warnungen"></div>
+  <div class="spalten">
+    <section>
+      <div class="listenkopf"><h2 id="titel"></h2><div class="knoepfe" id="sortierung" role="group" aria-label="Sortieren nach"></div></div>
+      <div id="liste"></div>
+      <div class="knoepfe" style="justify-content:center;margin-top:14px"><button class="pille" id="mehr" hidden></button></div>
+      <details class="card" id="rausBox" hidden><summary id="rausTitel"></summary><ul id="raus"></ul></details>
+    </section>
+    <aside class="seite card" aria-label="Karte">
+      <svg id="karte" viewBox="0 0 400 318"><path d="M61 131L58 141L62 146L63 155L58 159L58 165L53 166L44 180L23 188L30 191L26 193L29 198L26 202L30 210L18 224L21 230L16 236L21 243L13 254L15 260L21 270L31 266L32 253L42 255L41 250L46 242L52 240L57 245L57 248L65 252L63 268L74 270L73 272L89 264L102 275L97 281L105 280L118 286L137 286L139 278L144 275L143 269L147 262L146 257L155 252L155 247L176 241L187 247L197 238L205 243L217 237L233 246L256 233L284 225L278 202L281 192L277 187L281 180L286 183L297 178L302 180L306 174L317 179L329 176L333 174L331 167L334 162L344 163L352 154L351 149L360 146L350 132L356 126L354 124L343 121L343 116L333 117L325 107L325 103L301 106L299 103L301 94L288 102L294 121L270 120L268 117L247 121L246 126L218 123L214 126L210 139L192 138L185 147L189 152L178 151L169 162L163 162L167 156L161 155L149 162L130 161L131 155L124 147L125 145L116 145L116 141L122 139L119 134L104 139L92 130L80 128L76 135L61 131ZM283 239L284 247L289 252L286 257L292 258L295 265L299 261L306 266L308 271L304 276L305 283L314 284L318 296L342 308L359 307L359 298L363 298L363 291L379 289L387 284L391 286L395 282L379 267L378 257L366 248L363 241L370 232L362 231L357 222L336 210L315 212L313 218L296 228L294 235L283 239Z" fill="var(--land)" stroke="var(--card)" stroke-width="1.500"/><g id="orte"></g><g id="pins"></g></svg>
+      <div id="kartentext" aria-live="polite"></div>
+      <div class="legende"><span class="top">ab 80 Punkte</span><span class="gut">ab 65</span><span class="ok">ab 50</span><span class="mau">darunter</span><span style="--f:var(--muted)">nicht gewertet</span></div>
+    </aside>
+  </div>
+  <footer class="muted">Snow Card Tirol: Lifte, Pisten, Schneehöhe (laut Seite von iSKI). Open-Meteo: Wetter und Neuschnee, Modellwerte am Berg. OSRM und © OpenStreetMap-Mitwirkende: Fahrzeit ohne Verkehr, Lifthöhen, Karte.</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const de = n => (Math.round(n) || 0).toLocaleString('de-DE');
+const tagText = (iso, opt) => new Date(iso + 'T12:00').toLocaleDateString('de-DE', opt);
+const icon = n => `<svg class="icon" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const WETTER = { sonne: 'sonnig', heiter: 'teils sonnig', wolken: 'bewölkt', schnee: 'Schneefall', regen: 'Regen' };
+const bild = s => `<svg class="wetter" viewBox="0 0 48 48" role="img" aria-label="${WETTER[s]}"><title>${WETTER[s]}</title><use href="#w-${s}"/></svg>`;
+const stufe = p => p >= 80 ? 'top' : p >= 65 ? 'gut' : p >= 50 ? 'ok' : 'mau';
+const ring = (p, id, art = '') => `<div class="ring ${art} ${stufe(p)}" data-ring="${esc(id)}" data-p="${p}" role="img" aria-label="${p} von 100 Punkten"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/><circle cx="50" cy="50" r="42" stroke-dashoffset="${264 * (1 - p / 100)}"/></svg><span style="position:relative">${p}</span></div>`;
+const balken = (teil, ganz, farbe) => ganz ? `<div class="bar" style="--k:${farbe}"><i style="width:${Math.min(100, teil / ganz * 100)}%"></i></div>` : '';
+const neuschnee = w => (w.neu_vorher || 0) + w.neu_tag;
+
+const PROFILE = { ausgewogen: ['Ausgewogen', 'waage'], sonne: ['Sonne', 'sonne'], pulver: ['Pulver', 'flocke'], kurz: ['Kurze Anfahrt', 'auto'] };
+const KRITERIEN = { anfahrt: ['Anfahrt', '#16a394'], wetter: ['Wetter', '#f5a30a'], pisten: ['Pisten und Lifte', '#2b8be0'], schneehoehe: ['Schneehöhe', '#5ab8ea'], neuschnee: ['Neuschnee', '#8a78e8'] };
+const GRENZEN = { max_min: ['Maximale Fahrzeit', 60, 300, 10, ' min'], min_km: ['Mindestens offene Pisten', 0, 100, 5, ' km'] };
+const SORTIERUNG = { punkte: ['Punkte', t => -t.punkte], anfahrt: ['Anfahrt', t => t.minuten], sonne: ['Sonne', t => -t.wetter.sonne], pisten: ['Pisten', t => -t.teile.pisten], schnee: ['Neuschnee', t => -neuschnee(t.wetter)] };
+const START = { profil: 'ausgewogen', werte: { anfahrt: 6, wetter: 7, pisten: 5, schneehoehe: 2, neuschnee: 2, max_min: 150, min_km: 15 }, fav: [], aus: [], nurFav: false, sort: 'punkte' };
+const ruhig = matchMedia('(prefers-reduced-motion:reduce)');
+
+let ein = structuredClone(START), stand = null, daten = null, datum = null, alle = false, timer;
+try {
+  const alt = JSON.parse(localStorage.getItem('skitag2'));
+  if (alt) ein = { ...ein, ...alt, werte: { ...ein.werte, ...alt.werte } };
+} catch {}
+const merken = () => localStorage.setItem('skitag2', JSON.stringify(ein));
+
+const heuteIso = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+
+// Daten vom Server oder von der veröffentlichten Seite holen, ohne Zwischenspeicher
+async function holen() {
+  try {
+    const res = await fetch('daten.json', { cache: 'no-store' });
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.fehler);
+    stand = json; rechnen();
+  } catch (err) {
+    $('stand').textContent = stand ? 'Aktualisieren fehlgeschlagen, es gilt der letzte Stand.'
+      : err instanceof TypeError || err instanceof SyntaxError ? 'Keine Daten erreichbar. Bitte Internetverbindung prüfen.' : err.message;
+  }
+}
+// Alles Weitere rechnet die Seite selbst, das geht ohne Wartezeit
+function rechnen() {
+  if (!stand) return;
+  daten = Bewertung.antwort(stand, { werte: ein.werte, datum, aus: ein.aus, nur: ein.nurFav ? ein.fav : [] }, heuteIso());
+  datum = daten.datum; zeigen();
+}
+const laden = rechnen;
+const bald = () => { merken(); rechnen(); };
+
+function karte(t) {
+  const r = t.bericht, w = t.wetter, e = t.einstiege[0], fav = ein.fav.includes(t.id), f = daten.tag.faktor;
+  const diff = t.schnee_diff && t.schnee_diff.cm ? `${t.schnee_diff.cm > 0 ? '+' : '−'}${de(Math.abs(t.schnee_diff.cm))} cm seit ${tagText(t.schnee_diff.seit, { weekday: 'short' })}, ` : '';
+  const route = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(daten.start)}&destination=${e.ziel[1]},${e.ziel[0]}`;
+  return `<article class="card ${stufe(t.punkte)}" data-id="${esc(t.id)}">
+  <div class="kopf">${ring(t.punkte, t.id)}<div><h3>${t.rang}. ${esc(t.name)}</h3>
+    <div class="muted">${t.einstiege.length > 1 ? `Einstieg ${esc(e.name)}, ` : ''}${de(w.sonne * 100)} % Sonne, ${de(w.tmin)} bis ${de(w.tmax)} °C, Böen ${de(w.boeen)} km/h</div></div>
+    <button class="stern" data-fav="${esc(t.id)}" aria-pressed="${fav}" aria-label="${esc(t.name)} als Favorit" title="Favorit">${icon('stern')}</button></div>
+  ${t.grund.stark.length + t.grund.schwach.length ? `<div class="chips">${t.grund.stark.map(x => `<span class="chip">${esc(x)}</span>`).join('')}${t.grund.schwach.map(x => `<span class="chip minus">${esc(x)}</span>`).join('')}</div>` : ''}
+  <div class="stunden">${w.stunden.map(s => `<div><span class="muted">${s.h}:00</span>${bild(s.symbol)}<b>${de(s.temp)}°</b></div>`).join('')}</div>
+  <div class="werte">
+    <div><span>${icon('auto')} Anfahrt</span><b>${t.minuten} min</b><span>${e.km} km</span></div>
+    <div><span>${icon('berg')} Offene Pisten</span><b>${r.km_offen ? de(r.km_offen) + ' km' : 'unbekannt'}</b>${r.km_offen ? balken(r.km_offen, r.km, KRITERIEN.pisten[1]) : ''}<span>${r.km_offen && r.km ? `von ${de(r.km)} km` : ''}</span></div>
+    <div><span>${icon('lift')} Offene Lifte</span><b>${r.lifte_offen != null ? de(r.lifte_offen) : 'unbekannt'}</b>${r.lifte_offen != null ? balken(r.lifte_offen, r.lifte, KRITERIEN.anfahrt[1]) + `<span>von ${de(r.lifte)}</span>` : ''}</div>
+    <div><span>${icon('flocke')} Schneehöhe</span><b>${r.schnee_max ? `${de(r.schnee_max)} cm` : 'unbekannt'}</b>${r.schnee_max ? balken(r.schnee_max, 200, KRITERIEN.schneehoehe[1]) : ''}<span>${diff}${de(neuschnee(w))} cm neu</span></div>
+  </div>
+  ${t.hinweise.length ? `<ul class="hinweise">${t.hinweise.map(h => `<li>${icon('warn')} ${esc(h)}</li>`).join('')}</ul>` : ''}
+  <details data-det="${esc(t.id)}"><summary class="muted">So entstehen die Punkte</summary>
+    <div class="teile">${Object.entries(t.teile).map(([k, v]) => `<div>${KRITERIEN[k][0]} <b>${de(v * 100)}</b>${balken(v, 1, KRITERIEN[k][1])}<span class="muted">Gewicht ${ein.werte[k]}</span></div>`).join('')}</div>
+    <p class="muted">Wetter für 9 bis 16 Uhr auf ${de(w.hoehe)} m. Neuschnee: ${w.neu_vorher == null ? 'unbekannt' : de(w.neu_vorher) + ' cm'} in den 3 Tagen davor, ${de(w.neu_tag)} cm am Skitag (Modell).
+    Schneehöhe ist der höchste gemeldete Wert, Bericht vom ${r.stand.split('-').reverse().join('.')}.
+    ${f > 1 ? `Fahrzeit ohne Verkehr: ${e.min} min.` : ''}
+    ${t.einstiege.length > 1 ? `Weitere Einstiege: ${t.einstiege.slice(1).map(x => `${esc(x.name)} (${Math.round(x.min * f)} min)`).join(', ')}.` : ''}</p>
+  </details>
+  <div class="knoepfe">
+    <a class="pille klein" href="${route}" target="_blank" rel="noopener">${icon('auto')} Route mit Verkehr</a>
+    <a class="pille klein" href="${esc(e.url)}" target="_blank" rel="noopener">Snowcard und Webcams</a>
+    <button class="pille klein" data-aus="${esc(t.id)}">Ausblenden</button>
+  </div></article>`;
+}
+
+const X = lon => (lon - 10) * 400 / 3, Y = lat => (48.22 - lat) * 196.6;
+function landkarte({ treffer, raus }) {
+  const p = treffer.filter(t => t.pos).map(t => ({ t, x0: X(t.pos[0]), y0: Y(t.pos[1]), x: X(t.pos[0]), y: Y(t.pos[1]) }));
+  const frei = { x: X(11.394), y: Y(47.268) - 6 };  // Platz für die Beschriftung Innsbruck
+  // Dicht beieinander liegende Nummern auseinanderschieben, eine Linie zeigt den echten Ort
+  for (let n = 0; n < 80; n++) for (let i = 0; i < p.length; i++) for (let j = 0; j < i; j++) {
+    const dx = p[i].x - p[j].x || .1, dy = p[i].y - p[j].y || .1, d = Math.hypot(dx, dy);
+    if (d < 23) { const s = (23 - d) / d / 2; p[i].x += dx * s; p[i].y += dy * s; p[j].x -= dx * s; p[j].y -= dy * s; }
+  }
+  for (const q of p) if (Math.abs(q.x - frei.x) < 36 && Math.abs(q.y - frei.y) < 18) q.y = frei.y + 19;
+  for (const q of p) { q.x = Math.min(386, Math.max(14, q.x)); q.y = Math.min(304, Math.max(14, q.y)); }
+  $('pins').innerHTML = raus.filter(x => x.pos).map(x => `<circle class="punkt" cx="${X(x.pos[0])}" cy="${Y(x.pos[1])}" r="3.500" data-text="${esc(x.name)}: ${esc(x.grund)}"/>`).join('')
+    + p.map(q => `<path d="M${q.x0} ${q.y0}L${q.x} ${q.y}" stroke="var(--muted)"/>`).join('')
+    + p.map(q => `<g class="pin ${stufe(q.t.punkte)}" data-pin="${esc(q.t.id)}" tabindex="0" role="button" aria-label="${q.t.rang}. ${esc(q.t.name)}, ${q.t.punkte} Punkte"><circle cx="${q.x}" cy="${q.y}" r="11"/><text x="${q.x}" y="${q.y}">${q.t.rang}</text></g>`).join('');
+}
+$('orte').innerHTML = [['München', 11.5755, 48.1374], ['Innsbruck', 11.394, 47.268]].map(([n, lo, la]) => `<rect x="${X(lo) - 3}" y="${Y(la) - 3}" width="6" height="6" fill="var(--text)"/><text x="${X(lo)}" y="${Y(la) - 7}" text-anchor="middle" fill="var(--text)" stroke="var(--card)" stroke-width="3" paint-order="stroke" pointer-events="none" font-size="11" font-weight="600">${n}</text>`).join('');
+
+function aktiv(id) {
+  document.querySelectorAll('.pin').forEach(p => p.classList.toggle('aktiv', p.dataset.pin === id));
+  document.querySelectorAll('#liste .card').forEach(c => c.classList.toggle('aktiv', c.dataset.id === id));
+  const t = id && daten.tag.treffer.find(x => x.id === id);
+  $('kartentext').innerHTML = t ? `<b>${t.rang}. ${esc(t.name)}</b><br>${t.punkte} Punkte, ${t.minuten} min, ${WETTER[t.wetter.symbol]}` : '<span class="muted">Nummer antippen, um zum Gebiet zu springen. Graue Punkte sind nicht gewertet.</span>';
+}
+function springen(id) {
+  if (!document.querySelector(`#liste [data-id="${CSS.escape(id)}"]`)) { alle = true; zeigen(); }
+  const c = document.querySelector(`#liste [data-id="${CSS.escape(id)}"]`);
+  c.scrollIntoView({ behavior: ruhig.matches ? 'auto' : 'smooth', block: 'start' });
+  aktiv(id);
+}
+
+function zeigen() {
+  const { tag, tage } = daten;
+  // Merken, was beim Neuzeichnen erhalten bleiben soll: Fokus, offene Details, alte Positionen und Punkte
+  const f = document.activeElement, fk = f && Object.keys(f.dataset || {})[0], fv = fk && f.dataset[fk];
+  const offen = new Set([...document.querySelectorAll('[data-det][open]')].map(d => d.dataset.det));
+  const lage = new Map([...document.querySelectorAll('#liste .card')].map(c => [c.dataset.id, c.getBoundingClientRect().top]));
+  const stand = new Map([...document.querySelectorAll('[data-ring]')].map(r => [r.dataset.ring, +r.dataset.p]));
+
+  const vor = tage.findIndex(t => t.datum === datum), best = tag.treffer[0];
+  tag.treffer.forEach((t, i) => t.rang = i + 1);
+  const wann = vor === 0 ? 'Heute' : vor === 1 ? 'Morgen' : '';
+  const langtag = tagText(datum, { weekday: 'long', day: 'numeric', month: 'long' });
+  const alter = (Date.now() / 1000 - daten.geladen) / 3600, uhr = new Date(daten.geladen * 1000);
+  $('stand').textContent = 'Stand ' + (alter > 20 ? uhr.toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'numeric' }) + ' ' : '')
+    + uhr.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr';
+  $('hero').dataset.w = best ? best.wetter.symbol : 'wolken';
+  $('sieger').innerHTML = best ? `<div><p>Deine beste Wahl ${wann ? wann.toLowerCase() + ', ' : 'am '}${langtag}</p><h2>${esc(best.name)}</h2>
+    <div class="fakten"><span>${icon('sonne')}${de(best.wetter.sonne * 100)} % Sonne</span><span>${icon('temp')}${de(best.wetter.tmin)} bis ${de(best.wetter.tmax)} °C</span><span>${icon('auto')}${best.minuten} min</span>${best.bericht.km_offen ? `<span>${icon('berg')}${de(best.bericht.km_offen)} km offen</span>` : `<span>${icon('lift')}${de(best.bericht.lifte_offen)} Lifte offen</span>`}</div></div>${ring(best.punkte, 'hero', 'gross')}`
+    : `<div><p>${langtag}</p><h2>Kein Gebiet passt</h2><p>Erhöhe die Fahrzeit oder senke die Pistenkilometer.</p></div>`;
+
+  const scroll = $('tage').scrollLeft;
+  $('tage').innerHTML = tage.map((t, i) => {
+    const b = t.beste[0], name = i === 0 ? 'Heute' : i === 1 ? 'Morgen' : tagText(t.datum, { weekday: 'short', day: 'numeric', month: 'numeric' });
+    return `<button data-tag="${t.datum}" aria-pressed="${t.datum === datum}" class="${b ? stufe(b.punkte) : ''}" ${i >= 7 ? 'title="Nur ein Trend"' : ''}><strong>${name}</strong>${b
+      ? `${bild(b.symbol)}<b>${b.punkte}</b><small title="${esc(b.name)}">${esc(b.name)}</small><small>${i >= 7 ? 'Trend' : b.neu >= 1 ? `${de(b.neu)} cm Schnee` : `${de(b.sonne * 100)} % Sonne`}</small>`
+      : `${bild('wolken')}<small>kein Treffer</small>`}</button>`;
+  }).join('');
+  $('tage').scrollLeft = scroll;
+  $('profile').innerHTML = Object.entries(PROFILE).map(([k, [n, i]]) => `<button class="pille" data-profil="${k}" aria-pressed="${ein.profil === k}">${icon(i)}${n}</button>`).join('')
+    + (ein.fav.length ? `<button class="pille" data-nurfav="1" aria-pressed="${ein.nurFav}">${icon('stern')}Nur Favoriten</button>` : '');
+  $('kurz').textContent = `bis ${ein.werte.max_min} min, ab ${ein.werte.min_km} km${ein.profil ? '' : ', eigene Gewichtung'}`;
+  for (const i of $('regler').querySelectorAll('input')) { i.value = ein.werte[i.name]; ausgabe(i); }
+
+  const warn = [...daten.warnungen];
+  if (alter > 6) warn.push(`Die Daten sind ${de(alter)} Stunden alt. Lifte und Schnee können sich inzwischen geändert haben.`);
+  if (vor >= 1) warn.push('Lifte, Pisten und Schneehöhe sind der letzte gemeldete Stand. Gebiete, die noch geschlossen sind, fehlen hier.');
+  if (vor >= 7) warn.push('So weit voraus ist das Wetter nur ein Trend.');
+  if (tag.faktor > 1) warn.push(`Fahrzeiten enthalten ${de((tag.faktor - 1) * 100)} % Zuschlag für Wochenende oder Ferien. Das ist eine pauschale Schätzung.`);
+  $('warnungen').innerHTML = warn.length ? `<div class="warn">${warn.map(esc).join('<br>')}</div>` : '';
+
+  const n = tag.treffer.length;
+  $('titel').textContent = n === 1 ? '1 Gebiet' : `${n} Gebiete`;
+  $('sortierung').innerHTML = Object.entries(SORTIERUNG).map(([k, [name]]) => `<button class="pille klein" data-sort="${k}" aria-pressed="${ein.sort === k}">${name}</button>`).join('');
+  const nach = (SORTIERUNG[ein.sort] || SORTIERUNG.punkte)[1];
+  $('liste').innerHTML = n ? [...tag.treffer].sort((a, b) => nach(a) - nach(b) || a.rang - b.rang).slice(0, alle ? n : 8).map(karte).join('')
+    : '<div class="card">Kein Gebiet passt. Erhöhe die Fahrzeit oder senke die Pistenkilometer unter „Filter und Gewichtung“.</div>';
+  $('mehr').hidden = alle || n <= 8;
+  $('mehr').textContent = `Alle ${n} anzeigen`;
+  $('rausBox').hidden = !tag.raus.length;
+  $('rausTitel').textContent = `${tag.raus.length} Gebiete nicht gewertet`;
+  $('raus').innerHTML = tag.raus.map(x => `<li>${esc(x.name)}: ${esc(x.grund)}${x.ausgeblendet ? ` <button class="pille klein" data-ein="${esc(x.id)}">Wieder anzeigen</button>` : ''}</li>`).join('');
+  landkarte(tag); aktiv(null);
+
+  document.querySelectorAll('[data-det]').forEach(d => d.open = offen.has(d.dataset.det));
+  if (fv !== undefined && !document.contains(f)) document.querySelector(`[data-${fk}="${CSS.escape(fv)}"]`)?.focus({ preventScroll: true });
+  if (ruhig.matches) return;
+  const art = { duration: 450, easing: 'cubic-bezier(.2,.8,.2,1)' };
+  document.querySelectorAll('#liste .card[data-id]').forEach(c => {
+    const alt = lage.get(c.dataset.id), neu = c.getBoundingClientRect().top;
+    if (alt === undefined) c.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], art);
+    else if (Math.abs(alt - neu) > 2) c.animate([{ transform: `translateY(${alt - neu}px)` }, { transform: 'none' }], art);
+  });
+  document.querySelectorAll('[data-ring]').forEach(r => {
+    const alt = stand.get(r.dataset.ring) ?? 0;
+    if (alt !== +r.dataset.p) r.querySelector('circle+circle').animate([{ strokeDashoffset: 264 * (1 - alt / 100) }, { strokeDashoffset: 264 * (1 - r.dataset.p / 100) }], { ...art, duration: 800 });
+  });
+}
+
+const ausgabe = i => { i.previousElementSibling.textContent = i.value + (GRENZEN[i.name] ? GRENZEN[i.name][4] : ''); };
+$('regler').innerHTML = Object.entries(GRENZEN).map(([k, [n, a, b, s]]) => [k, n, a, b, s, 'var(--accent)'])
+  .concat(Object.entries(KRITERIEN).map(([k, [n, f]]) => [k, 'Gewicht ' + n, 0, 10, 1, f]))
+  .map(([k, n, a, b, s, f]) => `<label>${n} <output></output><input type="range" name="${k}" min="${a}" max="${b}" step="${s}" value="${ein.werte[k]}" style="accent-color:${f}"></label>`).join('');
+$('regler').querySelectorAll('input').forEach(ausgabe);
+$('regler').addEventListener('input', e => {
+  ein.werte[e.target.name] = +e.target.value;
+  if (KRITERIEN[e.target.name]) ein.profil = null;
+  ausgabe(e.target); bald();
+});
+$('fall').innerHTML = Array.from({ length: 50 }, (_, i) => `<i style="--x:${(i * 37) % 101}%;--g:${3 + i % 4}px;--d:${6 + i % 5}s;--v:${-(i * 1.7) % 11}s;--o:${(i * 23) % 70}"></i>`).join('');
+
+document.addEventListener('click', e => {
+  const pin = e.target.closest('.pin');
+  if (pin) return springen(pin.dataset.pin);
+  const punkt = e.target.closest('.punkt');
+  if (punkt) return void ($('kartentext').textContent = punkt.dataset.text);
+  const b = e.target.closest('button');
+  if (!b || !daten) return;
+  const { tag, profil, fav, aus, sort, nurfav, ein: zurueck } = b.dataset;
+  if (tag) { datum = tag; alle = false; laden(); }
+  else if (profil) { ein.profil = profil; Object.assign(ein.werte, daten.profile[profil]); bald(); }
+  else if (sort) { ein.sort = sort; merken(); zeigen(); }
+  else if (fav) {
+    ein.fav = ein.fav.includes(fav) ? ein.fav.filter(x => x !== fav) : [...ein.fav, fav];
+    if (!ein.fav.length) ein.nurFav = false;
+    bald();
+  }
+  else if (aus) { ein.aus = [...ein.aus, aus]; bald(); }
+  else if (zurueck) { ein.aus = ein.aus.filter(x => x !== zurueck); bald(); }
+  else if (nurfav) { ein.nurFav = !ein.nurFav; bald(); }
+  else if (b.id === 'mehr') { alle = true; zeigen(); }
+});
+document.addEventListener('mouseover', e => {
+  if (!daten) return;
+  const ziel = e.target.closest('.pin, #liste .card[data-id], .punkt');
+  if (!ziel) return;
+  if (ziel.dataset.text) $('kartentext').textContent = ziel.dataset.text;
+  else aktiv(ziel.dataset.pin || ziel.dataset.id);
+});
+document.addEventListener('keydown', e => {
+  const pin = e.target.closest?.('.pin');
+  if (pin && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); springen(pin.dataset.pin); }
+  // Pfeiltasten wechseln den Tag, wenn die Tagesleiste den Fokus hat
+  const tag = e.target.closest?.('#tage button'), dazu = { ArrowRight: 'nextElementSibling', ArrowLeft: 'previousElementSibling' }[e.key];
+  if (tag && dazu && tag[dazu]) { e.preventDefault(); tag[dazu].focus(); tag[dazu].click(); }
+});
+// Offene Seite aktuell halten: alle 10 Minuten und beim Zurückkehren
+setInterval(() => document.hidden || holen(), 6e5);
+document.addEventListener('visibilitychange', () => document.hidden || !stand || Date.now() / 1000 - stand.geladen < 1800 || holen());
+holen();
+</script>
+</body>
+</html>
