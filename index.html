@@ -287,7 +287,7 @@ function karte(t) {
     <div><span>${icon('auto')} Anfahrt</span><b>${t.minuten} min</b><span>${e.km} km</span></div>
     <div><span>${icon('berg')} Offene Pisten</span><b>${r.km_offen ? de(r.km_offen) + ' km' : 'unbekannt'}</b>${r.km_offen ? balken(r.km_offen, r.km, KRITERIEN.pisten[1]) : ''}<span>${r.km_offen && r.km ? `von ${de(r.km)} km` : ''}</span></div>
     <div><span>${icon('lift')} Offene Lifte</span><b>${r.lifte_offen != null ? de(r.lifte_offen) : 'unbekannt'}</b>${r.lifte_offen != null ? balken(r.lifte_offen, r.lifte, KRITERIEN.anfahrt[1]) + `<span>von ${de(r.lifte)}</span>` : ''}</div>
-    <div><span>${icon('flocke')} Schneehöhe</span><b>${r.schnee_max ? `${de(r.schnee_max)} cm` : 'unbekannt'}</b>${r.schnee_max ? balken(r.schnee_max, 200, KRITERIEN.schneehoehe[1]) : ''}<span>${diff}${de(neuschnee(w))} cm neu</span></div>
+    <div><span>${icon('flocke')} Schneehöhe</span><b>${r.schnee_max ? `${de(r.schnee_max)} cm` : w.schnee_modell != null ? `ca. ${de(w.schnee_modell)} cm` : 'unbekannt'}</b>${!r.schnee_max && w.schnee_modell != null ? '<span>Modell, ohne Kunstschnee</span>' : ''}${r.schnee_max ? balken(r.schnee_max, 200, KRITERIEN.schneehoehe[1]) : ''}<span>${diff}${de(neuschnee(w))} cm neu</span></div>
   </div>
   ${extra(t)}
   ${t.hinweise.length ? `<ul class="hinweise">${t.hinweise.map(h => `<li>${icon('warn')} ${esc(h)}</li>`).join('')}</ul>` : ''}

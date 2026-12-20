@@ -221,7 +221,7 @@ def tageswerte(h, hoehe):
         part = {k: v[i:i + 7] for k, v in h.items()}
         before = h['snowfall'][i - 72:i] if i >= 72 else []
         nacht = h['temperature_2m'][i - 9:i] if i >= 9 else []
-        if any(len(v) < 7 or None in v for k, v in part.items() if k not in ('visibility', 'cloud_cover_low')):
+        if any(len(v) < 7 or None in v for k, v in part.items() if k not in ('visibility', 'cloud_cover_low', 'snow_depth')):
             continue
         sicht = part.get('visibility') or []
         sicht = sum(x >= 3000 for x in sicht) / 7 if len(sicht) == 7 and None not in sicht else None
@@ -235,7 +235,9 @@ def tageswerte(h, hoehe):
             sonne=sonne,
             trocken=sum(x < 0.1 for x in part['precipitation']) / 7, regen=sum(part['rain']),
             neu_tag=sum(part['snowfall']), neu_vorher=sum(before) if before and None not in before else None,
-            sicht=sicht, nacht_min=min(nacht) if nacht and None not in nacht else None)
+            sicht=sicht, nacht_min=min(nacht) if nacht and None not in nacht else None,
+            # Modellschnee ohne Kunstschnee: nur zur Anzeige, wenn das Gebiet keine Schneehöhe meldet
+            schnee_modell=round(part['snow_depth'][3] * 100) if part.get('snow_depth') and part['snow_depth'][3] is not None else None)
     return out
 
 
@@ -248,7 +250,7 @@ def wetter(fetch, points):
             latitude=','.join(str(p[1]) for p in part), longitude=','.join(str(p[0]) for p in part),
             elevation=','.join(str(p[2]) if p[2] is not None else 'nan' for p in part),
             timezone='Europe/Berlin', past_days=3, forecast_days=TAGE,
-            hourly='temperature_2m,wind_gusts_10m,precipitation,rain,snowfall,sunshine_duration,visibility,cloud_cover_low'), safe=',')
+            hourly='temperature_2m,wind_gusts_10m,precipitation,rain,snowfall,sunshine_duration,visibility,cloud_cover_low,snow_depth'), safe=',')
         # 160 Punkte über 19 Tage zählen bei Open-Meteo als etwa 320 Abrufe: alle 2 Stunden bleibt unter 10.000 am Tag
         data = json.loads(fetch(url, 2 * 3600 - 300, 'Wetter'))
         for key, j in zip(keys[n:n + 60], data if isinstance(data, list) else [data]):
