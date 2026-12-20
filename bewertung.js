@@ -61,7 +61,8 @@
   function geschlossen(g, datum) {
     const s = g.saison, kurz = iso => `${iso.slice(8)}.${iso.slice(5, 7)}.`;
     if (s) {
-      if (datum < s.start) return `geschlossen, Saison beginnt am ${kurz(s.start)}`;
+      const laeuft = g.bericht && g.bericht.lifte_offen > 0;  // offene Lifte: die Saison hat schon begonnen
+      if (datum < s.start && !laeuft) return `geschlossen, Saison beginnt am ${kurz(s.start)}`;
       if (datum > s.ende) return `geschlossen, Saison endete am ${kurz(s.ende)}`;
       return null;
     }
