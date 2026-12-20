@@ -120,3 +120,15 @@ test('Pulveralarm in der App', () => {
   assert.deepEqual(B.pulveralarm(alt, morgen, TAG, 300), []);
   assert.deepEqual(B.pulveralarm(stand, morgen, TAG, 10), []);
 });
+
+test('geschlossen nur außerhalb der Saison', () => {
+  const saison = { start: '2026-12-01', ende: '2027-04-12' };
+  const zuGemeldet = { ...gebiet('a', { zu: true }), saison };
+  assert.equal(B.geschlossen(zuGemeldet, TAG), null);  // in der Saison zählt „closed“ nicht
+  assert.match(B.geschlossen({ ...gebiet('b'), saison: { start: '2026-12-26', ende: '2027-03-14' } }, TAG), /beginnt am 26\.12\./);
+  assert.match(B.geschlossen({ ...gebiet('c'), saison }, '2027-04-20'), /endete am 12\.04\./);
+  assert.match(B.geschlossen(gebiet('d', { zu: true }), TAG), /Saisonzeiten unbekannt/);
+  assert.equal(B.geschlossen(gebiet('e'), TAG), null);
+  const x = liste([zuGemeldet]);
+  assert.deepEqual(x.treffer.map(t => t.id), ['a']);
+});

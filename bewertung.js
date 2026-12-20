@@ -57,14 +57,26 @@
     return { art: 'griffig', text: 'Griffiger Pistenschnee', gut: true };
   }
 
-  function ausschluss(g, w, minuten, groesse, maxMin, minKm, mix = 'alle') {
+  // Geschlossen nur außerhalb der Saison. Ohne bekannte Saison gilt die Meldung der Snowcard.
+  function geschlossen(g, datum) {
+    const s = g.saison, kurz = iso => `${iso.slice(8)}.${iso.slice(5, 7)}.`;
+    if (s) {
+      if (datum < s.start) return `geschlossen, Saison beginnt am ${kurz(s.start)}`;
+      if (datum > s.ende) return `geschlossen, Saison endete am ${kurz(s.ende)}`;
+      return null;
+    }
+    return g.bericht && g.bericht.zu ? 'als geschlossen gemeldet (Saisonzeiten unbekannt)' : null;
+  }
+
+  function ausschluss(g, w, minuten, groesse, maxMin, minKm, mix = 'alle', datum = null) {
     const r = g.bericht;
     if (g.snowcard && g.snowcard.nur_fahrt) return 'Snow Card gilt hier nur für Berg- und Talfahrt';
     if (!g.einstiege.length) return 'keine Fahrzeit bekannt';
     if (!w) return 'keine Wetterdaten';
     if (!r) return 'kein aktueller Bericht';
-    if (r.zu) return 'heute als geschlossen gemeldet';
-    if (groesse == null) return 'keine Angaben zu offenen Liften und Pisten';
+    const zu = geschlossen(g, datum);
+    if (zu) return zu;
+    if (groesse == null) return r.lifte_offen === 0 ? 'Snowcard meldet keine offenen Lifte' : 'keine Angaben zu offenen Liften und Pisten';
     if (minuten > maxMin) return `zu weit (${minuten} min)`;
     if (groesse < minKm) {
       if (r.km_offen) return `zu klein (${r.km_offen.toFixed(1).replace('.', ',')} km offen)`;
@@ -97,7 +109,7 @@
       const w = g.wetter[datum], r = g.bericht;
       const minuten = g.einstiege.length ? Math.round(g.einstiege[0].min * faktor) : null;
       const groesse = r ? (r.km_offen || (r.lifte_offen ? r.lifte_offen * KM_JE_LIFT : null)) : null;
-      const grund = ausschluss(g, w, minuten, groesse, maxMin, minKm, mix);
+      const grund = ausschluss(g, w, minuten, groesse, maxMin, minKm, mix, datum);
       if (grund) { raus.push({ id: g.id, name: g.name, pos: g.berg, grund }); continue; }
       const neu = (w.neu_vorher || 0) + w.neu_tag;
       const teile = {
@@ -170,7 +182,7 @@
     const f = verkehrsfaktor(datum, stand.config), out = [];
     for (const g of stand.gebiete) {
       const r = g.bericht, w = g.wetter[datum];
-      if (!r || !w || !g.einstiege.length || r.zu || (g.snowcard || {}).nur_fahrt || !r.stand) continue;
+      if (!r || !w || !g.einstiege.length || geschlossen(g, datum) || (g.snowcard || {}).nur_fahrt || !r.stand) continue;
       if ((Date.parse(heute) - Date.parse(r.stand)) / 864e5 > 3) continue;
       const minuten = Math.round(g.einstiege[0].min * f), neu = (w.neu_vorher || 0) + w.neu_tag;
       if (minuten <= maxMin && neu >= regel.neuschnee_cm && w.sonne >= regel.sonne && (w.regen || 0) < 1)
@@ -179,7 +191,7 @@
     return out.sort((a, b) => b.neu * b.sonne - a.neu * a.sonne);
   }
 
-  const api = { pulveralarm, KRITERIEN, PROFILE, TAGE, MIX, LAWINE, clamp, verkehrsfaktor, wetterpunkte, schneequalitaet, rangliste,
+  const api = { geschlossen, pulveralarm, KRITERIEN, PROFILE, TAGE, MIX, LAWINE, clamp, verkehrsfaktor, wetterpunkte, schneequalitaet, rangliste,
     begruendung, antwort, gewichtVorschlag };
   if (typeof module !== 'undefined') module.exports = api; else root.Bewertung = api;
 })(typeof window !== 'undefined' ? window : globalThis);
