@@ -405,11 +405,32 @@ def skiinfo_detail(page, heute):
     return dict(stand=stand.isoformat() if stand else None, saison=saison)
 
 
+# Saisonzeiten von Hand für Gebiete ohne skiinfo-Eintrag
+SAISON = json.loads((ROOT / 'saison.json').read_text(encoding='utf-8')) if (ROOT / 'saison.json').exists() else {}
+
+# Snowcard-Name -> skiinfo-Name, wo die Namen zu verschieden sind (von Hand geprüft, Dezember 2026)
+SKIINFO_NAMEN = {
+    'Bergbahnen Pillersee - Buchensteinwand - St. Ulrich': 'Buchensteinwand', 'Bergwelt Hahnenkamm': 'Reutte Hahnenkamm',
+    'Elferbahnen Neustift': 'Elferlifte Neustift', 'Fendels - Ried - Prutz': 'Fendels', 'Glungezerbahn': 'Glungezer',
+    'Gschwandtkopflifte': 'Seefeld - Gschwandtkopf', 'Hochalmlifte Christlum - Achenkirch': 'Achensee - Christlum',
+    'Innsbruck Nordkettenbahnen': 'Innsbruck - Nordkette', 'Karwendel-Bergbahn - Pertisau': 'Achensee - Pertisau',
+    'Kössen': 'Hochkössen', 'Lienz Zettersfeld': 'Lienzer Bergbahnen - Zettersfeld - Hochstein', 'Muttereralmbahn': 'Muttereralm',
+    'Nesselwängle im Tannheimer Tal': 'Nesselwängle', 'Obertilliacher Bergbahnen': 'Obertilliach - Golzentipp',
+    'Patscherkofelbahn': 'Innsbruck Igls - Patscherkofel', 'Rofan Seilbahn - Maurach': 'Achensee - Maurach',
+    'Skigebiet Yappys Winterland Kirchdorf': 'Kirchdorf in Tirol', 'Skizentrum Sillian/ Hochpustertal': 'Sillian',
+    'Spieljochbahn Fügen': 'Fügen - Spieljoch', 'Steinplatte - Winklmoosalm': 'Steinplatte Waidring', 'Venter Seilbahnen': 'Vent',
+}
+
+
 def skiinfo(fetch, areas, heute):
     """{Snowcard-Name: Bericht im Snowcard-Format, ergänzt um Saison}. Nur für Gebiete der Snowcard-Liste."""
     rows = skiinfo_liste(fetch(SKIINFO + '/tirol/schneehoehen-schneebericht', 1800, 'skiinfo'))
     out = {}
+    nach_name = {r['name']: r for r in rows}
     for g in areas:
+        if nach_name.get(SKIINFO_NAMEN.get(g['name'])):
+            out[g['name']] = nach_name[SKIINFO_NAMEN[g['name']]]
+            continue
         mine = woerter(g['name'])
         score = [(len(mine & woerter(r['name'])) / len(mine | woerter(r['name'])), r) for r in rows if mine]
         best = max(score, key=lambda x: x[0], default=(0, None))
@@ -567,7 +588,9 @@ def laden():
         g['snowcard'] = dict(
             nur_fahrt=bool(re.search(SNOWCARD_NUR_FAHRT, g['name'])),
             hinweise=[h for m, h in SNOWCARD_HINWEIS.items() if any(re.search(m, x) for x in g['mitglieder'])])
-        g['saison'] = next((zweit[x]['saison'] for x in g['mitglieder'] if zweit.get(x, {}).get('saison')), None)
+        g['saison'] = next((dict(zweit[x]['saison'], quelle='skiinfo.de') for x in g['mitglieder'] if zweit.get(x, {}).get('saison')), None)
+        if not g['saison'] and isinstance(SAISON.get(g['name']), dict) and SAISON[g['name']]['ende'] >= heute:
+            g['saison'] = SAISON[g['name']]
         g['skiinfo'] = next((dict(url=zweit[x]['url']) for x in g['mitglieder'] if x in zweit), None)
         o = osm.get(g['name'], {})
         g['pisten'], g['huetten'], g['liftzeiten'] = o.get('pisten'), o.get('huetten', []), o.get('liftzeiten')

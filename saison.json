@@ -1,0 +1,8 @@
+{
+ "_hinweis": "Saisonzeiten 2026/27 für Gebiete, die skiinfo.de nicht führt. Von Hand im Netz gesucht am 20.12.2026; nur gilt, solange skiinfo nichts liefert. Jedes Jahr prüfen.",
+ "Wildkogel-Arena": {"start": "2026-12-05", "ende": "2027-04-04", "quelle": "Bergbahnen Wildkogel (Pressemitteilung)"},
+ "Bergeralm": {"start": "2026-11-28", "ende": "2027-04-04", "quelle": "bergfex.at, nicht bestätigt"},
+ "Zahmer Kaiser - Walchsee": {"start": "2026-12-11", "ende": "2027-03-17", "quelle": "hdsports.org, vorläufig"},
+ "Gerlosstein": {"start": "2026-12-04", "ende": "2027-04-11", "quelle": "Zillertal Arena (Saison des Verbunds)"},
+ "Schneeberglifte Thiersee": {"start": "2026-12-05", "ende": "2027-03-14", "quelle": "skiresort.info, nicht bestätigt"}
+}

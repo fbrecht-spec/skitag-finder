@@ -297,7 +297,7 @@ function karte(t) {
     Schneehöhe ist der höchste gemeldete Wert, Bericht vom ${r.stand.split('-').reverse().join('.')}.
     ${f > 1 ? `Fahrzeit ohne Verkehr: ${e.min} min.` : ''}
     ${t.einstiege.length > 1 ? `Weitere Einstiege: ${t.einstiege.slice(1).map(x => `${esc(x.name)} (${Math.round(x.min * f)} min)`).join(', ')}.` : ''}
-    ${t.saison ? `Saison voraussichtlich ${datumKurz(t.saison.start)} bis ${datumKurz(t.saison.ende)} (skiinfo.de).` : ''}
+    ${t.saison ? `Saison voraussichtlich ${datumKurz(t.saison.start)} bis ${datumKurz(t.saison.ende)} (${esc(t.saison.quelle || 'skiinfo.de')}).` : ''}
     ${t.liftzeiten ? `Liftzeiten laut OpenStreetMap: ${esc(t.liftzeiten.text)}.` : 'Tägliche Liftzeiten sind in keiner offenen Quelle verfügbar.'}</p>
   </details>
   ${huetten(t)}
