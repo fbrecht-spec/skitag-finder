@@ -13,6 +13,8 @@ from urllib.parse import urlencode
 import daten
 
 BOX = '46.6,10.0,47.75,12.95'  # Tirol samt Rand
+SB = r'\bSB\b|selbstbedien|self|cafeteria|bergrestaurant|panoramarestaurant|gipfelrestaurant|imbiss|snack'
+BAR = r'schirmbar|bar\b|iglu|après|apres|pub\b|disco|club'
 LIFTE = 'cable_car|gondola|chair_lift|drag_lift|t-bar|j-bar|platter|rope_tow|magic_carpet|mixed_lift'
 FARBE = dict(novice='blau', easy='blau', intermediate='rot', advanced='schwarz', expert='schwarz',
              freeride='route', extreme='route')
@@ -243,10 +245,15 @@ def main():
                   'Talstation' if abstand(h['p'], lw['pts'][0]) <= 150 else 'nahe')
             am_lift = dict(name=lw['tags']['name'], wo=wo, meter=round(lift[0]))
         sonne = sonnenwert(richtung, neigung)
-        pistennah = 1 - min(1, (an_piste or {}).get('meter', 150) / 150)
+        # Geschmack: Sonne, direkt an der Piste, schnell und günstig mit Selbstbedienung, keine Bars
+        pistennah = 1 - min(1, max(0, (an_piste or {}).get('meter', 150) - 30) / 90)
         terrasse = {'yes': True, 'no': False}.get(t.get('outdoor_seating'))
         selbst = {'yes': True, 'only': True, 'no': False}.get(t.get('self_service'))
-        wert = .5 * sonne + .3 * pistennah + .1 * bool(terrasse) + .1 * bool(selbst)
+        text = f"{t['name']} {t.get('description', '')}"
+        if selbst is None and (t.get('amenity') == 'fast_food' or re.search(SB, text, re.I)):
+            selbst = 'vermutet'
+        bar = t.get('amenity') in ('bar', 'pub') or bool(re.search(BAR, t['name'], re.I))
+        wert = .35 * sonne + .35 * pistennah + .2 * bool(selbst) + .1 * bool(terrasse) - .4 * bar
         out[name]['huetten'].append(dict(
             name=t['name'], hoehe=round(mitte), lage=lage_text(richtung, neigung), sonne=round(sonne, 2),
             piste=an_piste, lift=am_lift, terrasse=terrasse, selbstbedienung=selbst,

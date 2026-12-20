@@ -26,7 +26,7 @@
 "sonne": 0.02,
 "terrasse": null,
 "web": "https://www.zahmerkaiser.info/",
-"wert": 0.266
+"wert": 0.358
 }
 ],
 "liftzeiten": null,
@@ -65,7 +65,7 @@
 "sonne": 0.63,
 "terrasse": null,
 "web": null,
-"wert": 0.537
+"wert": 0.535
 },
 {
 "art": "Restaurant",
@@ -92,7 +92,7 @@
 "sonne": 0.16,
 "terrasse": true,
 "web": null,
-"wert": 0.398
+"wert": 0.464
 },
 {
 "art": "Restaurant",
@@ -119,7 +119,7 @@
 "sonne": 0.25,
 "terrasse": null,
 "web": "https://www.freisinger-baerenhuette.at/",
-"wert": 0.37
+"wert": 0.438
 },
 {
 "art": "Restaurant",
@@ -142,61 +142,61 @@
 "sonne": 0.24,
 "terrasse": null,
 "web": null,
-"wert": 0.341
+"wert": 0.398
 },
 {
-"art": "Bar",
-"hoehe": 2313,
-"lage": "Nordwesthang",
+"art": "Restaurant",
+"hoehe": 1598,
+"lage": "Nordosthang",
 "lift": {
-"meter": 45,
-"name": "Hoadlbahn",
-"wo": "Bergstation"
+"meter": 64,
+"name": "Kaserwald I",
+"wo": "Talstation"
 },
-"name": "Apres Ski und Schirmbar 2340 Hoadlhaus",
-"osm": "https://www.openstreetmap.org/way/876564910",
+"name": "Lizumerhof",
+"osm": "https://www.openstreetmap.org/node/441311452",
 "piste": {
 "farbe": "blau",
-"meter": 31,
+"meter": 45,
 "name": "Olympiaabfahrt Damen",
 "nummer": "1"
 },
 "punkt": [
-11.28138,
-47.18312
+11.30252,
+47.19336
 ],
 "selbstbedienung": null,
-"sonne": 0.19,
+"sonne": 0.23,
 "terrasse": null,
 "web": null,
-"wert": 0.331
+"wert": 0.373
 },
 {
 "art": "Restaurant",
-"hoehe": 1567,
-"lage": "Westhang",
+"hoehe": 2312,
+"lage": "Nordhang",
 "lift": {
-"meter": 125,
+"meter": 42,
 "name": "Hoadlbahn",
-"wo": "Talstation"
+"wo": "Bergstation"
 },
-"name": "Lizumalm",
-"osm": "https://www.openstreetmap.org/node/441309894",
+"name": "Hoadlhaus",
+"osm": "https://www.openstreetmap.org/way/31356315",
 "piste": {
-"farbe": "blau",
-"meter": 96,
-"name": null,
-"nummer": null
+"farbe": "schwarz",
+"meter": 42,
+"name": "Start Abfahrt Herren",
+"nummer": "15"
 },
 "punkt": [
-11.30374,
-47.19556
+11.28185,
+47.1833
 ],
 "selbstbedienung": null,
-"sonne": 0.44,
+"sonne": 0.0,
 "terrasse": null,
 "web": null,
-"wert": 0.329
+"wert": 0.304
 }
 ],
 "liftzeiten": null,
@@ -235,7 +235,7 @@
 "sonne": 0.99,
 "terrasse": true,
 "web": null,
-"wert": 0.873
+"wert": 0.798
 },
 {
 "art": "Restaurant",
@@ -262,7 +262,7 @@
 "sonne": 0.99,
 "terrasse": true,
 "web": null,
-"wert": 0.847
+"wert": 0.798
 },
 {
 "art": "Hütte",
@@ -289,7 +289,7 @@
 "sonne": 0.91,
 "terrasse": true,
 "web": null,
-"wert": 0.809
+"wert": 0.769
 },
 {
 "art": "Hütte",
@@ -316,7 +316,34 @@
 "sonne": 0.87,
 "terrasse": true,
 "web": "https://www.asitzbraeu.com/de/",
-"wert": 0.803
+"wert": 0.756
+},
+{
+"art": "Restaurant",
+"hoehe": 1712,
+"lage": "Südosthang",
+"lift": {
+"meter": 84,
+"name": "Limberg 8er",
+"wo": "nahe"
+},
+"name": "Simalalm",
+"osm": "https://www.openstreetmap.org/way/121635919",
+"piste": {
+"farbe": "blau",
+"meter": 25,
+"name": null,
+"nummer": "2"
+},
+"punkt": [
+12.64652,
+47.36275
+],
+"selbstbedienung": false,
+"sonne": 0.77,
+"terrasse": true,
+"web": null,
+"wert": 0.721
 },
 {
 "art": "Hütte",
@@ -343,34 +370,7 @@
 "sonne": 1.0,
 "terrasse": null,
 "web": null,
-"wert": 0.778
-},
-{
-"art": "Restaurant",
-"hoehe": 1621,
-"lage": "Südhang",
-"lift": {
-"meter": 69,
-"name": "Kohlmaisbahn II",
-"wo": "nahe"
-},
-"name": "Edel Weiss",
-"osm": "https://www.openstreetmap.org/node/4716675292",
-"piste": {
-"farbe": "blau",
-"meter": 13,
-"name": "Panoramaabfahrt",
-"nummer": "155"
-},
-"punkt": [
-12.65133,
-47.40601
-],
-"selbstbedienung": null,
-"sonne": 0.99,
-"terrasse": null,
-"web": null,
-"wert": 0.771
+"wert": 0.7
 }
 ],
 "liftzeiten": null,
@@ -384,6 +384,33 @@
 },
 "Bergeralm": {
 "huetten": [
+{
+"art": "Restaurant",
+"hoehe": 1578,
+"lage": "Nordhang",
+"lift": {
+"meter": 26,
+"name": "Kombibahn Hoher Turm",
+"wo": "Bergstation"
+},
+"name": "Panorama-Restaurant Bergeralm",
+"osm": "https://www.openstreetmap.org/node/243697943",
+"piste": {
+"farbe": "blau",
+"meter": 27,
+"name": null,
+"nummer": null
+},
+"punkt": [
+11.45416,
+47.07636
+],
+"selbstbedienung": null,
+"sonne": 0.03,
+"terrasse": null,
+"web": "https://www.bergeralm.net/panoramarestaurant/",
+"wert": 0.362
+},
 {
 "art": "Restaurant",
 "hoehe": 1582,
@@ -409,7 +436,7 @@
 "sonne": 0.03,
 "terrasse": null,
 "web": "https://www.bergeralm.net/baerentraum/",
-"wert": 0.281
+"wert": 0.362
 },
 {
 "art": "Bar",
@@ -436,34 +463,7 @@
 "sonne": 0.01,
 "terrasse": null,
 "web": null,
-"wert": 0.275
-},
-{
-"art": "Restaurant",
-"hoehe": 1578,
-"lage": "Nordhang",
-"lift": {
-"meter": 26,
-"name": "Kombibahn Hoher Turm",
-"wo": "Bergstation"
-},
-"name": "Panorama-Restaurant Bergeralm",
-"osm": "https://www.openstreetmap.org/node/243697943",
-"piste": {
-"farbe": "blau",
-"meter": 27,
-"name": null,
-"nummer": null
-},
-"punkt": [
-11.45416,
-47.07636
-],
-"selbstbedienung": null,
-"sonne": 0.03,
-"terrasse": null,
-"web": "https://www.bergeralm.net/panoramarestaurant/",
-"wert": 0.263
+"wert": -0.045
 }
 ],
 "liftzeiten": null,
@@ -498,11 +498,11 @@
 10.64701,
 47.47515
 ],
-"selbstbedienung": null,
+"selbstbedienung": "vermutet",
 "sonne": 0.85,
 "terrasse": null,
 "web": null,
-"wert": 0.679
+"wert": 0.848
 },
 {
 "art": "Restaurant",
@@ -525,38 +525,11 @@
 10.6481,
 47.47666
 ],
-"selbstbedienung": null,
+"selbstbedienung": "vermutet",
 "sonne": 0.81,
 "terrasse": null,
 "web": "http://members.aon.at/bast/bergbahn/bergrest.htm",
-"wert": 0.627
-},
-{
-"art": "Hütte",
-"hoehe": 1677,
-"lage": "Osthang",
-"lift": {
-"meter": 68,
-"name": "Hahnenkammbahn Höfen",
-"wo": "nahe"
-},
-"name": "Höfener Alm",
-"osm": "https://www.openstreetmap.org/way/81626059",
-"piste": {
-"farbe": "rot",
-"meter": 38,
-"name": null,
-"nummer": "3"
-},
-"punkt": [
-10.64952,
-47.47508
-],
-"selbstbedienung": null,
-"sonne": 0.59,
-"terrasse": null,
-"web": "https://www.hoefener-alm.at/",
-"wert": 0.519
+"wert": 0.796
 },
 {
 "art": "Restaurant",
@@ -583,7 +556,34 @@
 "sonne": 0.5,
 "terrasse": null,
 "web": "https://www.cilli-huette.at",
-"wert": 0.494
+"wert": 0.526
+},
+{
+"art": "Hütte",
+"hoehe": 1677,
+"lage": "Osthang",
+"lift": {
+"meter": 68,
+"name": "Hahnenkammbahn Höfen",
+"wo": "nahe"
+},
+"name": "Höfener Alm",
+"osm": "https://www.openstreetmap.org/way/81626059",
+"piste": {
+"farbe": "rot",
+"meter": 38,
+"name": null,
+"nummer": "3"
+},
+"punkt": [
+10.64952,
+47.47508
+],
+"selbstbedienung": null,
+"sonne": 0.59,
+"terrasse": null,
+"web": "https://www.hoefener-alm.at/",
+"wert": 0.526
 },
 {
 "art": "Restaurant",
@@ -610,7 +610,7 @@
 "sonne": 0.52,
 "terrasse": null,
 "web": null,
-"wert": 0.48
+"wert": 0.495
 },
 {
 "art": "Bar",
@@ -637,7 +637,7 @@
 "sonne": 0.52,
 "terrasse": null,
 "web": null,
-"wert": 0.427
+"wert": -0.009
 }
 ],
 "liftzeiten": null,
@@ -676,7 +676,7 @@
 "sonne": 0.75,
 "terrasse": true,
 "web": null,
-"wert": 0.713
+"wert": 0.709
 },
 {
 "art": "Restaurant",
@@ -703,57 +703,7 @@
 "sonne": 0.86,
 "terrasse": null,
 "web": null,
-"wert": 0.682
-},
-{
-"art": "Restaurant",
-"hoehe": 1349,
-"lage": "flache, offene Lage",
-"lift": null,
-"name": "Restaurant Mirabell",
-"osm": "https://www.openstreetmap.org/node/944101732",
-"piste": {
-"farbe": "blau",
-"meter": 65,
-"name": "Verbindungsweg Mooslift - Karlift",
-"nummer": null
-},
-"punkt": [
-10.74546,
-47.40788
-],
-"selbstbedienung": null,
-"sonne": 0.75,
-"terrasse": true,
-"web": "https://www.mirabell-zugspitzblick.at/restaurant-mirabell.html",
-"wert": 0.645
-},
-{
-"art": "Restaurant",
-"hoehe": 1455,
-"lage": "flache, offene Lage",
-"lift": {
-"meter": 39,
-"name": "Egghof Sun Jet",
-"wo": "Bergstation"
-},
-"name": "Das View - the Pop-Up",
-"osm": "https://www.openstreetmap.org/node/340062898",
-"piste": {
-"farbe": "blau",
-"meter": 19,
-"name": "Familienabfahrt Emmne",
-"nummer": "5"
-},
-"punkt": [
-10.75731,
-47.4131
-],
-"selbstbedienung": null,
-"sonne": 0.75,
-"terrasse": null,
-"web": "https://www.dasview.at/",
-"wert": 0.637
+"wert": 0.649
 },
 {
 "art": "Restaurant",
@@ -780,30 +730,80 @@
 "sonne": 0.57,
 "terrasse": true,
 "web": "http://www.rimmlstube.at",
-"wert": 0.624
+"wert": 0.649
 },
 {
-"art": "Café",
-"hoehe": 1345,
+"art": "Restaurant",
+"hoehe": 1455,
 "lage": "flache, offene Lage",
-"lift": null,
-"name": "By Fred",
-"osm": "https://www.openstreetmap.org/node/6013471207",
+"lift": {
+"meter": 39,
+"name": "Egghof Sun Jet",
+"wo": "Bergstation"
+},
+"name": "Das View - the Pop-Up",
+"osm": "https://www.openstreetmap.org/node/340062898",
 "piste": {
 "farbe": "blau",
-"meter": 129,
+"meter": 19,
+"name": "Familienabfahrt Emmne",
+"nummer": "5"
+},
+"punkt": [
+10.75731,
+47.4131
+],
+"selbstbedienung": null,
+"sonne": 0.75,
+"terrasse": null,
+"web": "https://www.dasview.at/",
+"wert": 0.612
+},
+{
+"art": "Restaurant",
+"hoehe": 1349,
+"lage": "flache, offene Lage",
+"lift": null,
+"name": "Restaurant Mirabell",
+"osm": "https://www.openstreetmap.org/node/944101732",
+"piste": {
+"farbe": "blau",
+"meter": 65,
 "name": "Verbindungsweg Mooslift - Karlift",
 "nummer": null
 },
 "punkt": [
-10.74633,
-47.40776
+10.74546,
+47.40788
 ],
 "selbstbedienung": null,
 "sonne": 0.75,
 "terrasse": true,
+"web": "https://www.mirabell-zugspitzblick.at/restaurant-mirabell.html",
+"wert": 0.576
+},
+{
+"art": "Hütte",
+"hoehe": 1495,
+"lage": "Westhang",
+"lift": null,
+"name": "Kögelehütte",
+"osm": "https://www.openstreetmap.org/node/1348444866",
+"piste": {
+"farbe": "rot",
+"meter": 17,
+"name": "Tuiftal",
+"nummer": "18"
+},
+"punkt": [
+10.72525,
+47.39998
+],
+"selbstbedienung": null,
+"sonne": 0.33,
+"terrasse": null,
 "web": null,
-"wert": 0.517
+"wert": 0.465
 }
 ],
 "liftzeiten": null,
@@ -842,7 +842,7 @@
 "sonne": 0.9,
 "terrasse": null,
 "web": null,
-"wert": 0.696
+"wert": 0.663
 },
 {
 "art": "Restaurant",
@@ -869,7 +869,7 @@
 "sonne": 0.75,
 "terrasse": null,
 "web": "https://www.segnal.at/2-0-Sunnalm.html",
-"wert": 0.569
+"wert": 0.523
 }
 ],
 "liftzeiten": null,
@@ -924,34 +924,7 @@
 "sonne": 0.99,
 "terrasse": true,
 "web": "https://www.hochfeldern-alm.at/",
-"wert": 0.808
-},
-{
-"art": "Restaurant",
-"hoehe": 1509,
-"lage": "Südhang",
-"lift": {
-"meter": 49,
-"name": "Klämmli",
-"wo": "Talstation"
-},
-"name": "Tirolerhaus",
-"osm": "https://www.openstreetmap.org/way/61577692",
-"piste": {
-"farbe": "blau",
-"meter": 49,
-"name": null,
-"nummer": null
-},
-"punkt": [
-10.9692,
-47.38529
-],
-"selbstbedienung": null,
-"sonne": 0.99,
-"terrasse": null,
-"web": null,
-"wert": 0.695
+"wert": 0.743
 },
 {
 "art": "Restaurant",
@@ -978,7 +951,34 @@
 "sonne": 0.91,
 "terrasse": null,
 "web": "http://www.ganghoferhuette.at/",
-"wert": 0.674
+"wert": 0.629
+},
+{
+"art": "Restaurant",
+"hoehe": 1509,
+"lage": "Südhang",
+"lift": {
+"meter": 49,
+"name": "Klämmli",
+"wo": "Talstation"
+},
+"name": "Tirolerhaus",
+"osm": "https://www.openstreetmap.org/way/61577692",
+"piste": {
+"farbe": "blau",
+"meter": 49,
+"name": null,
+"nummer": null
+},
+"punkt": [
+10.9692,
+47.38529
+],
+"selbstbedienung": null,
+"sonne": 0.99,
+"terrasse": null,
+"web": null,
+"wert": 0.621
 },
 {
 "art": "Hütte",
@@ -1005,7 +1005,7 @@
 "sonne": 0.93,
 "terrasse": null,
 "web": "https://www.ehrwalderalm.at",
-"wert": 0.668
+"wert": 0.605
 }
 ],
 "liftzeiten": null,
@@ -1044,7 +1044,7 @@
 "sonne": 0.75,
 "terrasse": null,
 "web": "https://zugspitze.de/de/Unsere-Bergwelten/Gastronomie/Gletscher-2600",
-"wert": 0.641
+"wert": 0.612
 },
 {
 "art": "Restaurant",
@@ -1067,7 +1067,7 @@
 "sonne": 0.61,
 "terrasse": true,
 "web": "https://www.gamsalm-ehrwald.at/",
-"wert": 0.515
+"wert": 0.408
 },
 {
 "art": "Restaurant",
@@ -1094,7 +1094,7 @@
 "sonne": 0.17,
 "terrasse": true,
 "web": null,
-"wert": 0.362
+"wert": 0.386
 }
 ],
 "liftzeiten": null,
@@ -1133,7 +1133,7 @@
 "sonne": 0.01,
 "terrasse": null,
 "web": "http://www.elferhuette.at/",
-"wert": 0.367
+"wert": 0.554
 },
 {
 "art": "Restaurant",
@@ -1156,11 +1156,11 @@
 11.32269,
 47.09853
 ],
-"selbstbedienung": null,
+"selbstbedienung": "vermutet",
 "sonne": 0.04,
 "terrasse": null,
 "web": "https://www.panoramarestaurant-elfer.at/",
-"wert": 0.206
+"wert": 0.461
 }
 ],
 "liftzeiten": null,
@@ -1199,61 +1199,7 @@
 "sonne": 0.75,
 "terrasse": null,
 "web": null,
-"wert": 0.609
-},
-{
-"art": "Bar",
-"hoehe": 1386,
-"lage": "Westhang",
-"lift": {
-"meter": 69,
-"name": "Hammerlift",
-"wo": "Talstation"
-},
-"name": "Schneebar",
-"osm": "https://www.openstreetmap.org/node/1094765382",
-"piste": {
-"farbe": "blau",
-"meter": 74,
-"name": "Hammer 1",
-"nummer": null
-},
-"punkt": [
-10.67958,
-47.05227
-],
-"selbstbedienung": null,
-"sonne": 0.58,
-"terrasse": null,
-"web": null,
-"wert": 0.444
-},
-{
-"art": "Bar",
-"hoehe": 1380,
-"lage": "Westhang",
-"lift": {
-"meter": 115,
-"name": "Hammerlift",
-"wo": "Talstation"
-},
-"name": "Lolly Pub",
-"osm": "https://www.openstreetmap.org/node/1094765376",
-"piste": {
-"farbe": "blau",
-"meter": 120,
-"name": "Hammer 1",
-"nummer": null
-},
-"punkt": [
-10.67911,
-47.05254
-],
-"selbstbedienung": null,
-"sonne": 0.68,
-"terrasse": null,
-"web": null,
-"wert": 0.398
+"wert": 0.601
 },
 {
 "art": "Restaurant",
@@ -1280,7 +1226,61 @@
 "sonne": 0.29,
 "terrasse": null,
 "web": null,
-"wert": 0.363
+"wert": 0.406
+},
+{
+"art": "Bar",
+"hoehe": 1386,
+"lage": "Westhang",
+"lift": {
+"meter": 69,
+"name": "Hammerlift",
+"wo": "Talstation"
+},
+"name": "Schneebar",
+"osm": "https://www.openstreetmap.org/node/1094765382",
+"piste": {
+"farbe": "blau",
+"meter": 74,
+"name": "Hammer 1",
+"nummer": null
+},
+"punkt": [
+10.67958,
+47.05227
+],
+"selbstbedienung": null,
+"sonne": 0.58,
+"terrasse": null,
+"web": null,
+"wert": -0.017
+},
+{
+"art": "Bar",
+"hoehe": 1380,
+"lage": "Westhang",
+"lift": {
+"meter": 115,
+"name": "Hammerlift",
+"wo": "Talstation"
+},
+"name": "Lolly Pub",
+"osm": "https://www.openstreetmap.org/node/1094765376",
+"piste": {
+"farbe": "blau",
+"meter": 120,
+"name": "Hammer 1",
+"nummer": null
+},
+"punkt": [
+10.67911,
+47.05254
+],
+"selbstbedienung": null,
+"sonne": 0.68,
+"terrasse": null,
+"web": null,
+"wert": -0.163
 }
 ],
 "liftzeiten": null,
@@ -1315,56 +1315,7 @@
 "sonne": 0.75,
 "terrasse": true,
 "web": "http://www.umundauf.com/",
-"wert": 0.745
-},
-{
-"art": "Restaurant",
-"hoehe": 1146,
-"lage": "Südwesthang",
-"lift": {
-"meter": 149,
-"name": "Übungslift Märchenwiese",
-"wo": "Talstation"
-},
-"name": "Burgschenke",
-"osm": "https://www.openstreetmap.org/way/92342010",
-"piste": {
-"farbe": "blau",
-"meter": 149,
-"name": null,
-"nummer": "8"
-},
-"punkt": [
-10.5558,
-47.50236
-],
-"selbstbedienung": null,
-"sonne": 0.82,
-"terrasse": null,
-"web": null,
-"wert": 0.41
-},
-{
-"art": "Hütte",
-"hoehe": 1509,
-"lage": "Osthang",
-"lift": {
-"meter": 60,
-"name": "Breitenberg Hochalpbahn",
-"wo": "Talstation"
-},
-"name": "Hochalphütte",
-"osm": "https://www.openstreetmap.org/way/204983717",
-"piste": null,
-"punkt": [
-10.56857,
-47.54781
-],
-"selbstbedienung": null,
-"sonne": 0.53,
-"terrasse": true,
-"web": "https://hochalphuette.com/",
-"wert": 0.366
+"wert": 0.712
 },
 {
 "art": "Restaurant",
@@ -1391,7 +1342,7 @@
 "sonne": 0.05,
 "terrasse": null,
 "web": "https://www.sonnenhof-tirol.com/",
-"wert": 0.281
+"wert": 0.369
 },
 {
 "art": "Restaurant",
@@ -1418,7 +1369,7 @@
 "sonne": 0.01,
 "terrasse": null,
 "web": "https://www.tirolerstadl.de/",
-"wert": 0.254
+"wert": 0.354
 },
 {
 "art": "Restaurant",
@@ -1445,7 +1396,56 @@
 "sonne": 0.01,
 "terrasse": null,
 "web": null,
-"wert": 0.254
+"wert": 0.354
+},
+{
+"art": "Restaurant",
+"hoehe": 1146,
+"lage": "Südwesthang",
+"lift": {
+"meter": 149,
+"name": "Übungslift Märchenwiese",
+"wo": "Talstation"
+},
+"name": "Burgschenke",
+"osm": "https://www.openstreetmap.org/way/92342010",
+"piste": {
+"farbe": "blau",
+"meter": 149,
+"name": null,
+"nummer": "8"
+},
+"punkt": [
+10.5558,
+47.50236
+],
+"selbstbedienung": null,
+"sonne": 0.82,
+"terrasse": null,
+"web": null,
+"wert": 0.286
+},
+{
+"art": "Hütte",
+"hoehe": 1509,
+"lage": "Osthang",
+"lift": {
+"meter": 60,
+"name": "Breitenberg Hochalpbahn",
+"wo": "Talstation"
+},
+"name": "Hochalphütte",
+"osm": "https://www.openstreetmap.org/way/204983717",
+"piste": null,
+"punkt": [
+10.56857,
+47.54781
+],
+"selbstbedienung": null,
+"sonne": 0.53,
+"terrasse": true,
+"web": "https://hochalphuette.com/",
+"wert": 0.286
 }
 ],
 "liftzeiten": null,
@@ -1484,7 +1484,7 @@
 "sonne": 0.79,
 "terrasse": true,
 "web": null,
-"wert": 0.735
+"wert": 0.724
 },
 {
 "art": "Restaurant",
@@ -1511,7 +1511,7 @@
 "sonne": 0.34,
 "terrasse": null,
 "web": null,
-"wert": 0.397
+"wert": 0.445
 }
 ],
 "liftzeiten": null,
@@ -1550,30 +1550,7 @@
 "sonne": 0.36,
 "terrasse": null,
 "web": null,
-"wert": 0.433
-},
-{
-"art": "Restaurant",
-"hoehe": 1662,
-"lage": "Westhang",
-"lift": null,
-"name": "Neue Kotahornalm",
-"osm": "https://www.openstreetmap.org/way/295093339",
-"piste": {
-"farbe": "rot",
-"meter": 90,
-"name": null,
-"nummer": "2"
-},
-"punkt": [
-11.90456,
-47.19974
-],
-"selbstbedienung": null,
-"sonne": 0.4,
-"terrasse": true,
-"web": null,
-"wert": 0.418
+"wert": 0.477
 },
 {
 "art": "Restaurant",
@@ -1600,34 +1577,30 @@
 "sonne": 0.08,
 "terrasse": null,
 "web": null,
-"wert": 0.309
+"wert": 0.379
 },
 {
-"art": "Bar",
-"hoehe": 1080,
-"lage": "Nordhang",
-"lift": {
-"meter": 145,
-"name": "Gerlossteinbahn",
-"wo": "nahe"
-},
-"name": "Gerlosstein Lodge",
-"osm": "https://www.openstreetmap.org/way/292673478",
+"art": "Restaurant",
+"hoehe": 1662,
+"lage": "Westhang",
+"lift": null,
+"name": "Neue Kotahornalm",
+"osm": "https://www.openstreetmap.org/way/295093339",
 "piste": {
 "farbe": "rot",
-"meter": 52,
+"meter": 90,
 "name": null,
-"nummer": "1a"
+"nummer": "2"
 },
 "punkt": [
-11.90335,
-47.21303
+11.90456,
+47.19974
 ],
 "selbstbedienung": null,
-"sonne": 0.02,
-"terrasse": null,
+"sonne": 0.4,
+"terrasse": true,
 "web": null,
-"wert": 0.207
+"wert": 0.356
 },
 {
 "art": "Restaurant",
@@ -1654,7 +1627,34 @@
 "sonne": 0.03,
 "terrasse": null,
 "web": null,
-"wert": 0.181
+"wert": 0.219
+},
+{
+"art": "Bar",
+"hoehe": 1080,
+"lage": "Nordhang",
+"lift": {
+"meter": 145,
+"name": "Gerlossteinbahn",
+"wo": "nahe"
+},
+"name": "Gerlosstein Lodge",
+"osm": "https://www.openstreetmap.org/way/292673478",
+"piste": {
+"farbe": "rot",
+"meter": 52,
+"name": null,
+"nummer": "1a"
+},
+"punkt": [
+11.90335,
+47.21303
+],
+"selbstbedienung": null,
+"sonne": 0.02,
+"terrasse": null,
+"web": null,
+"wert": -0.128
 }
 ],
 "liftzeiten": null,
@@ -1668,29 +1668,6 @@
 },
 "Glungezerbahn": {
 "huetten": [
-{
-"art": "Restaurant",
-"hoehe": 2024,
-"lage": "Westhang",
-"lift": null,
-"name": "Tulfein Alm",
-"osm": "https://www.openstreetmap.org/way/171636115",
-"piste": {
-"farbe": "rot",
-"meter": 86,
-"name": "Tulfeinalm Abfahrt",
-"nummer": "4"
-},
-"punkt": [
-11.52757,
-47.22314
-],
-"selbstbedienung": null,
-"sonne": 0.42,
-"terrasse": null,
-"web": null,
-"wert": 0.34
-},
 {
 "art": "Restaurant",
 "hoehe": 1311,
@@ -1712,7 +1689,7 @@
 "sonne": 0.26,
 "terrasse": null,
 "web": "http://www.panoramagasthaus.at",
-"wert": 0.338
+"wert": 0.381
 },
 {
 "art": "Restaurant",
@@ -1735,30 +1712,7 @@
 "sonne": 0.09,
 "terrasse": null,
 "web": "https://www.tulferhuette.at",
-"wert": 0.273
-},
-{
-"art": "Restaurant",
-"hoehe": 1375,
-"lage": "Nordwesthang",
-"lift": null,
-"name": "Gluckserhütte",
-"osm": "https://www.openstreetmap.org/node/1836557483",
-"piste": {
-"farbe": "blau",
-"meter": 47,
-"name": "Familienabfahrt",
-"nummer": "1a"
-},
-"punkt": [
-11.5526,
-47.25216
-],
-"selbstbedienung": null,
-"sonne": 0.08,
-"terrasse": null,
-"web": "http://www.gluckserhuette.at/",
-"wert": 0.245
+"wert": 0.358
 },
 {
 "art": "Restaurant",
@@ -1785,7 +1739,53 @@
 "sonne": 0.0,
 "terrasse": null,
 "web": "https://www.halsmarter.at/",
-"wert": 0.224
+"wert": 0.316
+},
+{
+"art": "Restaurant",
+"hoehe": 1375,
+"lage": "Nordwesthang",
+"lift": null,
+"name": "Gluckserhütte",
+"osm": "https://www.openstreetmap.org/node/1836557483",
+"piste": {
+"farbe": "blau",
+"meter": 47,
+"name": "Familienabfahrt",
+"nummer": "1a"
+},
+"punkt": [
+11.5526,
+47.25216
+],
+"selbstbedienung": null,
+"sonne": 0.08,
+"terrasse": null,
+"web": "http://www.gluckserhuette.at/",
+"wert": 0.311
+},
+{
+"art": "Restaurant",
+"hoehe": 2024,
+"lage": "Westhang",
+"lift": null,
+"name": "Tulfein Alm",
+"osm": "https://www.openstreetmap.org/way/171636115",
+"piste": {
+"farbe": "rot",
+"meter": 86,
+"name": "Tulfeinalm Abfahrt",
+"nummer": "4"
+},
+"punkt": [
+11.52757,
+47.22314
+],
+"selbstbedienung": null,
+"sonne": 0.42,
+"terrasse": null,
+"web": null,
+"wert": 0.28
 }
 ],
 "liftzeiten": null,
@@ -1820,7 +1820,34 @@
 "sonne": 0.92,
 "terrasse": true,
 "web": null,
-"wert": 0.83
+"wert": 0.772
+},
+{
+"art": "Restaurant",
+"hoehe": 1944,
+"lage": "Osthang",
+"lift": {
+"meter": 77,
+"name": "Glocknerblick",
+"wo": "nahe"
+},
+"name": "Bergrestaurant Glocknerblick",
+"osm": "https://www.openstreetmap.org/node/2425599648",
+"piste": {
+"farbe": "schwarz",
+"meter": 42,
+"name": null,
+"nummer": "18"
+},
+"punkt": [
+12.62363,
+47.01041
+],
+"selbstbedienung": "vermutet",
+"sonne": 0.67,
+"terrasse": null,
+"web": null,
+"wert": 0.738
 },
 {
 "art": "Restaurant",
@@ -1847,7 +1874,7 @@
 "sonne": 0.75,
 "terrasse": true,
 "web": "https://www.adlerlounge.at/",
-"wert": 0.757
+"wert": 0.712
 },
 {
 "art": "Restaurant",
@@ -1874,34 +1901,7 @@
 "sonne": 0.75,
 "terrasse": true,
 "web": "https://gamsalm.at/",
-"wert": 0.621
-},
-{
-"art": "Restaurant",
-"hoehe": 1944,
-"lage": "Osthang",
-"lift": {
-"meter": 77,
-"name": "Glocknerblick",
-"wo": "nahe"
-},
-"name": "Bergrestaurant Glocknerblick",
-"osm": "https://www.openstreetmap.org/node/2425599648",
-"piste": {
-"farbe": "schwarz",
-"meter": 42,
-"name": null,
-"nummer": "18"
-},
-"punkt": [
-12.62363,
-47.01041
-],
-"selbstbedienung": null,
-"sonne": 0.67,
-"terrasse": null,
-"web": null,
-"wert": 0.551
+"wert": 0.53
 },
 {
 "art": "Restaurant",
@@ -1928,34 +1928,34 @@
 "sonne": 0.44,
 "terrasse": null,
 "web": null,
-"wert": 0.482
+"wert": 0.505
 },
 {
 "art": "Restaurant",
-"hoehe": 2301,
-"lage": "Osthang",
+"hoehe": 2007,
+"lage": "Nordwesthang",
 "lift": {
-"meter": 20,
-"name": "Blauspitz",
-"wo": "Bergstation"
+"meter": 93,
+"name": "Goldried II",
+"wo": "nahe"
 },
-"name": "Blauspitz",
-"osm": "https://www.openstreetmap.org/way/234127553",
+"name": "Bergrettungshütte",
+"osm": "https://www.openstreetmap.org/way/152791560",
 "piste": {
-"farbe": "rot",
-"meter": 22,
+"farbe": "blau",
+"meter": 38,
 "name": null,
-"nummer": null
+"nummer": "2a"
 },
 "punkt": [
-12.60677,
-47.01508
+12.57293,
+46.99197
 ],
 "selbstbedienung": null,
-"sonne": 0.32,
-"terrasse": null,
+"sonne": 0.18,
+"terrasse": true,
 "web": null,
-"wert": 0.417
+"wert": 0.483
 }
 ],
 "liftzeiten": null,
@@ -1994,7 +1994,7 @@
 "sonne": 0.26,
 "terrasse": true,
 "web": "https://skigebiet-seefeld.at/sommer/skigebiet_appartement_seefeld/gastronomie-hutten/sonnenalm/",
-"wert": 0.456
+"wert": 0.514
 },
 {
 "art": "Restaurant",
@@ -2017,11 +2017,11 @@
 11.18008,
 47.31398
 ],
-"selbstbedienung": null,
+"selbstbedienung": "vermutet",
 "sonne": 0.22,
 "terrasse": null,
 "web": "https://www.bergrestaurant-seefeld.at/",
-"wert": 0.305
+"wert": 0.141
 }
 ],
 "liftzeiten": null,
@@ -2035,29 +2035,6 @@
 },
 "Hintertuxer Gletscher": {
 "huetten": [
-{
-"art": "Hütte",
-"hoehe": 2308,
-"lage": "Südhang",
-"lift": null,
-"name": "Tuxerjoch Haus",
-"osm": "https://www.openstreetmap.org/way/121648748",
-"piste": {
-"farbe": "blau",
-"meter": 42,
-"name": "Tuxerjoch",
-"nummer": "17"
-},
-"punkt": [
-11.64953,
-47.09887
-],
-"selbstbedienung": null,
-"sonne": 1.0,
-"terrasse": null,
-"web": null,
-"wert": 0.716
-},
 {
 "art": "Restaurant",
 "hoehe": 3050,
@@ -2083,34 +2060,30 @@
 "sonne": 0.75,
 "terrasse": true,
 "web": null,
-"wert": 0.687
+"wert": 0.658
 },
 {
-"art": "Bar",
-"hoehe": 2022,
-"lage": "Osthang",
-"lift": {
-"meter": 18,
-"name": "10er Tuxer Ferner",
-"wo": "Bergstation"
-},
-"name": "Schirmbar",
-"osm": "https://www.openstreetmap.org/way/1170341761",
+"art": "Hütte",
+"hoehe": 2308,
+"lage": "Südhang",
+"lift": null,
+"name": "Tuxerjoch Haus",
+"osm": "https://www.openstreetmap.org/way/121648748",
 "piste": {
 "farbe": "blau",
-"meter": 18,
-"name": null,
-"nummer": null
+"meter": 42,
+"name": "Tuxerjoch",
+"nummer": "17"
 },
 "punkt": [
-11.66324,
-47.0967
+11.64953,
+47.09887
 ],
 "selbstbedienung": null,
-"sonne": 0.59,
+"sonne": 1.0,
 "terrasse": null,
 "web": null,
-"wert": 0.561
+"wert": 0.653
 },
 {
 "art": "Restaurant",
@@ -2137,7 +2110,7 @@
 "sonne": 0.54,
 "terrasse": null,
 "web": null,
-"wert": 0.522
+"wert": 0.541
 },
 {
 "art": "Restaurant",
@@ -2164,7 +2137,7 @@
 "sonne": 0.03,
 "terrasse": null,
 "web": null,
-"wert": 0.281
+"wert": 0.36
 },
 {
 "art": "Restaurant",
@@ -2191,7 +2164,34 @@
 "sonne": 0.01,
 "terrasse": null,
 "web": null,
-"wert": 0.178
+"wert": 0.222
+},
+{
+"art": "Bar",
+"hoehe": 2022,
+"lage": "Osthang",
+"lift": {
+"meter": 18,
+"name": "10er Tuxer Ferner",
+"wo": "Bergstation"
+},
+"name": "Schirmbar",
+"osm": "https://www.openstreetmap.org/way/1170341761",
+"piste": {
+"farbe": "blau",
+"meter": 18,
+"name": null,
+"nummer": null
+},
+"punkt": [
+11.66324,
+47.0967
+],
+"selbstbedienung": null,
+"sonne": 0.59,
+"terrasse": null,
+"web": null,
+"wert": 0.158
 }
 ],
 "liftzeiten": null,
@@ -2205,33 +2205,6 @@
 },
 "Hochalmlifte Christlum - Achenkirch": {
 "huetten": [
-{
-"art": "Bar",
-"hoehe": 1226,
-"lage": "Südhang",
-"lift": {
-"meter": 121,
-"name": "Christlum",
-"wo": "Talstation"
-},
-"name": "Christlum Lounge",
-"osm": "https://www.openstreetmap.org/way/549990290",
-"piste": {
-"farbe": null,
-"meter": 26,
-"name": null,
-"nummer": null
-},
-"punkt": [
-11.68356,
-47.50631
-],
-"selbstbedienung": true,
-"sonne": 0.98,
-"terrasse": true,
-"web": null,
-"wert": 0.937
-},
 {
 "art": "Restaurant",
 "hoehe": 1232,
@@ -2257,7 +2230,7 @@
 "sonne": 0.91,
 "terrasse": true,
 "web": null,
-"wert": 0.866
+"wert": 0.913
 },
 {
 "art": "Restaurant",
@@ -2284,7 +2257,34 @@
 "sonne": 0.14,
 "terrasse": null,
 "web": null,
-"wert": 0.439
+"wert": 0.598
+},
+{
+"art": "Bar",
+"hoehe": 1226,
+"lage": "Südhang",
+"lift": {
+"meter": 121,
+"name": "Christlum",
+"wo": "Talstation"
+},
+"name": "Christlum Lounge",
+"osm": "https://www.openstreetmap.org/way/549990290",
+"piste": {
+"farbe": null,
+"meter": 26,
+"name": null,
+"nummer": null
+},
+"punkt": [
+11.68356,
+47.50631
+],
+"selbstbedienung": true,
+"sonne": 0.98,
+"terrasse": true,
+"web": null,
+"wert": 0.593
 },
 {
 "art": "Restaurant",
@@ -2311,7 +2311,7 @@
 "sonne": 0.25,
 "terrasse": null,
 "web": null,
-"wert": 0.372
+"wert": 0.438
 }
 ],
 "liftzeiten": {
@@ -2328,33 +2328,6 @@
 },
 "Hochoetz - Oetz": {
 "huetten": [
-{
-"art": "Bar",
-"hoehe": 1527,
-"lage": "Südhang",
-"lift": {
-"meter": 45,
-"name": "Ochsengartenbahn",
-"wo": "Talstation"
-},
-"name": "Ottos Einkehr",
-"osm": "https://www.openstreetmap.org/way/196671267",
-"piste": {
-"farbe": "rot",
-"meter": 45,
-"name": "Skiroute 6 Ochsengarten",
-"nummer": null
-},
-"punkt": [
-10.93252,
-47.22759
-],
-"selbstbedienung": null,
-"sonne": 0.98,
-"terrasse": null,
-"web": null,
-"wert": 0.699
-},
 {
 "art": "Hütte",
 "hoehe": 2088,
@@ -2380,34 +2353,7 @@
 "sonne": 0.63,
 "terrasse": null,
 "web": "https://www.bielefelder-huette.at",
-"wert": 0.523
-},
-{
-"art": "Bar",
-"hoehe": 2094,
-"lage": "Westhang",
-"lift": {
-"meter": 128,
-"name": "Brunnenkopf",
-"wo": "nahe"
-},
-"name": "Heustadl",
-"osm": "https://www.openstreetmap.org/node/1568148246",
-"piste": {
-"farbe": "rot",
-"meter": 15,
-"name": "Brunnenkopf Süd",
-"nummer": "1"
-},
-"punkt": [
-10.93321,
-47.20757
-],
-"selbstbedienung": null,
-"sonne": 0.4,
-"terrasse": null,
-"web": null,
-"wert": 0.472
+"wert": 0.505
 },
 {
 "art": "Restaurant",
@@ -2434,34 +2380,7 @@
 "sonne": 0.34,
 "terrasse": null,
 "web": null,
-"wert": 0.418
-},
-{
-"art": "Bar",
-"hoehe": 2002,
-"lage": "Nordwesthang",
-"lift": {
-"meter": 14,
-"name": "Weselelift",
-"wo": "Bergstation"
-},
-"name": "Schirmbar",
-"osm": "https://www.openstreetmap.org/way/465002667",
-"piste": {
-"farbe": "blau",
-"meter": 40,
-"name": null,
-"nummer": null
-},
-"punkt": [
-10.93112,
-47.21222
-],
-"selbstbedienung": null,
-"sonne": 0.13,
-"terrasse": true,
-"web": null,
-"wert": 0.387
+"wert": 0.467
 },
 {
 "art": "Restaurant",
@@ -2488,7 +2407,88 @@
 "sonne": 0.05,
 "terrasse": true,
 "web": null,
-"wert": 0.333
+"wert": 0.403
+},
+{
+"art": "Restaurant",
+"hoehe": 1953,
+"lage": "Nordhang",
+"lift": {
+"meter": 72,
+"name": "Wetterkreuzbahn",
+"wo": "nahe"
+},
+"name": "Balbach Alm",
+"osm": "https://www.openstreetmap.org/way/196671126",
+"piste": {
+"farbe": "blau",
+"meter": 35,
+"name": "Ziehweg",
+"nummer": null
+},
+"punkt": [
+10.94158,
+47.21687
+],
+"selbstbedienung": null,
+"sonne": 0.01,
+"terrasse": null,
+"web": null,
+"wert": 0.334
+},
+{
+"art": "Bar",
+"hoehe": 1527,
+"lage": "Südhang",
+"lift": {
+"meter": 45,
+"name": "Ochsengartenbahn",
+"wo": "Talstation"
+},
+"name": "Ottos Einkehr",
+"osm": "https://www.openstreetmap.org/way/196671267",
+"piste": {
+"farbe": "rot",
+"meter": 45,
+"name": "Skiroute 6 Ochsengarten",
+"nummer": null
+},
+"punkt": [
+10.93252,
+47.22759
+],
+"selbstbedienung": null,
+"sonne": 0.98,
+"terrasse": null,
+"web": null,
+"wert": 0.234
+},
+{
+"art": "Bar",
+"hoehe": 2094,
+"lage": "Westhang",
+"lift": {
+"meter": 128,
+"name": "Brunnenkopf",
+"wo": "nahe"
+},
+"name": "Heustadl",
+"osm": "https://www.openstreetmap.org/node/1568148246",
+"piste": {
+"farbe": "rot",
+"meter": 15,
+"name": "Brunnenkopf Süd",
+"nummer": "1"
+},
+"punkt": [
+10.93321,
+47.20757
+],
+"selbstbedienung": null,
+"sonne": 0.4,
+"terrasse": null,
+"web": null,
+"wert": 0.092
 }
 ],
 "liftzeiten": null,
@@ -2527,88 +2527,7 @@
 "sonne": 0.92,
 "terrasse": true,
 "web": "https://www.stalderhuette.at/",
-"wert": 0.796
-},
-{
-"art": "Bar",
-"hoehe": 2361,
-"lage": "flache, offene Lage",
-"lift": {
-"meter": 29,
-"name": "Doppelsesselbahn Sechszeiger",
-"wo": "Bergstation"
-},
-"name": "Schirmbar",
-"osm": "https://www.openstreetmap.org/node/13766495458",
-"piste": {
-"farbe": "rot",
-"meter": 27,
-"name": "Sechszeiger-Abfahrt",
-"nummer": null
-},
-"punkt": [
-10.78708,
-47.16164
-],
-"selbstbedienung": null,
-"sonne": 0.75,
-"terrasse": null,
-"web": null,
-"wert": 0.621
-},
-{
-"art": "Bar",
-"hoehe": 1460,
-"lage": "Südwesthang",
-"lift": {
-"meter": 59,
-"name": "Lisslift",
-"wo": "Talstation"
-},
-"name": "Liss Schirmbar",
-"osm": "https://www.openstreetmap.org/way/1261251815",
-"piste": {
-"farbe": "blau",
-"meter": 58,
-"name": "Talabfahrt",
-"nummer": null
-},
-"punkt": [
-10.75795,
-47.15243
-],
-"selbstbedienung": null,
-"sonne": 0.87,
-"terrasse": null,
-"web": null,
-"wert": 0.619
-},
-{
-"art": "Bar",
-"hoehe": 1462,
-"lage": "Südwesthang",
-"lift": {
-"meter": 59,
-"name": "Hochzeigerbahn",
-"wo": "Talstation"
-},
-"name": "Illegal",
-"osm": "https://www.openstreetmap.org/node/11711506473",
-"piste": {
-"farbe": "blau",
-"meter": 52,
-"name": "Talabfahrt",
-"nummer": null
-},
-"punkt": [
-10.7589,
-47.15176
-],
-"selbstbedienung": null,
-"sonne": 0.84,
-"terrasse": null,
-"web": null,
-"wert": 0.616
+"wert": 0.767
 },
 {
 "art": "Restaurant",
@@ -2635,34 +2554,111 @@
 "sonne": 0.75,
 "terrasse": null,
 "web": "https://www.tanzalm-jerzens.com/",
-"wert": 0.615
+"wert": 0.611
 },
 {
-"art": "Bar",
+"art": "Restaurant",
+"hoehe": 2003,
+"lage": "Westhang",
+"lift": {
+"meter": 33,
+"name": "Hochzeigerbahn",
+"wo": "Bergstation"
+},
+"name": "Zeigerrestaurant",
+"osm": "https://www.openstreetmap.org/way/39850468",
+"piste": {
+"farbe": "blau",
+"meter": 33,
+"name": "Familienabfahrt",
+"nummer": null
+},
+"punkt": [
+10.7805,
+47.15346
+],
+"selbstbedienung": null,
+"sonne": 0.53,
+"terrasse": null,
+"web": null,
+"wert": 0.524
+},
+{
+"art": "Restaurant",
+"hoehe": 2106,
+"lage": "Westhang",
+"lift": null,
+"name": "Kalbenalm",
+"osm": "https://www.openstreetmap.org/way/40899537",
+"piste": {
+"farbe": "rot",
+"meter": 48,
+"name": "Sechszeiger-Abfahrt",
+"nummer": null
+},
+"punkt": [
+10.77402,
+47.16343
+],
+"selbstbedienung": null,
+"sonne": 0.63,
+"terrasse": null,
+"web": null,
+"wert": 0.502
+},
+{
+"art": "Restaurant",
 "hoehe": 1457,
 "lage": "Südwesthang",
 "lift": {
-"meter": 53,
-"name": "Hochzeigerbahn",
+"meter": 85,
+"name": "Lisslift",
 "wo": "Talstation"
 },
-"name": "Hennenstall",
-"osm": "https://www.openstreetmap.org/way/229415574",
+"name": "Egger Lounge",
+"osm": "https://www.openstreetmap.org/node/11720442368",
 "piste": {
 "farbe": "blau",
-"meter": 53,
+"meter": 85,
 "name": "Talabfahrt",
 "nummer": null
 },
 "punkt": [
-10.75811,
-47.15208
+10.75758,
+47.15246
 ],
 "selbstbedienung": null,
-"sonne": 0.82,
+"sonne": 0.88,
+"terrasse": null,
+"web": "https://www.egger-lounge.at/",
+"wert": 0.442
+},
+{
+"art": "Bar",
+"hoehe": 2361,
+"lage": "flache, offene Lage",
+"lift": {
+"meter": 29,
+"name": "Doppelsesselbahn Sechszeiger",
+"wo": "Bergstation"
+},
+"name": "Schirmbar",
+"osm": "https://www.openstreetmap.org/node/13766495458",
+"piste": {
+"farbe": "rot",
+"meter": 27,
+"name": "Sechszeiger-Abfahrt",
+"nummer": null
+},
+"punkt": [
+10.78708,
+47.16164
+],
+"selbstbedienung": null,
+"sonne": 0.75,
 "terrasse": null,
 "web": null,
-"wert": 0.605
+"wert": 0.212
 }
 ],
 "liftzeiten": null,
@@ -2701,7 +2697,7 @@
 "sonne": 0.97,
 "terrasse": null,
 "web": "https://www.kashuette.com/",
-"wert": 0.734
+"wert": 0.69
 },
 {
 "art": "Restaurant",
@@ -2724,7 +2720,7 @@
 "sonne": 0.84,
 "terrasse": null,
 "web": "https://www.wedelhuette.at/",
-"wert": 0.675
+"wert": 0.644
 },
 {
 "art": "Restaurant",
@@ -2751,34 +2747,34 @@
 "sonne": 0.8,
 "terrasse": null,
 "web": null,
-"wert": 0.673
+"wert": 0.631
 },
 {
-"art": "Café",
-"hoehe": 1480,
-"lage": "flache, offene Lage",
+"art": "Restaurant",
+"hoehe": 1484,
+"lage": "Westhang",
 "lift": {
-"meter": 28,
+"meter": 69,
 "name": "8er Jet",
 "wo": "Talstation"
 },
-"name": "8er Treff",
-"osm": "https://www.openstreetmap.org/node/14499842301",
+"name": "Panorama SB Restaurant",
+"osm": "https://www.openstreetmap.org/node/10659697296",
 "piste": {
 "farbe": "blau",
-"meter": 10,
+"meter": 62,
 "name": "8er Jet Berg zu Tal",
 "nummer": "13"
 },
 "punkt": [
-11.77659,
-47.26494
+11.77722,
+47.26517
 ],
-"selbstbedienung": null,
-"sonne": 0.75,
+"selbstbedienung": "vermutet",
+"sonne": 0.54,
 "terrasse": null,
 "web": null,
-"wert": 0.655
+"wert": 0.614
 },
 {
 "art": "Restaurant",
@@ -2805,34 +2801,34 @@
 "sonne": 0.75,
 "terrasse": null,
 "web": "https://www.kristallhuette.at/",
-"wert": 0.619
+"wert": 0.613
 },
 {
-"art": "Restaurant",
-"hoehe": 2326,
-"lage": "Osthang",
+"art": "Café",
+"hoehe": 1480,
+"lage": "flache, offene Lage",
 "lift": {
-"meter": 14,
-"name": "Wimbachexpress",
-"wo": "Bergstation"
+"meter": 28,
+"name": "8er Jet",
+"wo": "Talstation"
 },
-"name": "Albergo",
-"osm": "https://www.openstreetmap.org/node/6187838672",
+"name": "8er Treff",
+"osm": "https://www.openstreetmap.org/node/14499842301",
 "piste": {
-"farbe": "rot",
-"meter": 6,
-"name": null,
-"nummer": "5"
+"farbe": "blau",
+"meter": 10,
+"name": "8er Jet Berg zu Tal",
+"nummer": "13"
 },
 "punkt": [
-11.82667,
-47.25811
+11.77659,
+47.26494
 ],
 "selbstbedienung": null,
-"sonne": 0.66,
+"sonne": 0.75,
 "terrasse": null,
-"web": "https://www.albergo.at/",
-"wert": 0.618
+"web": null,
+"wert": 0.612
 }
 ],
 "liftzeiten": null,
@@ -2876,7 +2872,7 @@
 "sonne": 0.62,
 "terrasse": true,
 "web": null,
-"wert": 0.602
+"wert": 0.574
 }
 ],
 "liftzeiten": null,
@@ -2915,7 +2911,7 @@
 "sonne": 0.86,
 "terrasse": true,
 "web": "https://seegrube.at/",
-"wert": 0.767
+"wert": 0.746
 },
 {
 "art": "Restaurant",
@@ -2937,7 +2933,7 @@
 "sonne": 0.99,
 "terrasse": null,
 "web": null,
-"wert": 0.493
+"wert": 0.345
 }
 ],
 "liftzeiten": null,
@@ -2951,6 +2947,33 @@
 },
 "Ischgl - Silvretta Arena": {
 "huetten": [
+{
+"art": "Imbiss",
+"hoehe": 1835,
+"lage": "flache, offene Lage",
+"lift": {
+"meter": 15,
+"name": "Bodenalpbahn",
+"wo": "Talstation"
+},
+"name": "Bodenalp-Kiosk",
+"osm": "https://www.openstreetmap.org/node/1647173135",
+"piste": {
+"farbe": "blau",
+"meter": 15,
+"name": "40b",
+"nummer": "40b"
+},
+"punkt": [
+10.28577,
+46.96714
+],
+"selbstbedienung": "vermutet",
+"sonne": 0.75,
+"terrasse": null,
+"web": null,
+"wert": 0.812
+},
 {
 "art": "Restaurant",
 "hoehe": 1713,
@@ -2972,61 +2995,34 @@
 "sonne": 0.96,
 "terrasse": true,
 "web": "https://www.almraus.ch/",
-"wert": 0.828
+"wert": 0.784
 },
 {
 "art": "Restaurant",
-"hoehe": 2273,
-"lage": "Südhang",
+"hoehe": 1916,
+"lage": "Nordwesthang",
 "lift": {
-"meter": 54,
-"name": "Milolift",
+"meter": 27,
+"name": "Gampenbahn",
 "wo": "Talstation"
 },
-"name": "Skihaus Alp Trida",
-"osm": "https://www.openstreetmap.org/node/324007508",
+"name": "Ischgl Slope Food",
+"osm": "https://www.openstreetmap.org/node/363928790",
 "piste": {
 "farbe": "blau",
-"meter": 22,
+"meter": 9,
 "name": null,
 "nummer": null
 },
 "punkt": [
-10.3749,
-46.97855
+10.28154,
+46.95679
 ],
-"selbstbedienung": null,
-"sonne": 0.99,
-"terrasse": null,
+"selbstbedienung": true,
+"sonne": 0.25,
+"terrasse": true,
 "web": null,
-"wert": 0.752
-},
-{
-"art": "Restaurant",
-"hoehe": 2378,
-"lage": "Südhang",
-"lift": {
-"meter": 100,
-"name": "Grivaleabahn",
-"wo": "nahe"
-},
-"name": "Alp Bella",
-"osm": "https://www.openstreetmap.org/node/14076757644",
-"piste": {
-"farbe": "rot",
-"meter": 23,
-"name": null,
-"nummer": null
-},
-"punkt": [
-10.38541,
-46.98598
-],
-"selbstbedienung": null,
-"sonne": 0.99,
-"terrasse": null,
-"web": null,
-"wert": 0.747
+"wert": 0.738
 },
 {
 "art": "Restaurant",
@@ -3053,61 +3049,61 @@
 "sonne": 0.99,
 "terrasse": null,
 "web": null,
-"wert": 0.743
+"wert": 0.698
 },
 {
 "art": "Restaurant",
-"hoehe": 2452,
+"hoehe": 2273,
 "lage": "Südhang",
 "lift": {
-"meter": 64,
-"name": "Blais Grondalift",
+"meter": 54,
+"name": "Milolift",
 "wo": "Talstation"
 },
-"name": "Salaas",
-"osm": "https://www.openstreetmap.org/way/138957448",
+"name": "Skihaus Alp Trida",
+"osm": "https://www.openstreetmap.org/node/324007508",
 "piste": {
 "farbe": "blau",
-"meter": 25,
+"meter": 22,
 "name": null,
 "nummer": null
 },
 "punkt": [
-10.35301,
-46.97005
+10.3749,
+46.97855
 ],
 "selbstbedienung": null,
-"sonne": 0.97,
-"terrasse": null,
-"web": "https://www.ischgl.com/skihuette-bergrestaurant-salaas-schweiz.de.htm",
-"wert": 0.737
-},
-{
-"art": "Restaurant",
-"hoehe": 2288,
-"lage": "Südhang",
-"lift": {
-"meter": 64,
-"name": "Alp Trida Sattelbahn",
-"wo": "Talstation"
-},
-"name": "Alp Trida",
-"osm": "https://www.openstreetmap.org/way/138957789",
-"piste": {
-"farbe": "blau",
-"meter": 29,
-"name": null,
-"nummer": null
-},
-"punkt": [
-10.37304,
-46.97867
-],
-"selbstbedienung": null,
-"sonne": 0.97,
+"sonne": 0.99,
 "terrasse": null,
 "web": null,
-"wert": 0.729
+"wert": 0.697
+},
+{
+"art": "Restaurant",
+"hoehe": 2378,
+"lage": "Südhang",
+"lift": {
+"meter": 100,
+"name": "Grivaleabahn",
+"wo": "nahe"
+},
+"name": "Alp Bella",
+"osm": "https://www.openstreetmap.org/node/14076757644",
+"piste": {
+"farbe": "rot",
+"meter": 23,
+"name": null,
+"nummer": null
+},
+"punkt": [
+10.38541,
+46.98598
+],
+"selbstbedienung": null,
+"sonne": 0.99,
+"terrasse": null,
+"web": null,
+"wert": 0.695
 }
 ],
 "liftzeiten": null,
@@ -3121,6 +3117,87 @@
 },
 "Jöchelspitze - Lechtal": {
 "huetten": [
+{
+"art": "Restaurant",
+"hoehe": 1659,
+"lage": "flache, offene Lage",
+"lift": {
+"meter": 101,
+"name": "Körbliftle",
+"wo": "Talstation"
+},
+"name": "SB-Restaurant Salober",
+"osm": "https://www.openstreetmap.org/node/1581084133",
+"piste": {
+"farbe": "blau",
+"meter": 42,
+"name": null,
+"nummer": null
+},
+"punkt": [
+10.12853,
+47.26566
+],
+"selbstbedienung": "vermutet",
+"sonne": 0.75,
+"terrasse": true,
+"web": null,
+"wert": 0.866
+},
+{
+"art": "Imbiss",
+"hoehe": 1847,
+"lage": "Südhang",
+"lift": {
+"meter": 42,
+"name": "Nassereinbahn",
+"wo": "Bergstation"
+},
+"name": "SB Restaurant Gampen",
+"osm": "https://www.openstreetmap.org/node/1684100755",
+"piste": {
+"farbe": "blau",
+"meter": 45,
+"name": null,
+"nummer": null
+},
+"punkt": [
+10.25077,
+47.13734
+],
+"selbstbedienung": "vermutet",
+"sonne": 0.98,
+"terrasse": null,
+"web": null,
+"wert": 0.836
+},
+{
+"art": "Imbiss",
+"hoehe": 1284,
+"lage": "flache, offene Lage",
+"lift": {
+"meter": 45,
+"name": "Nassereinbahn",
+"wo": "Talstation"
+},
+"name": "Pizza Kebab House",
+"osm": "https://www.openstreetmap.org/node/9659822482",
+"piste": {
+"farbe": "blau",
+"meter": 13,
+"name": "Piste Nassereinlift",
+"nummer": null
+},
+"punkt": [
+10.27309,
+47.13434
+],
+"selbstbedienung": "vermutet",
+"sonne": 0.75,
+"terrasse": null,
+"web": null,
+"wert": 0.812
+},
 {
 "art": "Restaurant",
 "hoehe": 1847,
@@ -3146,7 +3223,34 @@
 "sonne": 1.0,
 "terrasse": true,
 "web": null,
-"wert": 0.854
+"wert": 0.799
+},
+{
+"art": "Imbiss",
+"hoehe": 1697,
+"lage": "Südhang",
+"lift": {
+"meter": 85,
+"name": "Übungslift Oberlech",
+"wo": "nahe"
+},
+"name": "SB Salome",
+"osm": "https://www.openstreetmap.org/node/2677585351",
+"piste": {
+"farbe": "blau",
+"meter": 58,
+"name": "Grubenalpe - Oberlech - Lech",
+"nummer": "210"
+},
+"punkt": [
+10.13866,
+47.2203
+],
+"selbstbedienung": "vermutet",
+"sonne": 0.99,
+"terrasse": null,
+"web": null,
+"wert": 0.788
 },
 {
 "art": "Restaurant",
@@ -3173,115 +3277,7 @@
 "sonne": 0.95,
 "terrasse": true,
 "web": null,
-"wert": 0.82
-},
-{
-"art": "Restaurant",
-"hoehe": 2617,
-"lage": "Südhang",
-"lift": {
-"meter": 12,
-"name": "Vallugabahn II",
-"wo": "Talstation"
-},
-"name": "Valluga View",
-"osm": "https://www.openstreetmap.org/node/5318918359",
-"piste": {
-"farbe": "rot",
-"meter": 4,
-"name": "Vallugagrat",
-"nummer": "92"
-},
-"punkt": [
-10.21329,
-47.15466
-],
-"selbstbedienung": null,
-"sonne": 0.99,
-"terrasse": null,
-"web": null,
-"wert": 0.785
-},
-{
-"art": "Restaurant",
-"hoehe": 1567,
-"lage": "Südosthang",
-"lift": {
-"meter": 119,
-"name": "Hinterwieslift",
-"wo": "nahe"
-},
-"name": "Rud-Alpe",
-"osm": "https://www.openstreetmap.org/node/1780450500",
-"piste": {
-"farbe": "blau",
-"meter": 22,
-"name": "Hinterwies - Rudalpe",
-"nummer": "207"
-},
-"punkt": [
-10.13451,
-47.21089
-],
-"selbstbedienung": null,
-"sonne": 0.96,
-"terrasse": null,
-"web": "https://rud-alpe.at/",
-"wert": 0.735
-},
-{
-"art": "Bar",
-"hoehe": 1846,
-"lage": "Südhang",
-"lift": {
-"meter": 50,
-"name": "Gampenbahn",
-"wo": "Bergstation"
-},
-"name": "Gampenbar",
-"osm": "https://www.openstreetmap.org/node/5318918344",
-"piste": {
-"farbe": "blau",
-"meter": 35,
-"name": null,
-"nummer": null
-},
-"punkt": [
-10.25034,
-47.13724
-],
-"selbstbedienung": null,
-"sonne": 1.0,
-"terrasse": null,
-"web": null,
-"wert": 0.729
-},
-{
-"art": "Restaurant",
-"hoehe": 1784,
-"lage": "Südwesthang",
-"lift": {
-"meter": 72,
-"name": "St. Christophbahn",
-"wo": "Talstation"
-},
-"name": "Hospiz Alm",
-"osm": "https://www.openstreetmap.org/node/1707101962",
-"piste": {
-"farbe": "rot",
-"meter": 22,
-"name": "Skiroute - Arlbergpassroute",
-"nummer": "66"
-},
-"punkt": [
-10.21564,
-47.12781
-],
-"selbstbedienung": null,
-"sonne": 0.94,
-"terrasse": null,
-"web": "https://www.hospiz.com",
-"wert": 0.724
+"wert": 0.783
 }
 ],
 "liftzeiten": null,
@@ -3295,6 +3291,137 @@
 },
 "Kappl": {
 "huetten": [
+{
+"art": "Imbiss",
+"hoehe": 1851,
+"lage": "Südosthang",
+"lift": {
+"meter": 45,
+"name": "Förderband Sunny I",
+"wo": "Bergstation"
+},
+"name": "Sunny Mountain",
+"osm": "https://www.openstreetmap.org/way/95498410",
+"piste": {
+"farbe": "blau",
+"meter": 31,
+"name": null,
+"nummer": null
+},
+"punkt": [
+10.35783,
+47.06716
+],
+"selbstbedienung": "vermutet",
+"sonne": 0.85,
+"terrasse": null,
+"web": null,
+"wert": 0.842
+},
+{
+"art": "Imbiss",
+"hoehe": 1732,
+"lage": "Südosthang",
+"lift": {
+"meter": 83,
+"name": "Gongallbahn",
+"wo": "Talstation"
+},
+"name": "Huisleralm",
+"osm": "https://www.openstreetmap.org/way/137318561",
+"piste": {
+"farbe": "rot",
+"meter": 27,
+"name": null,
+"nummer": null
+},
+"punkt": [
+10.36544,
+47.07133
+],
+"selbstbedienung": "vermutet",
+"sonne": 0.82,
+"terrasse": null,
+"web": "https://www.zangerlebau.at/huisleralm/",
+"wert": 0.838
+},
+{
+"art": "Imbiss",
+"hoehe": 1850,
+"lage": "Südosthang",
+"lift": {
+"meter": 38,
+"name": "Förderband Sunny III",
+"wo": "Bergstation"
+},
+"name": "Sunny Mountain Kiosk",
+"osm": "https://www.openstreetmap.org/way/966537809",
+"piste": {
+"farbe": "blau",
+"meter": 14,
+"name": null,
+"nummer": null
+},
+"punkt": [
+10.35694,
+47.06636
+],
+"selbstbedienung": "vermutet",
+"sonne": 0.79,
+"terrasse": null,
+"web": null,
+"wert": 0.825
+},
+{
+"art": "Imbiss",
+"hoehe": 1808,
+"lage": "Osthang",
+"lift": {
+"meter": 31,
+"name": "Mardinalift",
+"wo": "Talstation"
+},
+"name": "Bock-Alm",
+"osm": "https://www.openstreetmap.org/way/95498454",
+"piste": {
+"farbe": "blau",
+"meter": 31,
+"name": null,
+"nummer": null
+},
+"punkt": [
+10.36093,
+47.06741
+],
+"selbstbedienung": "vermutet",
+"sonne": 0.52,
+"terrasse": null,
+"web": null,
+"wert": 0.729
+},
+{
+"art": "Restaurant",
+"hoehe": 2109,
+"lage": "Südhang",
+"lift": null,
+"name": "Almstüberl Kappl Dias",
+"osm": "https://www.openstreetmap.org/way/137321583",
+"piste": {
+"farbe": "blau",
+"meter": 23,
+"name": null,
+"nummer": null
+},
+"punkt": [
+10.35041,
+47.07064
+],
+"selbstbedienung": null,
+"sonne": 1.0,
+"terrasse": null,
+"web": null,
+"wert": 0.699
+},
 {
 "art": "Restaurant",
 "hoehe": 2134,
@@ -3320,138 +3447,7 @@
 "sonne": 0.98,
 "terrasse": null,
 "web": null,
-"wert": 0.768
-},
-{
-"art": "Restaurant",
-"hoehe": 2109,
-"lage": "Südhang",
-"lift": null,
-"name": "Almstüberl Kappl Dias",
-"osm": "https://www.openstreetmap.org/way/137321583",
-"piste": {
-"farbe": "blau",
-"meter": 23,
-"name": null,
-"nummer": null
-},
-"punkt": [
-10.35041,
-47.07064
-],
-"selbstbedienung": null,
-"sonne": 1.0,
-"terrasse": null,
-"web": null,
-"wert": 0.752
-},
-{
-"art": "Imbiss",
-"hoehe": 1850,
-"lage": "Südosthang",
-"lift": {
-"meter": 38,
-"name": "Förderband Sunny III",
-"wo": "Bergstation"
-},
-"name": "Sunny Mountain Kiosk",
-"osm": "https://www.openstreetmap.org/way/966537809",
-"piste": {
-"farbe": "blau",
-"meter": 14,
-"name": null,
-"nummer": null
-},
-"punkt": [
-10.35694,
-47.06636
-],
-"selbstbedienung": null,
-"sonne": 0.79,
-"terrasse": null,
-"web": null,
-"wert": 0.665
-},
-{
-"art": "Imbiss",
-"hoehe": 1851,
-"lage": "Südosthang",
-"lift": {
-"meter": 45,
-"name": "Förderband Sunny I",
-"wo": "Bergstation"
-},
-"name": "Sunny Mountain",
-"osm": "https://www.openstreetmap.org/way/95498410",
-"piste": {
-"farbe": "blau",
-"meter": 31,
-"name": null,
-"nummer": null
-},
-"punkt": [
-10.35783,
-47.06716
-],
-"selbstbedienung": null,
-"sonne": 0.85,
-"terrasse": null,
-"web": null,
-"wert": 0.661
-},
-{
-"art": "Restaurant",
-"hoehe": 1732,
-"lage": "Südosthang",
-"lift": {
-"meter": 84,
-"name": "Gongallbahn",
-"wo": "Talstation"
-},
-"name": "Huisleralm",
-"osm": "https://www.openstreetmap.org/node/11370694613",
-"piste": {
-"farbe": "rot",
-"meter": 27,
-"name": null,
-"nummer": null
-},
-"punkt": [
-10.36544,
-47.07133
-],
-"selbstbedienung": null,
-"sonne": 0.82,
-"terrasse": null,
-"web": "https://huisleralm.at/",
-"wert": 0.657
-},
-{
-"art": "Restaurant",
-"hoehe": 1864,
-"lage": "Südosthang",
-"lift": {
-"meter": 87,
-"name": "Förderband Sunny III",
-"wo": "Bergstation"
-},
-"name": "Alpengasthof Dias",
-"osm": "https://www.openstreetmap.org/way/95498401",
-"piste": {
-"farbe": "blau",
-"meter": 32,
-"name": null,
-"nummer": null
-},
-"punkt": [
-10.35698,
-47.06714
-],
-"selbstbedienung": null,
-"sonne": 0.77,
-"terrasse": null,
-"web": "http://alpengasthof-dias.kappl.at/",
-"wert": 0.623
+"wert": 0.694
 }
 ],
 "liftzeiten": null,
@@ -3490,7 +3486,7 @@
 "sonne": 0.18,
 "terrasse": true,
 "web": "https://www.karwendel-bergbahn.at/gasthaus.html",
-"wert": 0.472
+"wert": 0.515
 },
 {
 "art": "Restaurant",
@@ -3513,7 +3509,7 @@
 "sonne": 0.12,
 "terrasse": null,
 "web": "https://www.achensee.com/map-detail/baerenbadalm/",
-"wert": 0.173
+"wert": 0.146
 }
 ],
 "liftzeiten": null,
@@ -3552,7 +3548,7 @@
 "sonne": 0.16,
 "terrasse": null,
 "web": "https://www.katzenkopf-leutasch.at/",
-"wert": 0.358
+"wert": 0.408
 }
 ],
 "liftzeiten": null,
@@ -3585,34 +3581,7 @@
 "sonne": 0.81,
 "terrasse": null,
 "web": null,
-"wert": 0.678
-},
-{
-"art": "Restaurant",
-"hoehe": 2742,
-"lage": "Nordosthang",
-"lift": {
-"meter": 74,
-"name": "Karlesjochbahn",
-"wo": "Talstation"
-},
-"name": "Gletscherrestaurant Weißsee",
-"osm": "https://www.openstreetmap.org/way/122366124",
-"piste": {
-"farbe": "blau",
-"meter": 60,
-"name": "Südtiroler Weg",
-"nummer": "14"
-},
-"punkt": [
-10.71263,
-46.86373
-],
-"selbstbedienung": null,
-"sonne": 0.23,
-"terrasse": null,
-"web": "https://www.kaunertaler-gletscher.at",
-"wert": 0.296
+"wert": 0.633
 },
 {
 "art": "Restaurant",
@@ -3639,7 +3608,34 @@
 "sonne": 0.04,
 "terrasse": null,
 "web": "https://www.maseben.it/",
-"wert": 0.283
+"wert": 0.363
+},
+{
+"art": "Restaurant",
+"hoehe": 2742,
+"lage": "Nordosthang",
+"lift": {
+"meter": 74,
+"name": "Karlesjochbahn",
+"wo": "Talstation"
+},
+"name": "Gletscherrestaurant Weißsee",
+"osm": "https://www.openstreetmap.org/way/122366124",
+"piste": {
+"farbe": "blau",
+"meter": 60,
+"name": "Südtiroler Weg",
+"nummer": "14"
+},
+"punkt": [
+10.71263,
+46.86373
+],
+"selbstbedienung": null,
+"sonne": 0.23,
+"terrasse": null,
+"web": "https://www.kaunertaler-gletscher.at",
+"wert": 0.315
 }
 ],
 "liftzeiten": null,
@@ -3678,7 +3674,7 @@
 "sonne": 0.32,
 "terrasse": null,
 "web": "https://hecherhaus.at/",
-"wert": 0.403
+"wert": 0.463
 }
 ],
 "liftzeiten": null,
@@ -3717,7 +3713,57 @@
 "sonne": 0.89,
 "terrasse": true,
 "web": null,
-"wert": 0.813
+"wert": 0.76
+},
+{
+"art": "Restaurant",
+"hoehe": 1548,
+"lage": "Südosthang",
+"lift": null,
+"name": "Jägerwurzhütte",
+"osm": "https://www.openstreetmap.org/way/305429693",
+"piste": {
+"farbe": "blau",
+"meter": 22,
+"name": "Jägerwurz",
+"nummer": "66"
+},
+"punkt": [
+12.39241,
+47.36748
+],
+"selbstbedienung": null,
+"sonne": 0.84,
+"terrasse": true,
+"web": null,
+"wert": 0.743
+},
+{
+"art": "Restaurant",
+"hoehe": 1231,
+"lage": "Südosthang",
+"lift": {
+"meter": 52,
+"name": "Panoramabahn Kitzbüheler Alpen I",
+"wo": "Bergstation"
+},
+"name": "Mooralm",
+"osm": "https://www.openstreetmap.org/way/948833958",
+"piste": {
+"farbe": "rot",
+"meter": 30,
+"name": null,
+"nummer": null
+},
+"punkt": [
+12.40868,
+47.29993
+],
+"selbstbedienung": null,
+"sonne": 0.8,
+"terrasse": true,
+"web": "https://www.mooralm.info/",
+"wert": 0.731
 },
 {
 "art": "Restaurant",
@@ -3744,30 +3790,34 @@
 "sonne": 0.96,
 "terrasse": true,
 "web": "https://www.trattenbachalm.at/",
-"wert": 0.79
+"wert": 0.728
 },
 {
 "art": "Restaurant",
-"hoehe": 1548,
-"lage": "Südosthang",
-"lift": null,
-"name": "Jägerwurzhütte",
-"osm": "https://www.openstreetmap.org/way/305429693",
+"hoehe": 1860,
+"lage": "flache, offene Lage",
+"lift": {
+"meter": 64,
+"name": "Bärenbadkogel II",
+"wo": "Bergstation"
+},
+"name": "Bärenbadalm",
+"osm": "https://www.openstreetmap.org/node/4716145835",
 "piste": {
 "farbe": "blau",
-"meter": 22,
-"name": "Jägerwurz",
-"nummer": "66"
+"meter": 17,
+"name": null,
+"nummer": null
 },
 "punkt": [
-12.39241,
-47.36748
+12.38034,
+47.34025
 ],
 "selbstbedienung": null,
-"sonne": 0.84,
+"sonne": 0.75,
 "terrasse": true,
-"web": null,
-"wert": 0.775
+"web": "https://www.baerenbadalm.at/category/news/",
+"wert": 0.712
 },
 {
 "art": "Restaurant",
@@ -3794,61 +3844,7 @@
 "sonne": 0.75,
 "terrasse": true,
 "web": "http://www.gauxjochhuette.at/",
-"wert": 0.753
-},
-{
-"art": "Bar",
-"hoehe": 1914,
-"lage": "flache, offene Lage",
-"lift": {
-"meter": 74,
-"name": "3S Bahn",
-"wo": "Talstation"
-},
-"name": "Kitz Ski Bar & Lounge",
-"osm": "https://www.openstreetmap.org/way/306102306",
-"piste": {
-"farbe": "blau",
-"meter": 13,
-"name": "Pengelstein II",
-"nummer": "30"
-},
-"punkt": [
-12.34761,
-47.38974
-],
-"selbstbedienung": null,
-"sonne": 0.75,
-"terrasse": true,
-"web": null,
-"wert": 0.749
-},
-{
-"art": "Restaurant",
-"hoehe": 1237,
-"lage": "Südosthang",
-"lift": {
-"meter": 49,
-"name": "Panoramabahn Kitzbüheler Alpen I",
-"wo": "Bergstation"
-},
-"name": "Mooralm",
-"osm": "https://www.openstreetmap.org/way/236657691",
-"piste": {
-"farbe": "rot",
-"meter": 22,
-"name": null,
-"nummer": null
-},
-"punkt": [
-12.40845,
-47.30007
-],
-"selbstbedienung": null,
-"sonne": 0.78,
-"terrasse": true,
-"web": "https://www.mooralm.info/",
-"wert": 0.747
+"wert": 0.712
 }
 ],
 "liftzeiten": null,
@@ -3897,7 +3893,7 @@
 "sonne": 0.35,
 "terrasse": null,
 "web": "https://www.scheibenwald.com/",
-"wert": 0.433
+"wert": 0.474
 },
 {
 "art": "Hütte",
@@ -3924,7 +3920,7 @@
 "sonne": 0.36,
 "terrasse": null,
 "web": null,
-"wert": 0.378
+"wert": 0.394
 },
 {
 "art": "Restaurant",
@@ -3951,7 +3947,7 @@
 "sonne": 0.01,
 "terrasse": null,
 "web": null,
-"wert": 0.221
+"wert": 0.309
 }
 ],
 "liftzeiten": null,
@@ -3965,33 +3961,6 @@
 },
 "Kühtai": {
 "huetten": [
-{
-"art": "Restaurant",
-"hoehe": 2300,
-"lage": "flache, offene Lage",
-"lift": {
-"meter": 139,
-"name": "DreiSeenBahn",
-"wo": "nahe"
-},
-"name": "Dreiseenhütte",
-"osm": "https://www.openstreetmap.org/node/253336156",
-"piste": {
-"farbe": "rot",
-"meter": 23,
-"name": "DreiSeen",
-"nummer": "10"
-},
-"punkt": [
-11.03371,
-47.20526
-],
-"selbstbedienung": null,
-"sonne": 0.75,
-"terrasse": true,
-"web": null,
-"wert": 0.729
-},
 {
 "art": "Restaurant",
 "hoehe": 2262,
@@ -4017,7 +3986,34 @@
 "sonne": 0.75,
 "terrasse": true,
 "web": null,
-"wert": 0.723
+"wert": 0.712
+},
+{
+"art": "Restaurant",
+"hoehe": 2300,
+"lage": "flache, offene Lage",
+"lift": {
+"meter": 139,
+"name": "DreiSeenBahn",
+"wo": "nahe"
+},
+"name": "Dreiseenhütte",
+"osm": "https://www.openstreetmap.org/node/253336156",
+"piste": {
+"farbe": "rot",
+"meter": 23,
+"name": "DreiSeen",
+"nummer": "10"
+},
+"punkt": [
+11.03371,
+47.20526
+],
+"selbstbedienung": null,
+"sonne": 0.75,
+"terrasse": true,
+"web": null,
+"wert": 0.712
 },
 {
 "art": "Restaurant",
@@ -4044,7 +4040,7 @@
 "sonne": 0.01,
 "terrasse": true,
 "web": null,
-"wert": 0.331
+"wert": 0.429
 }
 ],
 "liftzeiten": null,
@@ -4083,7 +4079,7 @@
 "sonne": 0.81,
 "terrasse": null,
 "web": null,
-"wert": 0.653
+"wert": 0.635
 },
 {
 "art": "Hütte",
@@ -4110,7 +4106,7 @@
 "sonne": 0.25,
 "terrasse": true,
 "web": "https://skihuette-zams.at",
-"wert": 0.501
+"wert": 0.536
 },
 {
 "art": "Restaurant",
@@ -4137,7 +4133,7 @@
 "sonne": 0.1,
 "terrasse": null,
 "web": null,
-"wert": 0.29
+"wert": 0.384
 },
 {
 "art": "Restaurant",
@@ -4164,7 +4160,7 @@
 "sonne": 0.06,
 "terrasse": null,
 "web": "http://www.venet.at/",
-"wert": 0.289
+"wert": 0.372
 }
 ],
 "liftzeiten": null,
@@ -4199,7 +4195,7 @@
 "sonne": 0.75,
 "terrasse": null,
 "web": "www.wolfratshauser-huette.com",
-"wert": 0.625
+"wert": 0.612
 },
 {
 "art": "Restaurant",
@@ -4226,7 +4222,7 @@
 "sonne": 0.25,
 "terrasse": null,
 "web": "https://www.gipfelhaus.at/",
-"wert": 0.385
+"wert": 0.436
 },
 {
 "art": "Restaurant",
@@ -4253,7 +4249,7 @@
 "sonne": 0.07,
 "terrasse": null,
 "web": "https://www.brettlalm.at/",
-"wert": 0.279
+"wert": 0.373
 },
 {
 "art": "Restaurant",
@@ -4280,7 +4276,7 @@
 "sonne": 0.0,
 "terrasse": null,
 "web": null,
-"wert": 0.21
+"wert": 0.292
 }
 ],
 "liftzeiten": null,
@@ -4319,7 +4315,7 @@
 "sonne": 0.96,
 "terrasse": true,
 "web": null,
-"wert": 0.854
+"wert": 0.786
 },
 {
 "art": "Restaurant",
@@ -4346,7 +4342,7 @@
 "sonne": 0.99,
 "terrasse": null,
 "web": "https://www.alpengasthof-bidner.at/",
-"wert": 0.736
+"wert": 0.696
 },
 {
 "art": "Restaurant",
@@ -4373,7 +4369,7 @@
 "sonne": 0.97,
 "terrasse": null,
 "web": null,
-"wert": 0.725
+"wert": 0.688
 },
 {
 "art": "Restaurant",
@@ -4400,7 +4396,7 @@
 "sonne": 0.93,
 "terrasse": null,
 "web": null,
-"wert": 0.694
+"wert": 0.653
 },
 {
 "art": "Restaurant",
@@ -4427,7 +4423,7 @@
 "sonne": 0.97,
 "terrasse": null,
 "web": null,
-"wert": 0.682
+"wert": 0.607
 },
 {
 "art": "Hütte",
@@ -4454,7 +4450,7 @@
 "sonne": 1.0,
 "terrasse": null,
 "web": null,
-"wert": 0.672
+"wert": 0.57
 }
 ],
 "liftzeiten": null,
@@ -4468,6 +4464,33 @@
 },
 "Mayrhofen / Tux": {
 "huetten": [
+{
+"art": "Restaurant",
+"hoehe": 1885,
+"lage": "Südwesthang",
+"lift": {
+"meter": 127,
+"name": "6er Lämmerbichl",
+"wo": "nahe"
+},
+"name": "Heidi´s Skistall",
+"osm": "https://www.openstreetmap.org/way/149009277",
+"piste": {
+"farbe": "blau",
+"meter": 42,
+"name": null,
+"nummer": null
+},
+"punkt": [
+11.73577,
+47.17961
+],
+"selbstbedienung": true,
+"sonne": 0.94,
+"terrasse": null,
+"web": null,
+"wert": 0.832
+},
 {
 "art": "Restaurant",
 "hoehe": 2220,
@@ -4493,7 +4516,7 @@
 "sonne": 1.0,
 "terrasse": true,
 "web": null,
-"wert": 0.84
+"wert": 0.799
 },
 {
 "art": "Restaurant",
@@ -4520,7 +4543,7 @@
 "sonne": 0.9,
 "terrasse": true,
 "web": "http://www.penken-panorahmarestaurant.at",
-"wert": 0.816
+"wert": 0.763
 },
 {
 "art": "Restaurant",
@@ -4547,34 +4570,34 @@
 "sonne": 0.88,
 "terrasse": true,
 "web": "https://www.penkentenne.com/",
-"wert": 0.791
+"wert": 0.757
 },
 {
 "art": "Restaurant",
-"hoehe": 1885,
-"lage": "Südwesthang",
+"hoehe": 1714,
+"lage": "Südosthang",
 "lift": {
-"meter": 127,
-"name": "6er Lämmerbichl",
+"meter": 105,
+"name": "8er Tappenalmbahn",
 "wo": "nahe"
 },
-"name": "Heidi´s Skistall",
-"osm": "https://www.openstreetmap.org/way/149009277",
+"name": "Jausenstation Tappenalm",
+"osm": "https://www.openstreetmap.org/way/139080734",
 "piste": {
 "farbe": "blau",
-"meter": 42,
+"meter": 32,
 "name": null,
 "nummer": null
 },
 "punkt": [
-11.73577,
-47.17961
+11.8025,
+47.18185
 ],
-"selbstbedienung": true,
-"sonne": 0.94,
-"terrasse": null,
+"selbstbedienung": null,
+"sonne": 0.77,
+"terrasse": true,
 "web": null,
-"wert": 0.786
+"wert": 0.713
 },
 {
 "art": "Restaurant",
@@ -4601,34 +4624,7 @@
 "sonne": 1.0,
 "terrasse": null,
 "web": null,
-"wert": 0.756
-},
-{
-"art": "Restaurant",
-"hoehe": 1955,
-"lage": "Südosthang",
-"lift": {
-"meter": 149,
-"name": "Lattenalm",
-"wo": "Bergstation"
-},
-"name": "Egger Schialm",
-"osm": "https://www.openstreetmap.org/way/208444877",
-"piste": {
-"farbe": "blau",
-"meter": 18,
-"name": "Eggalm Bärenroute",
-"nummer": "78"
-},
-"punkt": [
-11.71076,
-47.16198
-],
-"selbstbedienung": null,
-"sonne": 0.93,
-"terrasse": null,
-"web": null,
-"wert": 0.731
+"wert": 0.7
 }
 ],
 "liftzeiten": null,
@@ -4642,33 +4638,6 @@
 },
 "Muttereralmbahn": {
 "huetten": [
-{
-"art": "Bar",
-"hoehe": 1784,
-"lage": "Osthang",
-"lift": {
-"meter": 49,
-"name": "Pfriemesköpfl",
-"wo": "Bergstation"
-},
-"name": "Iglu Bar Muttereralm",
-"osm": "https://www.openstreetmap.org/way/877958815",
-"piste": {
-"farbe": "schwarz",
-"meter": 30,
-"name": "Rennstrecke",
-"nummer": "4"
-},
-"punkt": [
-11.32895,
-47.20719
-],
-"selbstbedienung": null,
-"sonne": 0.59,
-"terrasse": null,
-"web": null,
-"wert": 0.536
-},
 {
 "art": "Restaurant",
 "hoehe": 1603,
@@ -4694,7 +4663,7 @@
 "sonne": 0.06,
 "terrasse": null,
 "web": null,
-"wert": 0.245
+"wert": 0.321
 },
 {
 "art": "Restaurant",
@@ -4721,7 +4690,34 @@
 "sonne": 0.05,
 "terrasse": null,
 "web": null,
-"wert": 0.213
+"wert": 0.264
+},
+{
+"art": "Bar",
+"hoehe": 1784,
+"lage": "Osthang",
+"lift": {
+"meter": 49,
+"name": "Pfriemesköpfl",
+"wo": "Bergstation"
+},
+"name": "Iglu Bar Muttereralm",
+"osm": "https://www.openstreetmap.org/way/877958815",
+"piste": {
+"farbe": "schwarz",
+"meter": 30,
+"name": "Rennstrecke",
+"nummer": "4"
+},
+"punkt": [
+11.32895,
+47.20719
+],
+"selbstbedienung": null,
+"sonne": 0.59,
+"terrasse": null,
+"web": null,
+"wert": 0.157
 }
 ],
 "liftzeiten": null,
@@ -4760,7 +4756,7 @@
 "sonne": 0.79,
 "terrasse": null,
 "web": "https://www.alpenverein-bremen.de/huetten/nauderer-huette",
-"wert": 0.573
+"wert": 0.509
 },
 {
 "art": "Restaurant",
@@ -4783,7 +4779,7 @@
 "sonne": 0.32,
 "terrasse": null,
 "web": null,
-"wert": 0.438
+"wert": 0.462
 },
 {
 "art": "Restaurant",
@@ -4810,7 +4806,7 @@
 "sonne": 0.22,
 "terrasse": null,
 "web": null,
-"wert": 0.389
+"wert": 0.427
 },
 {
 "art": "Restaurant",
@@ -4833,7 +4829,7 @@
 "sonne": 0.17,
 "terrasse": null,
 "web": null,
-"wert": 0.337
+"wert": 0.411
 },
 {
 "art": "Restaurant",
@@ -4860,34 +4856,29 @@
 "sonne": 0.01,
 "terrasse": null,
 "web": null,
-"wert": 0.283
+"wert": 0.354
 },
 {
-"art": "Bar",
-"hoehe": 2173,
-"lage": "Nordwesthang",
+"art": "Restaurant",
+"hoehe": 1766,
+"lage": "Westhang",
 "lift": {
-"meter": 41,
-"name": "Goldseebahn",
-"wo": "nahe"
+"meter": 107,
+"name": "Mutzkopf",
+"wo": "Bergstation"
 },
-"name": "Schirmbar",
-"osm": "https://www.openstreetmap.org/node/2799017041",
-"piste": {
-"farbe": "rot",
-"meter": 22,
-"name": "Talabfahrt Bergkastel",
-"nummer": "1"
-},
+"name": "Restaurant Mutzkopf",
+"osm": "https://www.openstreetmap.org/way/230754864",
+"piste": null,
 "punkt": [
-10.54088,
-46.863
+10.48777,
+46.88201
 ],
 "selbstbedienung": null,
-"sonne": 0.05,
+"sonne": 0.44,
 "terrasse": null,
 "web": null,
-"wert": 0.281
+"wert": 0.152
 }
 ],
 "liftzeiten": null,
@@ -4926,7 +4917,7 @@
 "sonne": 0.98,
 "terrasse": null,
 "web": "https://www.sonnenalm-tirol.at/",
-"wert": 0.738
+"wert": 0.693
 }
 ],
 "liftzeiten": null,
@@ -4965,7 +4956,7 @@
 "sonne": 0.01,
 "terrasse": true,
 "web": null,
-"wert": 0.32
+"wert": 0.406
 },
 {
 "art": "Hütte",
@@ -4992,7 +4983,7 @@
 "sonne": 0.0,
 "terrasse": null,
 "web": null,
-"wert": 0.217
+"wert": 0.304
 }
 ],
 "liftzeiten": null,
@@ -5006,33 +4997,6 @@
 },
 "Obergurgl-Hochgurgl": {
 "huetten": [
-{
-"art": "Restaurant",
-"hoehe": 2967,
-"lage": "Südwesthang",
-"lift": {
-"meter": 47,
-"name": "Top Wurmkoglbahn II",
-"wo": "Bergstation"
-},
-"name": "Top Mountain Star",
-"osm": "https://www.openstreetmap.org/way/92340862",
-"piste": {
-"farbe": "blau",
-"meter": 58,
-"name": null,
-"nummer": "29"
-},
-"punkt": [
-11.08305,
-46.88024
-],
-"selbstbedienung": null,
-"sonne": 0.85,
-"terrasse": true,
-"web": null,
-"wert": 0.709
-},
 {
 "art": "Restaurant",
 "hoehe": 2621,
@@ -5058,34 +5022,34 @@
 "sonne": 0.69,
 "terrasse": true,
 "web": "https://www.hohemutalm.com/de-home",
-"wert": 0.694
+"wert": 0.691
 },
 {
-"art": "Bar",
-"hoehe": 2412,
+"art": "Restaurant",
+"hoehe": 2967,
 "lage": "Südwesthang",
 "lift": {
-"meter": 19,
-"name": "Top Schermer 3000",
-"wo": "Talstation"
+"meter": 47,
+"name": "Top Wurmkoglbahn II",
+"wo": "Bergstation"
 },
-"name": "Arnolds Schirmbar",
-"osm": "https://www.openstreetmap.org/node/1610704647",
+"name": "Top Mountain Star",
+"osm": "https://www.openstreetmap.org/way/92340862",
 "piste": {
 "farbe": "blau",
-"meter": 12,
+"meter": 58,
 "name": null,
-"nummer": "38"
+"nummer": "29"
 },
 "punkt": [
-11.06114,
-46.89847
+11.08305,
+46.88024
 ],
 "selbstbedienung": null,
-"sonne": 0.7,
-"terrasse": null,
+"sonne": 0.85,
+"terrasse": true,
 "web": null,
-"wert": 0.626
+"wert": 0.639
 },
 {
 "art": "Restaurant",
@@ -5112,34 +5076,7 @@
 "sonne": 0.58,
 "terrasse": true,
 "web": null,
-"wert": 0.61
-},
-{
-"art": "Restaurant",
-"hoehe": 2562,
-"lage": "Westhang",
-"lift": {
-"meter": 105,
-"name": "Kirchenkarbahn I",
-"wo": "nahe"
-},
-"name": "Kirchenkarhütte",
-"osm": "https://www.openstreetmap.org/way/92024093",
-"piste": {
-"farbe": "blau",
-"meter": 19,
-"name": null,
-"nummer": "38"
-},
-"punkt": [
-11.06847,
-46.90385
-],
-"selbstbedienung": null,
-"sonne": 0.43,
-"terrasse": null,
-"web": null,
-"wert": 0.477
+"wert": 0.614
 },
 {
 "art": "Restaurant",
@@ -5166,7 +5103,61 @@
 "sonne": 0.25,
 "terrasse": true,
 "web": "https://www.crosspoint.tirol/de-restaurant",
-"wert": 0.476
+"wert": 0.537
+},
+{
+"art": "Restaurant",
+"hoehe": 2562,
+"lage": "Westhang",
+"lift": {
+"meter": 105,
+"name": "Kirchenkarbahn I",
+"wo": "nahe"
+},
+"name": "Kirchenkarhütte",
+"osm": "https://www.openstreetmap.org/way/92024093",
+"piste": {
+"farbe": "blau",
+"meter": 19,
+"name": null,
+"nummer": "38"
+},
+"punkt": [
+11.06847,
+46.90385
+],
+"selbstbedienung": null,
+"sonne": 0.43,
+"terrasse": null,
+"web": null,
+"wert": 0.501
+},
+{
+"art": "Restaurant",
+"hoehe": 2653,
+"lage": "Westhang",
+"lift": {
+"meter": 67,
+"name": "Festkoglbahn",
+"wo": "Bergstation"
+},
+"name": "Festkoglhütte",
+"osm": "https://www.openstreetmap.org/way/91758749",
+"piste": {
+"farbe": "blau",
+"meter": 43,
+"name": "Familienabfahrt Plattchbahn",
+"nummer": "6"
+},
+"punkt": [
+11.04468,
+46.85963
+],
+"selbstbedienung": null,
+"sonne": 0.39,
+"terrasse": null,
+"web": null,
+"wert": 0.434
 }
 ],
 "liftzeiten": null,
@@ -5205,7 +5196,7 @@
 "sonne": 0.3,
 "terrasse": null,
 "web": "http://www.connyalm.at/",
-"wert": 0.391
+"wert": 0.456
 }
 ],
 "liftzeiten": null,
@@ -5244,30 +5235,7 @@
 "sonne": 0.16,
 "terrasse": true,
 "web": "https://www.schutzhaus-patscherkofel.at/",
-"wert": 0.436
-},
-{
-"art": "Restaurant",
-"hoehe": 1686,
-"lage": "Westhang",
-"lift": null,
-"name": "Patscher Alm",
-"osm": "https://www.openstreetmap.org/node/558698347",
-"piste": {
-"farbe": "rot",
-"meter": 104,
-"name": "Patscher Alm Kurve",
-"nummer": "6a"
-},
-"punkt": [
-11.44094,
-47.20847
-],
-"selbstbedienung": null,
-"sonne": 0.67,
-"terrasse": null,
-"web": null,
-"wert": 0.425
+"wert": 0.505
 },
 {
 "art": "Restaurant",
@@ -5294,7 +5262,7 @@
 "sonne": 0.3,
 "terrasse": null,
 "web": "http://www.patscherkofel-gastro.at/",
-"wert": 0.417
+"wert": 0.454
 },
 {
 "art": "Restaurant",
@@ -5321,7 +5289,30 @@
 "sonne": 0.09,
 "terrasse": null,
 "web": "https://www.xn--teehttn-q2a.at/",
-"wert": 0.289
+"wert": 0.382
+},
+{
+"art": "Restaurant",
+"hoehe": 1686,
+"lage": "Westhang",
+"lift": null,
+"name": "Patscher Alm",
+"osm": "https://www.openstreetmap.org/node/558698347",
+"piste": {
+"farbe": "rot",
+"meter": 104,
+"name": "Patscher Alm Kurve",
+"nummer": "6a"
+},
+"punkt": [
+11.44094,
+47.20847
+],
+"selbstbedienung": null,
+"sonne": 0.67,
+"terrasse": null,
+"web": null,
+"wert": 0.295
 }
 ],
 "liftzeiten": null,
@@ -5335,33 +5326,6 @@
 },
 "Pitztaler Gletscher - Rifflsee": {
 "huetten": [
-{
-"art": "Restaurant",
-"hoehe": 2849,
-"lage": "Südhang",
-"lift": {
-"meter": 85,
-"name": "Gletschersee",
-"wo": "Bergstation"
-},
-"name": "Wildspitze",
-"osm": "https://www.openstreetmap.org/node/603610699",
-"piste": {
-"farbe": "blau",
-"meter": 18,
-"name": null,
-"nummer": null
-},
-"punkt": [
-10.87984,
-46.92676
-],
-"selbstbedienung": null,
-"sonne": 1.0,
-"terrasse": null,
-"web": null,
-"wert": 0.764
-},
 {
 "art": "Restaurant",
 "hoehe": 2848,
@@ -5387,34 +5351,34 @@
 "sonne": 1.0,
 "terrasse": null,
 "web": null,
-"wert": 0.744
+"wert": 0.7
 },
 {
-"art": "Hütte",
-"hoehe": 2289,
+"art": "Restaurant",
+"hoehe": 2849,
 "lage": "Südhang",
 "lift": {
-"meter": 123,
-"name": "Muttenkopf",
-"wo": "nahe"
+"meter": 85,
+"name": "Gletschersee",
+"wo": "Bergstation"
 },
-"name": "Riffelseehütte",
-"osm": "https://www.openstreetmap.org/way/184978043",
+"name": "Wildspitze",
+"osm": "https://www.openstreetmap.org/node/603610699",
 "piste": {
-"farbe": "schwarz",
-"meter": 55,
-"name": "Hüttenabfahrt",
-"nummer": "3"
+"farbe": "blau",
+"meter": 18,
+"name": null,
+"nummer": null
 },
 "punkt": [
-10.85748,
-46.96124
+10.87984,
+46.92676
 ],
 "selbstbedienung": null,
 "sonne": 1.0,
 "terrasse": null,
-"web": "https://riffelseehuette.at/",
-"wert": 0.688
+"web": null,
+"wert": 0.7
 },
 {
 "art": "Café",
@@ -5441,7 +5405,34 @@
 "sonne": 0.76,
 "terrasse": null,
 "web": null,
-"wert": 0.652
+"wert": 0.616
+},
+{
+"art": "Hütte",
+"hoehe": 2289,
+"lage": "Südhang",
+"lift": {
+"meter": 123,
+"name": "Muttenkopf",
+"wo": "nahe"
+},
+"name": "Riffelseehütte",
+"osm": "https://www.openstreetmap.org/way/184978043",
+"piste": {
+"farbe": "schwarz",
+"meter": 55,
+"name": "Hüttenabfahrt",
+"nummer": "3"
+},
+"punkt": [
+10.85748,
+46.96124
+],
+"selbstbedienung": null,
+"sonne": 1.0,
+"terrasse": null,
+"web": "https://riffelseehuette.at/",
+"wert": 0.602
 },
 {
 "art": "Restaurant",
@@ -5468,7 +5459,7 @@
 "sonne": 0.0,
 "terrasse": true,
 "web": null,
-"wert": 0.337
+"wert": 0.443
 }
 ],
 "liftzeiten": null,
@@ -5507,7 +5498,7 @@
 "sonne": 0.43,
 "terrasse": true,
 "web": null,
-"wert": 0.623
+"wert": 0.736
 },
 {
 "art": "Hütte",
@@ -5534,7 +5525,7 @@
 "sonne": 0.62,
 "terrasse": null,
 "web": "https://www.rosskogelhuette.tirol/",
-"wert": 0.545
+"wert": 0.556
 },
 {
 "art": "Restaurant",
@@ -5561,7 +5552,7 @@
 "sonne": 0.23,
 "terrasse": null,
 "web": null,
-"wert": 0.329
+"wert": 0.38
 }
 ],
 "liftzeiten": null,
@@ -5600,7 +5591,7 @@
 "sonne": 0.95,
 "terrasse": true,
 "web": "https://www.mauritzalm.com/",
-"wert": 0.784
+"wert": 0.721
 },
 {
 "art": "Café",
@@ -5627,7 +5618,7 @@
 "sonne": 0.89,
 "terrasse": null,
 "web": null,
-"wert": 0.692
+"wert": 0.661
 },
 {
 "art": "Restaurant",
@@ -5654,7 +5645,7 @@
 "sonne": 0.96,
 "terrasse": null,
 "web": null,
-"wert": 0.657
+"wert": 0.565
 },
 {
 "art": "Restaurant",
@@ -5676,7 +5667,7 @@
 "sonne": 0.97,
 "terrasse": null,
 "web": "https://berggasthof-rofan.com/",
-"wert": 0.485
+"wert": 0.34
 },
 {
 "art": "Restaurant",
@@ -5698,7 +5689,7 @@
 "sonne": 0.6,
 "terrasse": true,
 "web": "https://berggasthof-rofan.com/de/das-almstueberl.html",
-"wert": 0.402
+"wert": 0.311
 },
 {
 "art": "Hütte",
@@ -5725,7 +5716,7 @@
 "sonne": 0.7,
 "terrasse": null,
 "web": "https://www.erfurterhuette.at/",
-"wert": 0.389
+"wert": 0.244
 }
 ],
 "liftzeiten": null,
@@ -5764,7 +5755,7 @@
 "sonne": 0.93,
 "terrasse": true,
 "web": "https://reitherjochalm.com/",
-"wert": 0.783
+"wert": 0.73
 },
 {
 "art": "Hütte",
@@ -5791,34 +5782,7 @@
 "sonne": 0.92,
 "terrasse": null,
 "web": "https://www.seefeld.com/a-hocheggalm",
-"wert": 0.746
-},
-{
-"art": "Bar",
-"hoehe": 1623,
-"lage": "Südwesthang",
-"lift": {
-"meter": 144,
-"name": "Kaltwasserlift",
-"wo": "nahe"
-},
-"name": "Murmelebau",
-"osm": "https://www.openstreetmap.org/way/1220680893",
-"piste": {
-"farbe": "blau",
-"meter": 5,
-"name": "Halbjochabfahrt",
-"nummer": "2"
-},
-"punkt": [
-11.22266,
-47.34025
-],
-"selbstbedienung": null,
-"sonne": 0.74,
-"terrasse": null,
-"web": "https://www.seefeld.com/de/infrastrukturen/murmelebau.html",
-"wert": 0.659
+"wert": 0.67
 },
 {
 "art": "Café",
@@ -5845,7 +5809,7 @@
 "sonne": 0.1,
 "terrasse": true,
 "web": null,
-"wert": 0.431
+"wert": 0.484
 },
 {
 "art": "Restaurant",
@@ -5872,7 +5836,34 @@
 "sonne": 0.37,
 "terrasse": null,
 "web": "https://www.rosshuette.at/",
-"wert": 0.421
+"wert": 0.472
+},
+{
+"art": "Bar",
+"hoehe": 1623,
+"lage": "Südwesthang",
+"lift": {
+"meter": 144,
+"name": "Kaltwasserlift",
+"wo": "nahe"
+},
+"name": "Murmelebau",
+"osm": "https://www.openstreetmap.org/way/1220680893",
+"piste": {
+"farbe": "blau",
+"meter": 5,
+"name": "Halbjochabfahrt",
+"nummer": "2"
+},
+"punkt": [
+11.22266,
+47.34025
+],
+"selbstbedienung": null,
+"sonne": 0.74,
+"terrasse": null,
+"web": "https://www.seefeld.com/de/infrastrukturen/murmelebau.html",
+"wert": 0.209
 }
 ],
 "liftzeiten": null,
@@ -5911,7 +5902,7 @@
 "sonne": 0.75,
 "terrasse": true,
 "web": "https://meckatzer-sportalp.de/",
-"wert": 0.731
+"wert": 0.712
 },
 {
 "art": "Restaurant",
@@ -5938,7 +5929,7 @@
 "sonne": 0.75,
 "terrasse": null,
 "web": "https://am-wiedhag.de/wiedhag-alpe/",
-"wert": 0.643
+"wert": 0.612
 },
 {
 "art": "Restaurant",
@@ -5965,7 +5956,7 @@
 "sonne": 0.55,
 "terrasse": null,
 "web": null,
-"wert": 0.553
+"wert": 0.542
 },
 {
 "art": "Restaurant",
@@ -5992,7 +5983,7 @@
 "sonne": 0.4,
 "terrasse": null,
 "web": "https://www.landhaus-sammer.at/",
-"wert": 0.43
+"wert": 0.468
 },
 {
 "art": "Restaurant",
@@ -6019,7 +6010,7 @@
 "sonne": 0.33,
 "terrasse": false,
 "web": "https://am-wiedhag.de/wiedhag-alpe/",
-"wert": 0.416
+"wert": 0.465
 },
 {
 "art": "Restaurant",
@@ -6046,7 +6037,7 @@
 "sonne": 0.18,
 "terrasse": null,
 "web": null,
-"wert": 0.317
+"wert": 0.387
 }
 ],
 "liftzeiten": null,
@@ -6081,11 +6072,11 @@
 11.30709,
 47.14491
 ],
-"selbstbedienung": null,
+"selbstbedienung": "vermutet",
 "sonne": 0.75,
 "terrasse": true,
 "web": null,
-"wert": 0.731
+"wert": 0.912
 },
 {
 "art": "Hütte",
@@ -6108,7 +6099,7 @@
 "sonne": 0.76,
 "terrasse": null,
 "web": "https://www.galtalm.at/",
-"wert": 0.59
+"wert": 0.555
 },
 {
 "art": "Restaurant",
@@ -6135,7 +6126,7 @@
 "sonne": 0.01,
 "terrasse": true,
 "web": "https://hausbergwerk.at/sennjochhuette/",
-"wert": 0.375
+"wert": 0.454
 },
 {
 "art": "Restaurant",
@@ -6158,7 +6149,7 @@
 "sonne": 0.03,
 "terrasse": null,
 "web": null,
-"wert": 0.273
+"wert": 0.361
 }
 ],
 "liftzeiten": null,
@@ -6184,30 +6175,30 @@
 "huetten": [
 {
 "art": "Restaurant",
-"hoehe": 2578,
-"lage": "Südhang",
+"hoehe": 1800,
+"lage": "Westhang",
 "lift": {
-"meter": 54,
-"name": "Almbahn",
+"meter": 25,
+"name": "Förderband I",
 "wo": "Bergstation"
 },
-"name": "Crystal Cube",
-"osm": "https://www.openstreetmap.org/node/13382181356",
+"name": "Panoramarestaurant Medrigalm",
+"osm": "https://www.openstreetmap.org/way/137423171",
 "piste": {
-"farbe": "schwarz",
-"meter": 8,
+"farbe": "blau",
+"meter": 25,
 "name": null,
 "nummer": null
 },
 "punkt": [
-10.57677,
-47.07224
+10.47709,
+47.07375
 ],
-"selbstbedienung": null,
-"sonne": 0.97,
-"terrasse": null,
-"web": "https://www.serfaus-fiss-ladis.at/de/region-und-anreise/restaurants-geschaefte/crystal-cube_infra_35145",
-"wert": 0.77
+"selbstbedienung": "vermutet",
+"sonne": 0.47,
+"terrasse": true,
+"web": null,
+"wert": 0.815
 },
 {
 "art": "Restaurant",
@@ -6234,34 +6225,34 @@
 "sonne": 0.99,
 "terrasse": null,
 "web": null,
-"wert": 0.74
+"wert": 0.697
 },
 {
-"art": "Bar",
-"hoehe": 1980,
-"lage": "Südosthang",
+"art": "Restaurant",
+"hoehe": 2578,
+"lage": "Südhang",
 "lift": {
-"meter": 30,
-"name": "Lazidbahn",
-"wo": "Talstation"
+"meter": 54,
+"name": "Almbahn",
+"wo": "Bergstation"
 },
-"name": "Schirmbar",
-"osm": "https://www.openstreetmap.org/way/1005565402",
+"name": "Crystal Cube",
+"osm": "https://www.openstreetmap.org/node/13382181356",
 "piste": {
-"farbe": "blau",
-"meter": 9,
+"farbe": "schwarz",
+"meter": 8,
 "name": null,
-"nummer": "99"
+"nummer": null
 },
 "punkt": [
-10.56251,
-47.03998
+10.57677,
+47.07224
 ],
 "selbstbedienung": null,
-"sonne": 0.9,
+"sonne": 0.97,
 "terrasse": null,
-"web": null,
-"wert": 0.732
+"web": "https://www.serfaus-fiss-ladis.at/de/region-und-anreise/restaurants-geschaefte/crystal-cube_infra_35145",
+"wert": 0.69
 },
 {
 "art": "Restaurant",
@@ -6288,7 +6279,7 @@
 "sonne": 0.88,
 "terrasse": null,
 "web": null,
-"wert": 0.682
+"wert": 0.658
 },
 {
 "art": "Restaurant",
@@ -6315,7 +6306,7 @@
 "sonne": 0.79,
 "terrasse": null,
 "web": null,
-"wert": 0.648
+"wert": 0.627
 },
 {
 "art": "Restaurant",
@@ -6342,7 +6333,7 @@
 "sonne": 0.75,
 "terrasse": null,
 "web": null,
-"wert": 0.627
+"wert": 0.612
 }
 ],
 "liftzeiten": null,
@@ -6358,30 +6349,30 @@
 "huetten": [
 {
 "art": "Restaurant",
-"hoehe": 1913,
-"lage": "Südhang",
+"hoehe": 1971,
+"lage": "Südosthang",
 "lift": {
-"meter": 60,
-"name": "Lawensbahn",
-"wo": "Talstation"
+"meter": 24,
+"name": "Komperdellbahn",
+"wo": "Bergstation"
 },
-"name": "Skipavillon Lawens",
-"osm": "https://www.openstreetmap.org/node/7259181201",
+"name": "Panoramarestaurant Komperdell",
+"osm": "https://www.openstreetmap.org/node/240129763",
 "piste": {
 "farbe": "blau",
-"meter": 11,
-"name": "Lawensabfahrt",
-"nummer": "131"
+"meter": 26,
+"name": null,
+"nummer": null
 },
 "punkt": [
-10.55188,
-47.02324
+10.56285,
+47.03967
 ],
-"selbstbedienung": null,
-"sonne": 1.0,
-"terrasse": true,
-"web": null,
-"wert": 0.877
+"selbstbedienung": "vermutet",
+"sonne": 0.9,
+"terrasse": null,
+"web": "https://www.serfaus-fiss-ladis.at/de/region-und-anreise/restaurants-geschaefte/panoramarestaurant-komperdell_infra_33972",
+"wert": 0.866
 },
 {
 "art": "Restaurant",
@@ -6408,84 +6399,34 @@
 "sonne": 1.0,
 "terrasse": true,
 "web": null,
-"wert": 0.845
+"wert": 0.8
 },
 {
 "art": "Restaurant",
-"hoehe": 1919,
+"hoehe": 1913,
 "lage": "Südhang",
 "lift": {
-"meter": 58,
-"name": "Schönjochbahn I",
-"wo": "Bergstation"
+"meter": 60,
+"name": "Lawensbahn",
+"wo": "Talstation"
 },
-"name": "Steinegg",
-"osm": "https://www.openstreetmap.org/way/82226555",
+"name": "Skipavillon Lawens",
+"osm": "https://www.openstreetmap.org/node/7259181201",
 "piste": {
-"farbe": "rot",
-"meter": 18,
-"name": null,
-"nummer": null
+"farbe": "blau",
+"meter": 11,
+"name": "Lawensabfahrt",
+"nummer": "131"
 },
 "punkt": [
-10.59599,
-47.0653
-],
-"selbstbedienung": null,
-"sonne": 0.99,
-"terrasse": null,
-"web": null,
-"wert": 0.757
-},
-{
-"art": "Restaurant",
-"hoehe": 1781,
-"lage": "Südhang",
-"lift": null,
-"name": "Kuhalm",
-"osm": "https://www.openstreetmap.org/node/354505498",
-"piste": {
-"farbe": "rot",
-"meter": 25,
-"name": "Kuhalmroute",
-"nummer": "47"
-},
-"punkt": [
-10.60999,
-47.06471
+10.55188,
+47.02324
 ],
 "selbstbedienung": null,
 "sonne": 1.0,
-"terrasse": null,
+"terrasse": true,
 "web": null,
-"wert": 0.749
-},
-{
-"art": "Restaurant",
-"hoehe": 2211,
-"lage": "Südhang",
-"lift": {
-"meter": 132,
-"name": "Schönjochbahn II",
-"wo": "nahe"
-},
-"name": "Wonnealm",
-"osm": "https://www.openstreetmap.org/way/82226563",
-"piste": {
-"farbe": "rot",
-"meter": 33,
-"name": "Schönjochabfahrt West",
-"nummer": "55"
-},
-"punkt": [
-10.59041,
-47.07127
-],
-"selbstbedienung": null,
-"sonne": 1.0,
-"terrasse": null,
-"web": null,
-"wert": 0.734
+"wert": 0.799
 },
 {
 "art": "Restaurant",
@@ -6512,7 +6453,57 @@
 "sonne": 0.75,
 "terrasse": true,
 "web": "https://www.serfaus-fiss-ladis.at/de/region-und-anreise/restaurants-geschaefte/skihutte-masner_infra_16466",
-"wert": 0.711
+"wert": 0.705
+},
+{
+"art": "Restaurant",
+"hoehe": 1781,
+"lage": "Südhang",
+"lift": null,
+"name": "Kuhalm",
+"osm": "https://www.openstreetmap.org/node/354505498",
+"piste": {
+"farbe": "rot",
+"meter": 25,
+"name": "Kuhalmroute",
+"nummer": "47"
+},
+"punkt": [
+10.60999,
+47.06471
+],
+"selbstbedienung": null,
+"sonne": 1.0,
+"terrasse": null,
+"web": null,
+"wert": 0.7
+},
+{
+"art": "Restaurant",
+"hoehe": 1919,
+"lage": "Südhang",
+"lift": {
+"meter": 58,
+"name": "Schönjochbahn I",
+"wo": "Bergstation"
+},
+"name": "Steinegg",
+"osm": "https://www.openstreetmap.org/way/82226555",
+"piste": {
+"farbe": "rot",
+"meter": 18,
+"name": null,
+"nummer": null
+},
+"punkt": [
+10.59599,
+47.0653
+],
+"selbstbedienung": null,
+"sonne": 0.99,
+"terrasse": null,
+"web": null,
+"wert": 0.695
 }
 ],
 "liftzeiten": null,
@@ -6551,7 +6542,7 @@
 "sonne": 0.5,
 "terrasse": true,
 "web": "http://www.koppeneck.at/",
-"wert": 0.576
+"wert": 0.598
 },
 {
 "art": "Restaurant",
@@ -6578,7 +6569,7 @@
 "sonne": 0.03,
 "terrasse": null,
 "web": null,
-"wert": 0.281
+"wert": 0.359
 }
 ],
 "liftzeiten": null,
@@ -6617,34 +6608,7 @@
 "sonne": 0.72,
 "terrasse": true,
 "web": "https://www.facebook.com/Hornalm-559007370962013/",
-"wert": 0.72
-},
-{
-"art": "Restaurant",
-"hoehe": 1869,
-"lage": "Südosthang",
-"lift": {
-"meter": 77,
-"name": "Hahnkopfbahn",
-"wo": "Bergstation"
-},
-"name": "Gipfö Hit",
-"osm": "https://www.openstreetmap.org/way/132138200",
-"piste": {
-"farbe": "rot",
-"meter": 24,
-"name": null,
-"nummer": null
-},
-"punkt": [
-11.98521,
-47.38985
-],
-"selbstbedienung": null,
-"sonne": 0.8,
-"terrasse": null,
-"web": null,
-"wert": 0.65
+"wert": 0.704
 },
 {
 "art": "Restaurant",
@@ -6671,34 +6635,7 @@
 "sonne": 0.58,
 "terrasse": true,
 "web": "https://www.dauerstoa.at/",
-"wert": 0.648
-},
-{
-"art": "Restaurant",
-"hoehe": 1430,
-"lage": "flache, offene Lage",
-"lift": {
-"meter": 53,
-"name": "Kropfraderjochlift",
-"wo": "Talstation"
-},
-"name": "Jausenstation Kropfrad",
-"osm": "https://www.openstreetmap.org/way/134546395",
-"piste": {
-"farbe": "blau",
-"meter": 16,
-"name": null,
-"nummer": null
-},
-"punkt": [
-12.10516,
-47.43172
-],
-"selbstbedienung": null,
-"sonne": 0.75,
-"terrasse": null,
-"web": null,
-"wert": 0.643
+"wert": 0.653
 },
 {
 "art": "Restaurant",
@@ -6721,7 +6658,34 @@
 "sonne": 0.52,
 "terrasse": true,
 "web": null,
-"wert": 0.639
+"wert": 0.633
+},
+{
+"art": "Restaurant",
+"hoehe": 1869,
+"lage": "Südosthang",
+"lift": {
+"meter": 77,
+"name": "Hahnkopfbahn",
+"wo": "Bergstation"
+},
+"name": "Gipfö Hit",
+"osm": "https://www.openstreetmap.org/way/132138200",
+"piste": {
+"farbe": "rot",
+"meter": 24,
+"name": null,
+"nummer": null
+},
+"punkt": [
+11.98521,
+47.38985
+],
+"selbstbedienung": null,
+"sonne": 0.8,
+"terrasse": null,
+"web": null,
+"wert": 0.628
 },
 {
 "art": "Restaurant",
@@ -6748,7 +6712,34 @@
 "sonne": 0.75,
 "terrasse": null,
 "web": "https://www.schatzbergalm.net/",
-"wert": 0.635
+"wert": 0.612
+},
+{
+"art": "Restaurant",
+"hoehe": 1430,
+"lage": "flache, offene Lage",
+"lift": {
+"meter": 53,
+"name": "Kropfraderjochlift",
+"wo": "Talstation"
+},
+"name": "Jausenstation Kropfrad",
+"osm": "https://www.openstreetmap.org/way/134546395",
+"piste": {
+"farbe": "blau",
+"meter": 16,
+"name": null,
+"nummer": null
+},
+"punkt": [
+12.10516,
+47.43172
+],
+"selbstbedienung": null,
+"sonne": 0.75,
+"terrasse": null,
+"web": null,
+"wert": 0.612
 }
 ],
 "liftzeiten": null,
@@ -6763,85 +6754,135 @@
 "SkiWelt": {
 "huetten": [
 {
-"art": "Bar",
-"hoehe": 1161,
-"lage": "Südhang",
+"art": "Restaurant",
+"hoehe": 1152,
+"lage": "flache, offene Lage",
 "lift": {
-"meter": 63,
-"name": "Jochbahn",
+"meter": 43,
+"name": "Hohe Salve",
 "wo": "Talstation"
 },
-"name": "Glühbirnstadl",
-"osm": "https://www.openstreetmap.org/node/4693340323",
+"name": "Bergrestaurant Gründlalm",
+"osm": "https://www.openstreetmap.org/way/139599324",
 "piste": {
-"farbe": "rot",
-"meter": 9,
-"name": "Joch Abfahrt",
-"nummer": "6"
+"farbe": "blau",
+"meter": 25,
+"name": "Stöcklabfahrt",
+"nummer": "44"
 },
 "punkt": [
-12.24497,
-47.46053
+12.19769,
+47.47965
 ],
-"selbstbedienung": null,
-"sonne": 1.0,
-"terrasse": null,
-"web": "www.ottenhof.at",
-"wert": 0.781
+"selbstbedienung": "vermutet",
+"sonne": 0.75,
+"terrasse": true,
+"web": "http://www.gruendlalm.at/",
+"wert": 0.912
 },
 {
-"art": "Bar",
-"hoehe": 1182,
-"lage": "Südhang",
+"art": "Restaurant",
+"hoehe": 1636,
+"lage": "flache, offene Lage",
 "lift": {
-"meter": 51,
-"name": "Salvenbahn II",
-"wo": "Talstation"
+"meter": 151,
+"name": "Muldenbahn",
+"wo": "nahe"
 },
-"name": "Schneebar Tenner Stadl",
-"osm": "https://www.openstreetmap.org/node/2691431509",
+"name": "Bergrestaurant Jochstubn",
+"osm": "https://www.openstreetmap.org/node/676572297",
 "piste": {
-"farbe": "rot",
-"meter": 11,
-"name": "Hohe Salve - Rigi - Mittelstation",
-"nummer": "21a"
+"farbe": "blau",
+"meter": 35,
+"name": "Verbindung Aualm-Osthang",
+"nummer": "65a"
 },
 "punkt": [
-12.1862,
-47.45666
+12.25077,
+47.47854
 ],
-"selbstbedienung": null,
-"sonne": 0.98,
+"selbstbedienung": "vermutet",
+"sonne": 0.75,
 "terrasse": null,
-"web": null,
-"wert": 0.768
+"web": "http://www.jochstubn.at/",
+"wert": 0.793
 },
 {
-"art": "Bar",
-"hoehe": 1600,
-"lage": "Südwesthang",
-"lift": {
-"meter": 150,
-"name": "Babylift",
-"wo": "Talstation"
-},
-"name": "Platzhirsch",
-"osm": "https://www.openstreetmap.org/node/3383468864",
+"art": "Imbiss",
+"hoehe": 991,
+"lage": "Südosthang",
+"lift": null,
+"name": "Jausenstation Oberkaslach",
+"osm": "https://www.openstreetmap.org/way/198291472",
 "piste": {
-"farbe": "rot",
-"meter": 15,
-"name": "Südhang - Abfahrt II",
-"nummer": "66a"
+"farbe": "schwarz",
+"meter": 50,
+"name": "Kaslach Abfahrt",
+"nummer": "1"
 },
 "punkt": [
-12.24216,
-47.49165
+12.23112,
+47.45479
 ],
-"selbstbedienung": null,
-"sonne": 0.95,
+"selbstbedienung": "vermutet",
+"sonne": 0.91,
 "terrasse": null,
-"web": null,
-"wert": 0.744
+"web": "https://www.oberkaslach.at",
+"wert": 0.79
+},
+{
+"art": "Restaurant",
+"hoehe": 1514,
+"lage": "Nordosthang",
+"lift": {
+"meter": 44,
+"name": "Hartkaiserbahn",
+"wo": "Bergstation"
+},
+"name": "Panoramarestaurant Bergkaiser",
+"osm": "https://www.openstreetmap.org/node/317995994",
+"piste": {
+"farbe": "blau",
+"meter": 32,
+"name": null,
+"nummer": null
+},
+"punkt": [
+12.27334,
+47.49326
+],
+"selbstbedienung": "vermutet",
+"sonne": 0.31,
+"terrasse": true,
+"web": "http://www.bergkaiser.tirol/",
+"wert": 0.75
+},
+{
+"art": "Restaurant",
+"hoehe": 1784,
+"lage": "Nordwesthang",
+"lift": {
+"meter": 30,
+"name": "Choralmbahn",
+"wo": "Bergstation"
+},
+"name": "Panoramarestaurant Choralpe",
+"osm": "https://www.openstreetmap.org/node/2086197802",
+"piste": {
+"farbe": "blau",
+"meter": 18,
+"name": "Skiabfahrt Windau",
+"nummer": "111"
+},
+"punkt": [
+12.2443,
+47.41939
+],
+"selbstbedienung": "vermutet",
+"sonne": 0.24,
+"terrasse": true,
+"web": "https://www.kitzbueheler-alpen.com/de/bri/infra/a-z/panorama-restaurant-choralpe.html",
+"wert": 0.734
 },
 {
 "art": "Restaurant",
@@ -6868,57 +6909,7 @@
 "sonne": 0.99,
 "terrasse": null,
 "web": null,
-"wert": 0.736
-},
-{
-"art": "Bar",
-"hoehe": 1392,
-"lage": "Südosthang",
-"lift": null,
-"name": "Biwak",
-"osm": "https://www.openstreetmap.org/node/1682281088",
-"piste": {
-"farbe": "blau",
-"meter": 22,
-"name": "Joch Abfahrt",
-"nummer": "6b"
-},
-"punkt": [
-12.25118,
-47.46855
-],
-"selbstbedienung": null,
-"sonne": 0.94,
-"terrasse": null,
-"web": null,
-"wert": 0.726
-},
-{
-"art": "Restaurant",
-"hoehe": 1152,
-"lage": "flache, offene Lage",
-"lift": {
-"meter": 43,
-"name": "Hohe Salve",
-"wo": "Talstation"
-},
-"name": "Bergrestaurant Gründlalm",
-"osm": "https://www.openstreetmap.org/way/139599324",
-"piste": {
-"farbe": "blau",
-"meter": 25,
-"name": "Stöcklabfahrt",
-"nummer": "44"
-},
-"punkt": [
-12.19769,
-47.47965
-],
-"selbstbedienung": null,
-"sonne": 0.75,
-"terrasse": true,
-"web": "http://www.gruendlalm.at/",
-"wert": 0.725
+"wert": 0.697
 }
 ],
 "liftzeiten": null,
@@ -6978,7 +6969,7 @@
 "sonne": 0.8,
 "terrasse": true,
 "web": null,
-"wert": 0.746
+"wert": 0.73
 },
 {
 "art": "Restaurant",
@@ -7005,7 +6996,7 @@
 "sonne": 0.5,
 "terrasse": null,
 "web": "https://thurntaler-rast.at",
-"wert": 0.505
+"wert": 0.524
 },
 {
 "art": "Hütte",
@@ -7032,7 +7023,7 @@
 "sonne": 0.48,
 "terrasse": null,
 "web": null,
-"wert": 0.384
+"wert": 0.329
 },
 {
 "art": "Hütte",
@@ -7059,7 +7050,7 @@
 "sonne": 0.55,
 "terrasse": null,
 "web": null,
-"wert": 0.34
+"wert": 0.203
 },
 {
 "art": "Hütte",
@@ -7086,7 +7077,7 @@
 "sonne": 0.56,
 "terrasse": null,
 "web": "https://www.stiendlalm.at",
-"wert": 0.32
+"wert": 0.194
 }
 ],
 "liftzeiten": null,
@@ -7125,7 +7116,7 @@
 "sonne": 0.75,
 "terrasse": null,
 "web": null,
-"wert": 0.607
+"wert": 0.597
 },
 {
 "art": "Restaurant",
@@ -7152,7 +7143,7 @@
 "sonne": 0.43,
 "terrasse": null,
 "web": null,
-"wert": 0.431
+"wert": 0.454
 },
 {
 "art": "Restaurant",
@@ -7179,7 +7170,7 @@
 "sonne": 0.43,
 "terrasse": null,
 "web": null,
-"wert": 0.398
+"wert": 0.391
 },
 {
 "art": "Restaurant",
@@ -7206,7 +7197,7 @@
 "sonne": 0.2,
 "terrasse": null,
 "web": null,
-"wert": 0.299
+"wert": 0.341
 }
 ],
 "liftzeiten": null,
@@ -7220,33 +7211,6 @@
 },
 "Spieljochbahn Fügen": {
 "huetten": [
-{
-"art": "Bar",
-"hoehe": 1087,
-"lage": "Südosthang",
-"lift": {
-"meter": 195,
-"name": "Spieljochbahn I",
-"wo": "nahe"
-},
-"name": "Wespennest",
-"osm": "https://www.openstreetmap.org/way/178646464",
-"piste": {
-"farbe": "rot",
-"meter": 25,
-"name": null,
-"nummer": "5"
-},
-"punkt": [
-11.82304,
-47.33699
-],
-"selbstbedienung": null,
-"sonne": 0.92,
-"terrasse": null,
-"web": null,
-"wert": 0.712
-},
 {
 "art": "Restaurant",
 "hoehe": 1744,
@@ -7272,34 +7236,7 @@
 "sonne": 0.94,
 "terrasse": null,
 "web": "https://www.haussporer.com/",
-"wert": 0.633
-},
-{
-"art": "Bar",
-"hoehe": 1585,
-"lage": "Osthang",
-"lift": {
-"meter": 143,
-"name": "Onkeljochsesselbahn",
-"wo": "nahe"
-},
-"name": "WSV Hütte, Skihütte",
-"osm": "https://www.openstreetmap.org/way/89882318",
-"piste": {
-"farbe": "rot",
-"meter": 30,
-"name": null,
-"nummer": "4"
-},
-"punkt": [
-11.80391,
-47.33631
-],
-"selbstbedienung": null,
-"sonne": 0.45,
-"terrasse": null,
-"web": null,
-"wert": 0.463
+"wert": 0.531
 },
 {
 "art": "Restaurant",
@@ -7326,7 +7263,34 @@
 "sonne": 0.54,
 "terrasse": null,
 "web": null,
-"wert": 0.426
+"wert": 0.378
+},
+{
+"art": "Bar",
+"hoehe": 1087,
+"lage": "Südosthang",
+"lift": {
+"meter": 195,
+"name": "Spieljochbahn I",
+"wo": "nahe"
+},
+"name": "Wespennest",
+"osm": "https://www.openstreetmap.org/way/178646464",
+"piste": {
+"farbe": "rot",
+"meter": 25,
+"name": null,
+"nummer": "5"
+},
+"punkt": [
+11.82304,
+47.33699
+],
+"selbstbedienung": null,
+"sonne": 0.92,
+"terrasse": null,
+"web": null,
+"wert": 0.273
 },
 {
 "art": "Restaurant",
@@ -7353,7 +7317,34 @@
 "sonne": 0.77,
 "terrasse": null,
 "web": null,
-"wert": 0.39
+"wert": 0.27
+},
+{
+"art": "Bar",
+"hoehe": 1585,
+"lage": "Osthang",
+"lift": {
+"meter": 143,
+"name": "Onkeljochsesselbahn",
+"wo": "nahe"
+},
+"name": "WSV Hütte, Skihütte",
+"osm": "https://www.openstreetmap.org/way/89882318",
+"piste": {
+"farbe": "rot",
+"meter": 30,
+"name": null,
+"nummer": "4"
+},
+"punkt": [
+11.80391,
+47.33631
+],
+"selbstbedienung": null,
+"sonne": 0.45,
+"terrasse": null,
+"web": null,
+"wert": 0.106
 }
 ],
 "liftzeiten": null,
@@ -7392,7 +7383,7 @@
 "sonne": 0.75,
 "terrasse": null,
 "web": "https://www.harschbichlalm.at/",
-"wert": 0.631
+"wert": 0.612
 },
 {
 "art": "Restaurant",
@@ -7419,7 +7410,7 @@
 "sonne": 0.73,
 "terrasse": null,
 "web": "http://www.kitzalps.cc/de/info/stanglalm.html",
-"wert": 0.572
+"wert": 0.543
 },
 {
 "art": "Restaurant",
@@ -7446,7 +7437,7 @@
 "sonne": 0.49,
 "terrasse": null,
 "web": null,
-"wert": 0.489
+"wert": 0.522
 },
 {
 "art": "Restaurant",
@@ -7469,34 +7460,7 @@
 "sonne": 0.18,
 "terrasse": null,
 "web": "https://www.gasthof-hirschberg.at/",
-"wert": 0.341
-},
-{
-"art": "Restaurant",
-"hoehe": 932,
-"lage": "Nordhang",
-"lift": {
-"meter": 173,
-"name": "Harschbichl I",
-"wo": "nahe"
-},
-"name": "Hochfeldalm",
-"osm": "https://www.openstreetmap.org/node/1681241991",
-"piste": {
-"farbe": "blau",
-"meter": 14,
-"name": null,
-"nummer": "5a"
-},
-"punkt": [
-12.42427,
-47.50573
-],
-"selbstbedienung": null,
-"sonne": 0.02,
-"terrasse": null,
-"web": "https://hochfeldalm.at/",
-"wert": 0.283
+"wert": 0.414
 },
 {
 "art": "Restaurant",
@@ -7523,7 +7487,34 @@
 "sonne": 0.05,
 "terrasse": null,
 "web": null,
-"wert": 0.276
+"wert": 0.368
+},
+{
+"art": "Restaurant",
+"hoehe": 1291,
+"lage": "Nordhang",
+"lift": {
+"meter": 76,
+"name": "Harschbichl II",
+"wo": "nahe"
+},
+"name": "Angerer Alm",
+"osm": "https://www.openstreetmap.org/node/3921371357",
+"piste": {
+"farbe": "rot",
+"meter": 30,
+"name": null,
+"nummer": "5"
+},
+"punkt": [
+12.42737,
+47.4926
+],
+"selbstbedienung": null,
+"sonne": 0.03,
+"terrasse": null,
+"web": null,
+"wert": 0.361
 }
 ],
 "liftzeiten": null,
@@ -7562,34 +7553,7 @@
 "sonne": 0.75,
 "terrasse": null,
 "web": "https://www.almstueberl.de/wuerstl-alm.html",
-"wert": 0.663
-},
-{
-"art": "Restaurant",
-"hoehe": 1408,
-"lage": "Südosthang",
-"lift": {
-"meter": 120,
-"name": "Mösernbahn",
-"wo": "nahe"
-},
-"name": "Möseralm",
-"osm": "https://www.openstreetmap.org/way/453083736",
-"piste": {
-"farbe": "blau",
-"meter": 43,
-"name": null,
-"nummer": "12"
-},
-"punkt": [
-12.57591,
-47.62737
-],
-"selbstbedienung": null,
-"sonne": 0.87,
-"terrasse": null,
-"web": "https://www.moeseralm.at/",
-"wert": 0.648
+"wert": 0.711
 },
 {
 "art": "Restaurant",
@@ -7616,7 +7580,34 @@
 "sonne": 0.67,
 "terrasse": true,
 "web": "https://www.kammerkoeralm.at/",
-"wert": 0.638
+"wert": 0.611
+},
+{
+"art": "Restaurant",
+"hoehe": 1408,
+"lage": "Südosthang",
+"lift": {
+"meter": 120,
+"name": "Mösernbahn",
+"wo": "nahe"
+},
+"name": "Möseralm",
+"osm": "https://www.openstreetmap.org/way/453083736",
+"piste": {
+"farbe": "blau",
+"meter": 43,
+"name": null,
+"nummer": "12"
+},
+"punkt": [
+12.57591,
+47.62737
+],
+"selbstbedienung": null,
+"sonne": 0.87,
+"terrasse": null,
+"web": "https://www.moeseralm.at/",
+"wert": 0.603
 },
 {
 "art": "Restaurant",
@@ -7643,7 +7634,7 @@
 "sonne": 0.62,
 "terrasse": true,
 "web": null,
-"wert": 0.556
+"wert": 0.484
 },
 {
 "art": "Restaurant",
@@ -7670,30 +7661,30 @@
 "sonne": 0.11,
 "terrasse": true,
 "web": "www.baereck.at",
-"wert": 0.377
+"wert": 0.459
 },
 {
-"art": "Biergarten",
-"hoehe": 1419,
+"art": "Restaurant",
+"hoehe": 1418,
 "lage": "Nordwesthang",
 "lift": null,
 "name": "Stallenalm",
-"osm": "https://www.openstreetmap.org/way/442178666",
+"osm": "https://www.openstreetmap.org/way/105013926",
 "piste": {
 "farbe": "blau",
-"meter": 16,
+"meter": 29,
 "name": null,
 "nummer": "1"
 },
 "punkt": [
-12.56544,
-47.61493
+12.56554,
+47.61509
 ],
 "selbstbedienung": null,
-"sonne": 0.1,
+"sonne": 0.14,
 "terrasse": null,
-"web": null,
-"wert": 0.319
+"web": "https://www.stallenalm.at/",
+"wert": 0.401
 }
 ],
 "liftzeiten": null,
@@ -7707,6 +7698,33 @@
 },
 "Stubaier Gletscher": {
 "huetten": [
+{
+"art": "Restaurant",
+"hoehe": 2618,
+"lage": "flache, offene Lage",
+"lift": {
+"meter": 37,
+"name": "Gamsgarten 2",
+"wo": "Bergstation"
+},
+"name": "SB Restaurant Gamsgarten",
+"osm": "https://www.openstreetmap.org/node/9470662013",
+"piste": {
+"farbe": "blau",
+"meter": 33,
+"name": "Grubenschuss",
+"nummer": "12"
+},
+"punkt": [
+11.12008,
+46.99632
+],
+"selbstbedienung": "vermutet",
+"sonne": 0.75,
+"terrasse": null,
+"web": null,
+"wert": 0.801
+},
 {
 "art": "Restaurant",
 "hoehe": 2619,
@@ -7732,34 +7750,7 @@
 "sonne": 0.99,
 "terrasse": null,
 "web": "https://www.stubaier-gletscher.com/ger/Winter/Skigebiet/Restaurants/Bedienungsrestaurants/Zur-Goldenen-Gams-Gamsgarten/",
-"wert": 0.731
-},
-{
-"art": "Bar",
-"hoehe": 2618,
-"lage": "Südhang",
-"lift": {
-"meter": 52,
-"name": "6er Sesselbahn Eisjoch",
-"wo": "Talstation"
-},
-"name": "Eissee Schirmbar",
-"osm": "https://www.openstreetmap.org/way/572154998",
-"piste": {
-"farbe": "blau",
-"meter": 39,
-"name": null,
-"nummer": null
-},
-"punkt": [
-11.11932,
-46.99624
-],
-"selbstbedienung": null,
-"sonne": 0.98,
-"terrasse": null,
-"web": null,
-"wert": 0.712
+"wert": 0.691
 },
 {
 "art": "Hütte",
@@ -7786,88 +7777,88 @@
 "sonne": 0.93,
 "terrasse": null,
 "web": "https://www.dresdnerhuette.at/",
-"wert": 0.654
-},
-{
-"art": "Bar",
-"hoehe": 2288,
-"lage": "flache, offene Lage",
-"lift": {
-"meter": 22,
-"name": "Gamsgartenbahn I",
-"wo": "Bergstation"
-},
-"name": "Eiswürfel Bar",
-"osm": "https://www.openstreetmap.org/node/4784383523",
-"piste": {
-"farbe": "blau",
-"meter": 16,
-"name": "Falwesuna",
-"nummer": "21"
-},
-"punkt": [
-11.14021,
-46.99708
-],
-"selbstbedienung": null,
-"sonne": 0.75,
-"terrasse": null,
-"web": null,
-"wert": 0.643
-},
-{
-"art": "Bar",
-"hoehe": 2308,
-"lage": "Südosthang",
-"lift": {
-"meter": 136,
-"name": "Gamsgarten 2",
-"wo": "nahe"
-},
-"name": "Fernaustadl",
-"osm": "https://www.openstreetmap.org/way/103209599",
-"piste": {
-"farbe": "rot",
-"meter": 69,
-"name": "Gamsgarten",
-"nummer": "22"
-},
-"punkt": [
-11.13903,
-46.99812
-],
-"selbstbedienung": null,
-"sonne": 0.95,
-"terrasse": null,
-"web": null,
-"wert": 0.635
+"wert": 0.575
 },
 {
 "art": "Restaurant",
-"hoehe": 2618,
-"lage": "flache, offene Lage",
+"hoehe": 3125,
+"lage": "Westhang",
 "lift": {
-"meter": 37,
-"name": "Gamsgarten 2",
+"meter": 38,
+"name": "Schlepplift Gaiskarferner",
 "wo": "Bergstation"
 },
-"name": "SB Restaurant Gamsgarten",
-"osm": "https://www.openstreetmap.org/node/9470662013",
+"name": "Jochdohle",
+"osm": "https://www.openstreetmap.org/way/122430544",
 "piste": {
 "farbe": "blau",
-"meter": 33,
-"name": "Grubenschuss",
-"nummer": "12"
+"meter": 19,
+"name": "Eisjoch",
+"nummer": null
 },
 "punkt": [
-11.12008,
-46.99632
+11.10888,
+46.9754
 ],
 "selbstbedienung": null,
-"sonne": 0.75,
+"sonne": 0.58,
 "terrasse": null,
-"web": null,
-"wert": 0.609
+"web": "https://www.stubaier-gletscher.com/ger/Winter/Skigebiet/Restaurants/Bergrestaurants-SB/Die-Jochdohle",
+"wert": 0.552
+},
+{
+"art": "Restaurant",
+"hoehe": 2869,
+"lage": "Nordosthang",
+"lift": {
+"meter": 37,
+"name": "Eisgratbahn 2",
+"wo": "Bergstation"
+},
+"name": "Eisgrat Panoramarestaurant",
+"osm": "https://www.openstreetmap.org/way/84541392",
+"piste": {
+"farbe": "blau",
+"meter": 37,
+"name": null,
+"nummer": null
+},
+"punkt": [
+11.11543,
+46.98704
+],
+"selbstbedienung": "vermutet",
+"sonne": 0.06,
+"terrasse": null,
+"web": "https://www.stubaier-gletscher.com/ger/Winter/Skigebiet/Restaurants/Bergrestaurants-SB/SB-Eisgrat",
+"wert": 0.543
+},
+{
+"art": "Café",
+"hoehe": 2872,
+"lage": "Nordosthang",
+"lift": {
+"meter": 36,
+"name": "Eisgratbahn 2",
+"wo": "Bergstation"
+},
+"name": "Zum Steinbock",
+"osm": "https://www.openstreetmap.org/node/3412648271",
+"piste": {
+"farbe": "blau",
+"meter": 36,
+"name": null,
+"nummer": null
+},
+"punkt": [
+11.11528,
+46.98691
+],
+"selbstbedienung": null,
+"sonne": 0.07,
+"terrasse": null,
+"web": "https://www.stubaier-gletscher.com/ger/Winter/Skigebiet/Restaurants/Huetten-Skibars/Zum-Steinbock",
+"wert": 0.35
 }
 ],
 "liftzeiten": null,
@@ -7902,11 +7893,11 @@
 10.94462,
 46.92332
 ],
-"selbstbedienung": null,
+"selbstbedienung": "vermutet",
 "sonne": 0.85,
 "terrasse": null,
 "web": null,
-"wert": 0.667
+"wert": 0.847
 },
 {
 "art": "Restaurant",
@@ -7933,7 +7924,7 @@
 "sonne": 0.73,
 "terrasse": null,
 "web": null,
-"wert": 0.617
+"wert": 0.606
 },
 {
 "art": "Restaurant",
@@ -7960,7 +7951,7 @@
 "sonne": 0.44,
 "terrasse": true,
 "web": "https://rettenbach.riml.com/",
-"wert": 0.542
+"wert": 0.572
 },
 {
 "art": "Restaurant",
@@ -7987,7 +7978,7 @@
 "sonne": 0.55,
 "terrasse": null,
 "web": "https://www.soelden.com/iceq",
-"wert": 0.527
+"wert": 0.543
 },
 {
 "art": "Hütte",
@@ -8014,7 +8005,7 @@
 "sonne": 0.4,
 "terrasse": null,
 "web": "https://www.rotkogel.com/",
-"wert": 0.456
+"wert": 0.489
 },
 {
 "art": "Bar",
@@ -8041,7 +8032,7 @@
 "sonne": 0.25,
 "terrasse": null,
 "web": "http://www.salomonstation.at/lounge/",
-"wert": 0.368
+"wert": 0.037
 }
 ],
 "liftzeiten": {
@@ -8083,7 +8074,7 @@
 "sonne": 0.75,
 "terrasse": null,
 "web": null,
-"wert": 0.553
+"wert": 0.497
 },
 {
 "art": "Restaurant",
@@ -8101,33 +8092,33 @@
 10.98442,
 47.42128
 ],
-"selbstbedienung": null,
+"selbstbedienung": "vermutet",
 "sonne": 0.24,
 "terrasse": true,
 "web": null,
-"wert": 0.221
+"wert": 0.385
 },
 {
-"art": "Hütte",
-"hoehe": 2929,
-"lage": "Nordwesthang",
+"art": "Imbiss",
+"hoehe": 2933,
+"lage": "Nordhang",
 "lift": {
-"meter": 51,
+"meter": 15,
 "name": "Seilbahn Zugspitze",
 "wo": "Talstation"
 },
-"name": "Münchner Haus",
-"osm": "https://www.openstreetmap.org/way/236047957",
+"name": "Gipfelkiosk",
+"osm": "https://www.openstreetmap.org/node/4985695632",
 "piste": null,
 "punkt": [
-10.98489,
-47.42107
+10.98564,
+47.42125
 ],
-"selbstbedienung": null,
-"sonne": 0.29,
+"selbstbedienung": "vermutet",
+"sonne": 0.03,
 "terrasse": null,
-"web": "https://www.alpenverein-muenchen-oberland.de/huetten/alpenvereinshuetten/muenchner-haus",
-"wert": 0.144
+"web": null,
+"wert": 0.211
 },
 {
 "art": "Restaurant",
@@ -8149,7 +8140,29 @@
 "sonne": 0.08,
 "terrasse": true,
 "web": null,
-"wert": 0.139
+"wert": 0.128
+},
+{
+"art": "Hütte",
+"hoehe": 2929,
+"lage": "Nordwesthang",
+"lift": {
+"meter": 51,
+"name": "Seilbahn Zugspitze",
+"wo": "Talstation"
+},
+"name": "Münchner Haus",
+"osm": "https://www.openstreetmap.org/way/236047957",
+"piste": null,
+"punkt": [
+10.98489,
+47.42107
+],
+"selbstbedienung": null,
+"sonne": 0.29,
+"terrasse": null,
+"web": "https://www.alpenverein-muenchen-oberland.de/huetten/alpenvereinshuetten/muenchner-haus",
+"wert": 0.101
 },
 {
 "art": "Café",
@@ -8171,29 +8184,7 @@
 "sonne": 0.1,
 "terrasse": false,
 "web": null,
-"wert": 0.051
-},
-{
-"art": "Imbiss",
-"hoehe": 2933,
-"lage": "Nordhang",
-"lift": {
-"meter": 15,
-"name": "Seilbahn Zugspitze",
-"wo": "Talstation"
-},
-"name": "Gipfelkiosk",
-"osm": "https://www.openstreetmap.org/node/4985695632",
-"piste": null,
-"punkt": [
-10.98564,
-47.42125
-],
-"selbstbedienung": null,
-"sonne": 0.03,
-"terrasse": null,
-"web": null,
-"wert": 0.015
+"wert": 0.036
 }
 ],
 "liftzeiten": null,
@@ -8239,11 +8230,11 @@
 10.90388,
 46.86332
 ],
-"selbstbedienung": null,
+"selbstbedienung": "vermutet",
 "sonne": 0.95,
 "terrasse": null,
 "web": null,
-"wert": 0.744
+"wert": 0.883
 }
 ],
 "liftzeiten": null,
@@ -8263,81 +8254,31 @@
 "Wildkogel-Arena": {
 "huetten": [
 {
-"art": "Bar",
-"hoehe": 1406,
-"lage": "Südosthang",
-"lift": {
-"meter": 227,
-"name": "Smaragdbahn I",
-"wo": "nahe"
-},
-"name": "Kurventreff",
-"osm": "https://www.openstreetmap.org/node/12463340626",
-"piste": {
-"farbe": "blau",
-"meter": 8,
-"name": null,
-"nummer": null
-},
-"punkt": [
-12.31604,
-47.27435
-],
-"selbstbedienung": null,
-"sonne": 0.88,
-"terrasse": true,
-"web": null,
-"wert": 0.823
-},
-{
 "art": "Restaurant",
-"hoehe": 1036,
-"lage": "Südhang",
-"lift": null,
-"name": "Andreas Hofer Alm",
-"osm": "https://www.openstreetmap.org/node/622022656",
-"piste": {
-"farbe": "blau",
-"meter": 14,
-"name": null,
-"nummer": null
-},
-"punkt": [
-12.26561,
-47.25701
-],
-"selbstbedienung": null,
-"sonne": 1.0,
-"terrasse": null,
-"web": null,
-"wert": 0.77
-},
-{
-"art": "Restaurant",
-"hoehe": 1768,
+"hoehe": 2078,
 "lage": "Südhang",
 "lift": {
-"meter": 55,
-"name": "Gensbichlalm",
-"wo": "Talstation"
+"meter": 61,
+"name": "Wildkogelbahn II",
+"wo": "Bergstation"
 },
-"name": "Schweini's Downhill Bar",
-"osm": "https://www.openstreetmap.org/way/654481874",
+"name": "Bergrestaurant Skiarena Wildkogel",
+"osm": "https://www.openstreetmap.org/node/4716060000",
 "piste": {
-"farbe": "blau",
-"meter": 10,
-"name": null,
-"nummer": null
+"farbe": "rot",
+"meter": 39,
+"name": "Wilkogelbahn Berg - Mitte",
+"nummer": "1"
 },
 "punkt": [
-12.26616,
-47.27541
+12.28076,
+47.27978
 ],
-"selbstbedienung": null,
-"sonne": 0.96,
+"selbstbedienung": "vermutet",
+"sonne": 0.97,
 "terrasse": null,
-"web": null,
-"wert": 0.762
+"web": "https://www.wildkogel-arena.at/bergbahnen/aussichts-bergrestaurant/",
+"wert": 0.854
 },
 {
 "art": "Hütte",
@@ -8364,7 +8305,7 @@
 "sonne": 1.0,
 "terrasse": null,
 "web": "https://www.wildkogelhaus.at/",
-"wert": 0.758
+"wert": 0.7
 },
 {
 "art": "Restaurant",
@@ -8387,7 +8328,30 @@
 "sonne": 1.0,
 "terrasse": null,
 "web": null,
-"wert": 0.75
+"wert": 0.7
+},
+{
+"art": "Restaurant",
+"hoehe": 1036,
+"lage": "Südhang",
+"lift": null,
+"name": "Andreas Hofer Alm",
+"osm": "https://www.openstreetmap.org/node/622022656",
+"piste": {
+"farbe": "blau",
+"meter": 14,
+"name": null,
+"nummer": null
+},
+"punkt": [
+12.26561,
+47.25701
+],
+"selbstbedienung": null,
+"sonne": 1.0,
+"terrasse": null,
+"web": null,
+"wert": 0.698
 },
 {
 "art": "Restaurant",
@@ -8410,7 +8374,34 @@
 "sonne": 0.9,
 "terrasse": null,
 "web": null,
-"wert": 0.719
+"wert": 0.664
+},
+{
+"art": "Restaurant",
+"hoehe": 1625,
+"lage": "Südosthang",
+"lift": {
+"meter": 61,
+"name": "Smaragdbahn I",
+"wo": "Bergstation"
+},
+"name": "Vierlauchenhuette",
+"osm": "https://www.openstreetmap.org/node/5569263610",
+"piste": {
+"farbe": "blau",
+"meter": 15,
+"name": "14b-Talabfahrt Bramberg",
+"nummer": "14b"
+},
+"punkt": [
+12.30416,
+47.27297
+],
+"selbstbedienung": null,
+"sonne": 0.83,
+"terrasse": null,
+"web": "https://www.vierlauchen.at/",
+"wert": 0.641
 }
 ],
 "liftzeiten": null,
@@ -8460,7 +8451,34 @@
 "sonne": 0.98,
 "terrasse": true,
 "web": null,
-"wert": 0.846
+"wert": 0.793
+},
+{
+"art": "Restaurant",
+"hoehe": 1297,
+"lage": "Westhang",
+"lift": {
+"meter": 39,
+"name": "Rosenalmbahn 1",
+"wo": "Bergstation"
+},
+"name": "Bergrestaurant Wiesenalm",
+"osm": "https://www.openstreetmap.org/node/514525897",
+"piste": {
+"farbe": "blau",
+"meter": 22,
+"name": "Skiweg Zell am Ziller",
+"nummer": null
+},
+"punkt": [
+11.92257,
+47.23914
+],
+"selbstbedienung": "vermutet",
+"sonne": 0.5,
+"terrasse": null,
+"web": null,
+"wert": 0.726
 },
 {
 "art": "Restaurant",
@@ -8487,61 +8505,7 @@
 "sonne": 0.99,
 "terrasse": null,
 "web": "https://www.kreuzwiesenalm.at",
-"wert": 0.749
-},
-{
-"art": "Bar",
-"hoehe": 1606,
-"lage": "Südosthang",
-"lift": {
-"meter": 47,
-"name": "Dorfbahn Königsleiten I",
-"wo": "Talstation"
-},
-"name": "Schirmbar Hannes' Alm",
-"osm": "https://www.openstreetmap.org/way/115469132",
-"piste": {
-"farbe": "rot",
-"meter": 10,
-"name": null,
-"nummer": "51"
-},
-"punkt": [
-12.12234,
-47.25125
-],
-"selbstbedienung": null,
-"sonne": 0.94,
-"terrasse": null,
-"web": null,
-"wert": 0.748
-},
-{
-"art": "Restaurant",
-"hoehe": 1611,
-"lage": "Südosthang",
-"lift": {
-"meter": 54,
-"name": "Dorfbahn Königsleiten I",
-"wo": "Talstation"
-},
-"name": "Pizzeria Amore",
-"osm": "https://www.openstreetmap.org/node/1304564478",
-"piste": {
-"farbe": "blau",
-"meter": 21,
-"name": null,
-"nummer": "52"
-},
-"punkt": [
-12.12073,
-47.25101
-],
-"selbstbedienung": null,
-"sonne": 0.96,
-"terrasse": null,
-"web": null,
-"wert": 0.736
+"wert": 0.697
 },
 {
 "art": "Restaurant",
@@ -8568,7 +8532,34 @@
 "sonne": 0.96,
 "terrasse": null,
 "web": null,
-"wert": 0.732
+"wert": 0.688
+},
+{
+"art": "Restaurant",
+"hoehe": 1611,
+"lage": "Südosthang",
+"lift": {
+"meter": 54,
+"name": "Dorfbahn Königsleiten I",
+"wo": "Talstation"
+},
+"name": "Pizzeria Amore",
+"osm": "https://www.openstreetmap.org/node/1304564478",
+"piste": {
+"farbe": "blau",
+"meter": 21,
+"name": null,
+"nummer": "52"
+},
+"punkt": [
+12.12073,
+47.25101
+],
+"selbstbedienung": null,
+"sonne": 0.96,
+"terrasse": null,
+"web": null,
+"wert": 0.685
 },
 {
 "art": "Restaurant",
@@ -8595,7 +8586,7 @@
 "sonne": 0.95,
 "terrasse": null,
 "web": "https://www.roesslalm.at/",
-"wert": 0.73
+"wert": 0.683
 }
 ],
 "liftzeiten": null,

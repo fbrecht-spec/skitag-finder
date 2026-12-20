@@ -328,12 +328,12 @@ function huetten(t) {
   if (!h.length) return '';
   const sonnig = t.wetter.sonne >= .4;
   return `<details data-det="h-${esc(t.id)}"><summary class="muted">${icon('sonne')} Hütten-Tipps (${h.length})</summary>
-  <p class="muted" style="font-size:.82rem;margin:6px 0">Gereiht nach Sonnenlage und Nähe zur Piste. Bewertungen und Preise gibt es in keiner offenen Quelle, dafür der Link zu Google Maps.${sonnig ? '' : ' An diesem Tag ist wenig Sonne vorhergesagt.'}</p>
+  <p class="muted" style="font-size:.82rem;margin:6px 0">Gereiht nach Sonnenlage, Nähe zur Piste und Selbstbedienung, ohne Bars. Bewertungen und Preise gibt es in keiner offenen Quelle, dafür der Link zu Google Maps.${sonnig ? '' : ' An diesem Tag ist wenig Sonne vorhergesagt.'}</p>
   <ul class="huetten">${h.map(x => {
     const wo = [];
     if (x.piste) wo.push(`<span class="farbe ${x.piste.farbe || ''}"></span>${x.piste.farbe ? `an ${FARBNAME[x.piste.farbe]} Piste` : 'an einer Piste'}${x.piste.nummer ? ` Nr. ${esc(x.piste.nummer)}` : ''}${x.piste.name ? ` „${esc(x.piste.name)}“` : ''}`);
     if (x.lift) wo.push(x.lift.wo === 'nahe' ? `nahe ${esc(x.lift.name)}` : `${x.lift.wo} ${esc(x.lift.name)}`);
-    const extra = [x.terrasse ? 'Terrasse' : '', x.selbstbedienung === true ? 'Selbstbedienung' : x.selbstbedienung === false ? 'Bedienung am Tisch' : ''].filter(Boolean);
+    const extra = [x.terrasse ? 'Terrasse' : '', x.selbstbedienung === true ? 'Selbstbedienung' : x.selbstbedienung === 'vermutet' ? 'vermutlich Selbstbedienung' : x.selbstbedienung === false ? 'Bedienung am Tisch' : ''].filter(Boolean);
     const suche = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.name)}%20${x.punkt[1]},${x.punkt[0]}`;
     return `<li><b>${esc(x.name)}</b> <span class="muted">${esc(x.art)}, ${de(x.hoehe)} m${x.lage ? ', ' + esc(x.lage) : ''}</span>
       <div>${wo.join(' · ') || 'Lage zur Piste unbekannt'}</div>${extra.length ? `<div class="muted">${extra.join(' · ')}</div>` : ''}
