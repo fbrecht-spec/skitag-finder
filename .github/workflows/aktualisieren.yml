@@ -43,6 +43,7 @@ jobs:
         env:
           SKITAG_START: ${{ secrets.SKITAG_START }}
           SKITAG_START_NAME: ${{ secrets.SKITAG_START_NAME }}
+          GOOGLE_PLACES_KEY: ${{ secrets.GOOGLE_PLACES_KEY }}
         run: python3 bauen.py site
       - uses: actions/upload-pages-artifact@v3
         with:

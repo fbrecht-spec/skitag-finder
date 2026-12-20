@@ -26,6 +26,8 @@ if (ROOT / 'config.lokal.json').exists():  # persönliche Werte, nicht im Reposi
     CONFIG.update(json.loads((ROOT / 'config.lokal.json').read_text(encoding='utf-8')))
 if os.environ.get('SKITAG_START'):  # z. B. aus einem GitHub-Geheimnis: "lon,lat"
     CONFIG['start'] = [float(x) for x in os.environ['SKITAG_START'].split(',')]
+if os.environ.get('GOOGLE_PLACES_KEY'):  # Browser-Schlüssel, nur für die eigene Seite freigegeben
+    CONFIG['google_key'] = os.environ['GOOGLE_PLACES_KEY']
 if os.environ.get('SKITAG_START_NAME'):
     CONFIG['start_name'] = os.environ['SKITAG_START_NAME']
 START = CONFIG['start']  # lon, lat

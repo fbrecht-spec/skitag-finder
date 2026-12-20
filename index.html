@@ -144,7 +144,7 @@ footer{padding:24px 0 40px}
 .chip.lw1{background:#cdeccf;color:#11521a}.chip.lw2{background:#fff1a8;color:#5c4b00}.chip.lw3{background:#ffd39a;color:#6b3400}.chip.lw4,.chip.lw5{background:#ffb0a8;color:#6e0e05}
 .huetten{list-style:none;padding:0;margin:8px 0;display:grid;gap:10px}
 .huetten li{background:var(--feld);border-radius:12px;padding:10px 12px;font-size:.88rem}
-.huetten b{font-size:.95rem}.huetten .knoepfe{margin-top:6px}
+.huetten b{font-size:.95rem}.sterne{color:#e8a200;font-weight:700;white-space:nowrap}.huetten .knoepfe{margin-top:6px}
 .tagebuch{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.875rem}
 .extra{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem;margin:6px 0}
 .extra>div{min-width:150px;flex:1}
@@ -323,22 +323,64 @@ function extra(t) {
   if (chips.length) teile.push(`<div><span class="muted">Bedingungen</span><div class="chips" style="margin-top:4px">${chips.join('')}</div></div>`);
   return teile.length ? `<div class="extra">${teile.join('')}</div>` : '';
 }
+// Google-Bewertungen: nur beim Aufklappen, nur für diese Sitzung gemerkt (Google erlaubt kein dauerhaftes Speichern)
+const GOOGLE_TAG = 30, google = new Map(), laeuft = new Set();
+function googleZaehler(n = 0) {
+  let z = {}; try { z = JSON.parse(localStorage.getItem('skitag-google')) || {}; } catch {}
+  if (z.datum !== heuteIso()) z = { datum: heuteIso(), n: 0 };
+  z.n += n; localStorage.setItem('skitag-google', JSON.stringify(z)); return z.n;
+}
+const meter = (a, b) => Math.hypot((a[0] - b[0]) * 75300, (a[1] - b[1]) * 111200);
+async function googleSuche(x) {
+  const res = await fetch('https://places.googleapis.com/v1/places:searchText', { method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': stand.config.google_key,
+      'X-Goog-FieldMask': 'places.displayName,places.location,places.rating,places.userRatingCount,places.priceLevel,places.googleMapsUri' },
+    body: JSON.stringify({ textQuery: x.name, languageCode: 'de', maxResultCount: 3,
+      locationBias: { circle: { center: { latitude: x.punkt[1], longitude: x.punkt[0] }, radius: 400 } } }) });
+  if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error?.message || res.status);
+  const p = ((await res.json()).places || []).find(p => p.location && meter([p.location.longitude, p.location.latitude], x.punkt) < 300);
+  return p ? { sterne: p.rating, anzahl: p.userRatingCount || 0, preis: p.priceLevel, link: p.googleMapsUri } : { keine: true };
+}
+async function googleLaden(t) {
+  if (!stand?.config.google_key || laeuft.has(t.id)) return;
+  const offen = t.huetten.filter(x => !google.has(x.osm));
+  if (!offen.length) return;
+  laeuft.add(t.id);
+  for (const x of offen) {
+    if (googleZaehler() >= GOOGLE_TAG) { google.set('grenze', true); break; }
+    googleZaehler(1);
+    try { google.set(x.osm, await googleSuche(x)); } catch (e) { google.set(x.osm, { fehler: String(e.message || e) }); }
+  }
+  laeuft.delete(t.id); zeigen();
+}
+const PREIS = { PRICE_LEVEL_INEXPENSIVE: ['€', .1], PRICE_LEVEL_MODERATE: ['€€', 0], PRICE_LEVEL_EXPENSIVE: ['€€€', -.1], PRICE_LEVEL_VERY_EXPENSIVE: ['€€€€', -.2] };
+function huettenWert(x) {
+  const g = google.get(x.osm);
+  if (!g || !g.sterne) return x.wert;
+  const sicher = Math.min(1, g.anzahl / 30);  // wenige Bewertungen zählen weniger
+  return x.wert + sicher * (g.sterne - 4.2) * .5 + (PREIS[g.preis]?.[1] || 0);
+}
 function huetten(t) {
-  const h = t.huetten.slice(0, 3);
+  const h = [...t.huetten].sort((a, b) => huettenWert(b) - huettenWert(a)).slice(0, 3);
+  const mitGoogle = !!stand?.config.google_key, alleDa = t.huetten.every(x => google.has(x.osm));
   if (!h.length) return '';
   const sonnig = t.wetter.sonne >= .4;
   return `<details data-det="h-${esc(t.id)}"><summary class="muted">${icon('sonne')} Hütten-Tipps (${h.length})</summary>
-  <p class="muted" style="font-size:.82rem;margin:6px 0">Gereiht nach Sonnenlage, Nähe zur Piste und Selbstbedienung, ohne Bars. Bewertungen und Preise gibt es in keiner offenen Quelle, dafür der Link zu Google Maps.${sonnig ? '' : ' An diesem Tag ist wenig Sonne vorhergesagt.'}</p>
+  <p class="muted" style="font-size:.82rem;margin:6px 0">Gereiht nach Sonnenlage, Nähe zur Piste, Selbstbedienung${mitGoogle ? ', Google-Bewertungen und Preis' : ''}, ohne Bars.${sonnig ? '' : ' An diesem Tag ist wenig Sonne vorhergesagt.'}
+  ${mitGoogle && !alleDa ? (google.get('grenze') ? ' Tageslimit für Bewertungen erreicht, morgen wieder.' : ' Bewertungen werden geladen …') : ''}</p>
   <ul class="huetten">${h.map(x => {
     const wo = [];
     if (x.piste) wo.push(`<span class="farbe ${x.piste.farbe || ''}"></span>${x.piste.farbe ? `an ${FARBNAME[x.piste.farbe]} Piste` : 'an einer Piste'}${x.piste.nummer ? ` Nr. ${esc(x.piste.nummer)}` : ''}${x.piste.name ? ` „${esc(x.piste.name)}“` : ''}`);
     if (x.lift) wo.push(x.lift.wo === 'nahe' ? `nahe ${esc(x.lift.name)}` : `${x.lift.wo} ${esc(x.lift.name)}`);
     const extra = [x.terrasse ? 'Terrasse' : '', x.selbstbedienung === true ? 'Selbstbedienung' : x.selbstbedienung === 'vermutet' ? 'vermutlich Selbstbedienung' : x.selbstbedienung === false ? 'Bedienung am Tisch' : ''].filter(Boolean);
-    const suche = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.name)}%20${x.punkt[1]},${x.punkt[0]}`;
-    return `<li><b>${esc(x.name)}</b> <span class="muted">${esc(x.art)}, ${de(x.hoehe)} m${x.lage ? ', ' + esc(x.lage) : ''}</span>
+    const g = google.get(x.osm) || {};
+    const suche = g.link || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.name)}%20${x.punkt[1]},${x.punkt[0]}`;
+    const bewertung = g.sterne ? `<span class="sterne">★ ${g.sterne.toLocaleString('de-DE', { minimumFractionDigits: 1 })}</span> <span class="muted">(${de(g.anzahl)} Bewertungen${PREIS[g.preis] ? ', ' + PREIS[g.preis][0] : ''})</span>`
+      : g.keine ? '<span class="muted">bei Google nicht gefunden</span>' : g.fehler ? `<span class="muted">Bewertung nicht abrufbar</span>` : '';
+    return `<li><b>${esc(x.name)}</b> ${bewertung}<br><span class="muted">${esc(x.art)}, ${de(x.hoehe)} m${x.lage ? ', ' + esc(x.lage) : ''}</span>
       <div>${wo.join(' · ') || 'Lage zur Piste unbekannt'}</div>${extra.length ? `<div class="muted">${extra.join(' · ')}</div>` : ''}
-      <div class="knoepfe"><a class="pille klein" href="${suche}" target="_blank" rel="noopener">Bewertungen bei Google Maps</a><a class="pille klein" href="${esc(x.osm)}" target="_blank" rel="noopener">Karte</a>${x.web ? `<a class="pille klein" href="${esc(x.web)}" target="_blank" rel="noopener">Website</a>` : ''}</div></li>`;
-  }).join('')}</ul></details>`;
+      <div class="knoepfe"><a class="pille klein" href="${esc(suche)}" target="_blank" rel="noopener">${g.link ? 'In Google Maps' : 'Bewertungen bei Google Maps'}</a><a class="pille klein" href="${esc(x.osm)}" target="_blank" rel="noopener">Karte</a>${x.web ? `<a class="pille klein" href="${esc(x.web)}" target="_blank" rel="noopener">Website</a>` : ''}</div></li>`;
+  }).join('')}</ul>${mitGoogle ? '<p class="muted" style="font-size:.75rem;margin:0">Bewertungen und Preise: Google</p>' : ''}</details>`;
 }
 function tagebuchKnoepfe(t) {
   const e = tagebuch.find(x => x.datum === datum && x.id === t.id);
@@ -518,6 +560,10 @@ document.addEventListener('keydown', e => {
 // Offene Seite aktuell halten: alle 10 Minuten und beim Zurückkehren
 setInterval(() => document.hidden || holen(), 6e5);
 document.addEventListener('visibilitychange', () => document.hidden || !stand || Date.now() / 1000 - stand.geladen < 1800 || holen());
+document.addEventListener('toggle', e => {
+  const d = e.target;
+  if (d.open && d.dataset?.det?.startsWith('h-')) { const t = daten?.tag.treffer.find(x => 'h-' + x.id === d.dataset.det); if (t) googleLaden(t); }
+}, true);
 holen();
 // Offline: Seite und letzter Datenstand bleiben auf dem Gerät
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
