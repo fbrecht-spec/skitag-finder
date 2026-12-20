@@ -58,7 +58,7 @@ LAGER = Lager()
 
 def veroeffentlichen(stand):
     """Der Stand samt Angaben, die die Seite zum Bewerten braucht (ohne Startkoordinaten)."""
-    config = {k: daten.CONFIG[k] for k in ('start_name', 'verkehr', 'ferien', 'push') if k in daten.CONFIG}
+    config = {k: daten.CONFIG[k] for k in ('start_name', 'verkehr', 'ferien', 'pulveralarm') if k in daten.CONFIG}
     return dict(stand, config=config)
 
 

@@ -110,3 +110,13 @@ test('Tagebuch: Gewichtsvorschlag', () => {
   const v = B.gewichtVorschlag([e(1, .2, .9), e(1, .3, .9), e(-1, .9, .2), e(-1, .8, .3)], B.PROFILE.ausgewogen);
   assert.ok(v.wetter > B.PROFILE.ausgewogen.wetter && v.anfahrt < B.PROFILE.ausgewogen.anfahrt);
 });
+
+test('Pulveralarm in der App', () => {
+  const morgen = '2026-12-17';
+  const g = (id, kw, extra = {}) => ({ ...gebiet(id, { stand: HEUTE }), ...extra, wetter: { [morgen]: wetter({ neu_vorher: 15, neu_tag: 10, sonne: .8, regen: 0, ...kw }) } });
+  const stand = { config: CONFIG, gebiete: [g('a', {}), g('b', { sonne: .3 }), g('c', { regen: 3 }), g('d', {}, { snowcard: { nur_fahrt: true } })] };
+  assert.deepEqual(B.pulveralarm(stand, morgen, TAG, 300).map(x => x.id), ['a']);
+  const alt = { ...stand, gebiete: [{ ...g('a', {}), bericht: bericht({ stand: '2026-12-01' }) }] };
+  assert.deepEqual(B.pulveralarm(alt, morgen, TAG, 300), []);
+  assert.deepEqual(B.pulveralarm(stand, morgen, TAG, 10), []);
+});

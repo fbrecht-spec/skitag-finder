@@ -148,6 +148,9 @@ footer{padding:24px 0 40px}
 .tagebuch{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.875rem}
 .extra{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem;margin:6px 0}
 .extra>div{min-width:150px;flex:1}
+.pulver{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;cursor:pointer;margin:14px 0;padding:12px 16px;border-radius:16px;color:#fff;font:inherit;
+  background:linear-gradient(120deg,#5b5bd6,#2b8be0 55%,#5ab8ea);box-shadow:0 6px 18px rgba(43,139,224,.3)}
+.pulver .icon{width:28px;height:28px;flex:none}.pulver b{font-size:1.02rem}.pulver small{display:block;opacity:.92;font-size:.85rem}
 </style>
 </head>
 <body>
@@ -199,6 +202,7 @@ footer{padding:24px 0 40px}
   <details class="card" id="filter"><summary><b>Filter und Gewichtung</b> <span class="muted" id="kurz"></span></summary><div class="regler" id="regler"></div>
     <label class="mixwahl">Pisten-Mix <select id="mix"></select></label>
     <div id="tagebuchBox"></div></details>
+  <div id="pulver"></div>
   <div id="warnungen"></div>
   <div class="spalten">
     <section>
@@ -387,7 +391,7 @@ function zeigen() {
   const f = document.activeElement, fk = f && Object.keys(f.dataset || {})[0], fv = fk && f.dataset[fk];
   const offen = new Set([...document.querySelectorAll('[data-det][open]')].map(d => d.dataset.det));
   const lage = new Map([...document.querySelectorAll('#liste .card')].map(c => [c.dataset.id, c.getBoundingClientRect().top]));
-  const stand = new Map([...document.querySelectorAll('[data-ring]')].map(r => [r.dataset.ring, +r.dataset.p]));
+  const ringe = new Map([...document.querySelectorAll('[data-ring]')].map(r => [r.dataset.ring, +r.dataset.p]));
 
   const vor = tage.findIndex(t => t.datum === datum), best = tag.treffer[0];
   tag.treffer.forEach((t, i) => t.rang = i + 1);
@@ -421,6 +425,9 @@ function zeigen() {
   if (vor >= 1) warn.push('Lifte, Pisten und Schneehöhe sind der letzte gemeldete Stand. Gebiete, die noch geschlossen sind, fehlen hier.');
   if (vor >= 7) warn.push('So weit voraus ist das Wetter nur ein Trend.');
   if (tag.faktor > 1) warn.push(`Fahrzeiten enthalten ${de((tag.faktor - 1) * 100)} % Zuschlag für Wochenende oder Ferien. Das ist eine pauschale Schätzung.`);
+  const morgen = tage[1]?.datum, alarm = morgen ? Bewertung.pulveralarm(stand, morgen, daten.heute, ein.werte.max_min) : [];
+  $('pulver').innerHTML = alarm.length ? `<button class="pulver" data-tag="${morgen}" aria-pressed="${datum === morgen}">${icon('flocke')}<span><b>Pulveralarm für morgen, ${tagText(morgen, { weekday: 'long' })}</b>
+    <small>${alarm.slice(0, 3).map(a => `${esc(a.name)}: ${de(a.neu)} cm neu, ${de(a.sonne * 100)} % Sonne, ${a.minuten} min`).join(' · ')}</small></span></button>` : '';
   $('warnungen').innerHTML = warn.length ? `<div class="warn">${warn.map(esc).join('<br>')}</div>` : '';
 
   const n = tag.treffer.length;
@@ -446,7 +453,7 @@ function zeigen() {
     else if (Math.abs(alt - neu) > 2) c.animate([{ transform: `translateY(${alt - neu}px)` }, { transform: 'none' }], art);
   });
   document.querySelectorAll('[data-ring]').forEach(r => {
-    const alt = stand.get(r.dataset.ring) ?? 0;
+    const alt = ringe.get(r.dataset.ring) ?? 0;
     if (alt !== +r.dataset.p) r.querySelector('circle+circle').animate([{ strokeDashoffset: 264 * (1 - alt / 100) }, { strokeDashoffset: 264 * (1 - r.dataset.p / 100) }], { ...art, duration: 800 });
   });
 }

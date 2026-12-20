@@ -25,8 +25,7 @@
    "2027-04-02"
   ]
  ],
- "push": {
-  "max_min": 150,
+ "pulveralarm": {
   "neuschnee_cm": 20,
   "sonne": 0.6
  }

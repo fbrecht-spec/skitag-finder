@@ -144,15 +144,13 @@ class Push(unittest.TestCase):
         cfg = dict(verkehr=dict(samstag=1.25, sonntag=1.15, ferien=1.2), ferien=[], push=dict(max_min=150, neuschnee_cm=20, sonne=.6))
         return dict(heute=HEUTE.isoformat(), gebiete=[g], config=cfg, warnungen=['Lawinenlagebericht nicht verfügbar'])
 
-    def test_pulveralarm_und_stoerung_je_einmal(self):
+    def test_nur_stoerung_je_einmal(self):
         import benachrichtigen
         from zoneinfo import ZoneInfo
         jetzt = dt.datetime.combine(HEUTE, dt.time(10), ZoneInfo('Europe/Berlin'))
         n = benachrichtigen.nachrichten(self.stand(), jetzt, {}, '')
-        self.assertEqual([x[1].split(',')[0] for x in n], ['Pulveralarm für morgen', 'Skitag-Finder: Datenproblem'])
+        self.assertEqual([x[1] for x in n], ['Skitag-Finder: Datenproblem'])  # Pulver nur in der App
         self.assertEqual(benachrichtigen.nachrichten(self.stand(), jetzt, {k: 'x' for k, *_ in n}, ''), [])
-        self.assertEqual(len(benachrichtigen.nachrichten(self.stand(neu=10), jetzt, {}, '')), 1)
-        self.assertEqual(len(benachrichtigen.nachrichten(self.stand(regen=2), jetzt, {}, '')), 1)
 
 
 class Wetter(unittest.TestCase):
@@ -179,7 +177,7 @@ class Server(unittest.TestCase):
     def test_veroeffentlichung_enthaelt_keine_startkoordinaten(self):
         text = json.dumps(app.veroeffentlichen(self.stand()))
         self.assertNotIn(str(daten.START[0]), text)
-        self.assertEqual(sorted(app.veroeffentlichen(self.stand())['config']), ['ferien', 'push', 'start_name', 'verkehr'])
+        self.assertEqual(sorted(app.veroeffentlichen(self.stand())['config']), ['ferien', 'pulveralarm', 'start_name', 'verkehr'])
 
     def test_lager_behaelt_alten_stand_bei_ausfall(self):
         alt = dict(self.stand(), geladen=0)

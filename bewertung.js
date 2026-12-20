@@ -164,7 +164,22 @@
     return neu;
   }
 
-  const api = { KRITERIEN, PROFILE, TAGE, MIX, LAWINE, clamp, verkehrsfaktor, wetterpunkte, schneequalitaet, rangliste,
+  // Pulveralarm: viel Neuschnee und Sonne in einem offenen, aktuell gemeldeten Gebiet in Reichweite
+  function pulveralarm(stand, datum, heute, maxMin) {
+    const regel = { neuschnee_cm: 20, sonne: .6, ...(stand.config.pulveralarm || {}) };
+    const f = verkehrsfaktor(datum, stand.config), out = [];
+    for (const g of stand.gebiete) {
+      const r = g.bericht, w = g.wetter[datum];
+      if (!r || !w || !g.einstiege.length || r.zu || (g.snowcard || {}).nur_fahrt || !r.stand) continue;
+      if ((Date.parse(heute) - Date.parse(r.stand)) / 864e5 > 3) continue;
+      const minuten = Math.round(g.einstiege[0].min * f), neu = (w.neu_vorher || 0) + w.neu_tag;
+      if (minuten <= maxMin && neu >= regel.neuschnee_cm && w.sonne >= regel.sonne && (w.regen || 0) < 1)
+        out.push({ id: g.id, name: g.name, neu, sonne: w.sonne, minuten });
+    }
+    return out.sort((a, b) => b.neu * b.sonne - a.neu * a.sonne);
+  }
+
+  const api = { pulveralarm, KRITERIEN, PROFILE, TAGE, MIX, LAWINE, clamp, verkehrsfaktor, wetterpunkte, schneequalitaet, rangliste,
     begruendung, antwort, gewichtVorschlag };
   if (typeof module !== 'undefined') module.exports = api; else root.Bewertung = api;
 })(typeof window !== 'undefined' ? window : globalThis);
