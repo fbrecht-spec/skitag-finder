@@ -6,3 +6,4 @@ config.lokal.json
 .DS_Store
 .claude/
 berichte.json
+gesendet.json

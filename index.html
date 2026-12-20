@@ -136,6 +136,18 @@ footer{padding:24px 0 40px}
 @media(max-width:1100px){.gestirn{right:10px;top:62px;width:120px;height:120px}}
 @media(max-width:600px){.breite{padding:0 14px}#tage{padding:6px 14px 14px;scroll-padding:14px}.gestirn{right:4px;top:170px;width:110px;height:110px}.sieger{gap:16px;justify-content:space-between}.ring.gross{width:84px;height:84px;font-size:1.9rem}.werte{grid-template-columns:1fr 1fr}.teile{grid-template-columns:1fr 1fr}.card{padding:15px}.stunden .wetter{width:28px;height:28px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.gondel{transform:translate(1060px,84px)}[data-w=schnee] .fall i,[data-w=regen] .fall i{top:calc(var(--o)*1%)}}
+.mix{display:flex;height:9px;border-radius:9px;overflow:hidden;margin:4px 0;background:var(--line)}
+.mix i{display:block;height:100%}.mix .b{background:#2b7fe0}.mix .r{background:#e0453a}.mix .s{background:#1d1d1f}
+@media(prefers-color-scheme:dark){.mix .s{background:#cfd8e0}}
+.farbe{display:inline-block;width:.7em;height:.7em;border-radius:50%;margin-right:4px;vertical-align:0}
+.farbe.blau{background:#2b7fe0}.farbe.rot{background:#e0453a}.farbe.schwarz{background:#1d1d1f;outline:1px solid var(--muted)}.farbe.route{background:#f08a24}
+.chip.lw1{background:#cdeccf;color:#11521a}.chip.lw2{background:#fff1a8;color:#5c4b00}.chip.lw3{background:#ffd39a;color:#6b3400}.chip.lw4,.chip.lw5{background:#ffb0a8;color:#6e0e05}
+.huetten{list-style:none;padding:0;margin:8px 0;display:grid;gap:10px}
+.huetten li{background:var(--feld);border-radius:12px;padding:10px 12px;font-size:.88rem}
+.huetten b{font-size:.95rem}.huetten .knoepfe{margin-top:6px}
+.tagebuch{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.875rem}
+.extra{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem;margin:6px 0}
+.extra>div{min-width:150px;flex:1}
 </style>
 </head>
 <body>
@@ -184,7 +196,9 @@ footer{padding:24px 0 40px}
 <nav id="tage" aria-label="Skitag wählen"></nav>
 <main class="breite">
   <div class="knoepfe" id="profile" role="group" aria-label="Worauf kommt es dir an?"></div>
-  <details class="card" id="filter"><summary><b>Filter und Gewichtung</b> <span class="muted" id="kurz"></span></summary><div class="regler" id="regler"></div></details>
+  <details class="card" id="filter"><summary><b>Filter und Gewichtung</b> <span class="muted" id="kurz"></span></summary><div class="regler" id="regler"></div>
+    <label class="mixwahl">Pisten-Mix <select id="mix"></select></label>
+    <div id="tagebuchBox"></div></details>
   <div id="warnungen"></div>
   <div class="spalten">
     <section>
@@ -199,7 +213,7 @@ footer{padding:24px 0 40px}
       <div class="legende"><span class="top">ab 80 Punkte</span><span class="gut">ab 65</span><span class="ok">ab 50</span><span class="mau">darunter</span><span style="--f:var(--muted)">nicht gewertet</span></div>
     </aside>
   </div>
-  <footer class="muted">Snow Card Tirol: Lifte, Pisten, Schneehöhe (laut Seite von iSKI). Open-Meteo: Wetter und Neuschnee, Modellwerte am Berg. OSRM und © OpenStreetMap-Mitwirkende: Fahrzeit ohne Verkehr, Lifthöhen, Karte.</footer>
+  <footer class="muted">Nur Gebiete der Snow Card Tirol. Lifte, Pisten, Schneehöhe: Snow Card Tirol (iSKI), ersatzweise skiinfo.de. Wetter, Neuschnee, Sicht: Open-Meteo (Modellwerte am Berg). Lawinenwarnstufe: Lawinenwarndienst Tirol (avalanche.report). Pistenanteile, Hütten, Lifte und Karte: © OpenStreetMap-Mitwirkende, Höhen: OpenTopoData (EU-DEM). Fahrzeit: OSRM, ohne Verkehr. Schneequalität und Sonnenlage der Hütten sind Schätzungen.</footer>
 </main>
 <script>
 const $ = id => document.getElementById(id);
@@ -218,7 +232,11 @@ const PROFILE = { ausgewogen: ['Ausgewogen', 'waage'], sonne: ['Sonne', 'sonne']
 const KRITERIEN = { anfahrt: ['Anfahrt', '#16a394'], wetter: ['Wetter', '#f5a30a'], pisten: ['Pisten und Lifte', '#2b8be0'], schneehoehe: ['Schneehöhe', '#5ab8ea'], neuschnee: ['Neuschnee', '#8a78e8'] };
 const GRENZEN = { max_min: ['Maximale Fahrzeit', 60, 300, 10, ' min'], min_km: ['Mindestens offene Pisten', 0, 100, 5, ' km'] };
 const SORTIERUNG = { punkte: ['Punkte', t => -t.punkte], anfahrt: ['Anfahrt', t => t.minuten], sonne: ['Sonne', t => -t.wetter.sonne], pisten: ['Pisten', t => -t.teile.pisten], schnee: ['Neuschnee', t => -neuschnee(t.wetter)] };
-const START = { profil: 'ausgewogen', werte: { anfahrt: 6, wetter: 7, pisten: 5, schneehoehe: 2, neuschnee: 2, max_min: 150, min_km: 15 }, fav: [], aus: [], nurFav: false, sort: 'punkte' };
+const START = { profil: 'ausgewogen', werte: { anfahrt: 6, wetter: 7, pisten: 5, schneehoehe: 2, neuschnee: 2, max_min: 150, min_km: 15 }, fav: [], aus: [], nurFav: false, sort: 'punkte', mix: 'alle' };
+const FARBNAME = { blau: 'blauer', rot: 'roter', schwarz: 'schwarzer', route: 'Skiroute' };
+let tagebuch = [];
+try { tagebuch = JSON.parse(localStorage.getItem('skitag-tagebuch')) || []; } catch {}
+const tagebuchMerken = () => localStorage.setItem('skitag-tagebuch', JSON.stringify(tagebuch));
 const ruhig = matchMedia('(prefers-reduced-motion:reduce)');
 
 let ein = structuredClone(START), stand = null, daten = null, datum = null, alle = false, timer;
@@ -245,7 +263,7 @@ async function holen() {
 // Alles Weitere rechnet die Seite selbst, das geht ohne Wartezeit
 function rechnen() {
   if (!stand) return;
-  daten = Bewertung.antwort(stand, { werte: ein.werte, datum, aus: ein.aus, nur: ein.nurFav ? ein.fav : [] }, heuteIso());
+  daten = Bewertung.antwort(stand, { werte: ein.werte, datum, aus: ein.aus, nur: ein.nurFav ? ein.fav : [], mix: ein.mix }, heuteIso());
   datum = daten.datum; zeigen();
 }
 const laden = rechnen;
@@ -267,19 +285,70 @@ function karte(t) {
     <div><span>${icon('lift')} Offene Lifte</span><b>${r.lifte_offen != null ? de(r.lifte_offen) : 'unbekannt'}</b>${r.lifte_offen != null ? balken(r.lifte_offen, r.lifte, KRITERIEN.anfahrt[1]) + `<span>von ${de(r.lifte)}</span>` : ''}</div>
     <div><span>${icon('flocke')} Schneehöhe</span><b>${r.schnee_max ? `${de(r.schnee_max)} cm` : 'unbekannt'}</b>${r.schnee_max ? balken(r.schnee_max, 200, KRITERIEN.schneehoehe[1]) : ''}<span>${diff}${de(neuschnee(w))} cm neu</span></div>
   </div>
+  ${extra(t)}
   ${t.hinweise.length ? `<ul class="hinweise">${t.hinweise.map(h => `<li>${icon('warn')} ${esc(h)}</li>`).join('')}</ul>` : ''}
   <details data-det="${esc(t.id)}"><summary class="muted">So entstehen die Punkte</summary>
     <div class="teile">${Object.entries(t.teile).map(([k, v]) => `<div>${KRITERIEN[k][0]} <b>${de(v * 100)}</b>${balken(v, 1, KRITERIEN[k][1])}<span class="muted">Gewicht ${ein.werte[k]}</span></div>`).join('')}</div>
     <p class="muted">Wetter für 9 bis 16 Uhr auf ${de(w.hoehe)} m. Neuschnee: ${w.neu_vorher == null ? 'unbekannt' : de(w.neu_vorher) + ' cm'} in den 3 Tagen davor, ${de(w.neu_tag)} cm am Skitag (Modell).
     Schneehöhe ist der höchste gemeldete Wert, Bericht vom ${r.stand.split('-').reverse().join('.')}.
     ${f > 1 ? `Fahrzeit ohne Verkehr: ${e.min} min.` : ''}
-    ${t.einstiege.length > 1 ? `Weitere Einstiege: ${t.einstiege.slice(1).map(x => `${esc(x.name)} (${Math.round(x.min * f)} min)`).join(', ')}.` : ''}</p>
+    ${t.einstiege.length > 1 ? `Weitere Einstiege: ${t.einstiege.slice(1).map(x => `${esc(x.name)} (${Math.round(x.min * f)} min)`).join(', ')}.` : ''}
+    ${t.saison ? `Saison voraussichtlich ${datumKurz(t.saison.start)} bis ${datumKurz(t.saison.ende)} (skiinfo.de).` : ''}
+    ${t.liftzeiten ? `Liftzeiten laut OpenStreetMap: ${esc(t.liftzeiten.text)}.` : 'Tägliche Liftzeiten sind in keiner offenen Quelle verfügbar.'}</p>
   </details>
+  ${huetten(t)}
+  ${datum === daten.heute ? tagebuchKnoepfe(t) : ''}
   <div class="knoepfe">
     <a class="pille klein" href="${route}" target="_blank" rel="noopener">${icon('auto')} Route mit Verkehr</a>
     <a class="pille klein" href="${esc(e.url)}" target="_blank" rel="noopener">Snowcard und Webcams</a>
+    ${t.skiinfo ? `<a class="pille klein" href="${esc(t.skiinfo.url)}" target="_blank" rel="noopener">skiinfo.de</a>` : ''}
     <button class="pille klein" data-aus="${esc(t.id)}">Ausblenden</button>
   </div></article>`;
+}
+
+const datumKurz = iso => `${iso.slice(8)}.${iso.slice(5, 7)}.`;
+function extra(t) {
+  const p = t.pisten, q = t.qualitaet, lw = t.lawine;
+  const teile = [];
+  if (p) teile.push(`<div><span class="muted">Pisten-Mix (OSM)</span><div class="mix" role="img" aria-label="${de(p.blau * 100)} % blau, ${de(p.rot * 100)} % rot, ${de(p.schwarz * 100)} % schwarz"><i class="b" style="width:${p.blau * 100}%"></i><i class="r" style="width:${p.rot * 100}%"></i><i class="s" style="width:${p.schwarz * 100}%"></i></div>
+    <span><span class="farbe blau"></span>${de(p.blau * 100)} % <span class="farbe rot"></span>${de(p.rot * 100)} % <span class="farbe schwarz"></span>${de(p.schwarz * 100)} %</span></div>`);
+  const chips = [];
+  if (q) chips.push(`<span class="chip ${q.gut ? '' : 'minus'}" title="Geschätzt aus Temperatur, Regen und Neuschnee">${icon('flocke')} ${esc(q.text)}</span>`);
+  if (lw) chips.push(`<span class="chip lw${lw}" title="Lawinenwarnstufe in Höhe der Bergstation, Lawinenwarndienst Tirol">Lawinenstufe ${lw}: ${Bewertung.LAWINE[lw]}</span>`);
+  if (t.wetter.sicht != null) chips.push(`<span class="chip ${t.wetter.sicht >= .7 ? '' : 'minus'}" title="Anteil der Stunden mit mindestens 3 km Sicht">Sicht ${t.wetter.sicht >= .7 ? 'gut' : t.wetter.sicht >= .4 ? 'wechselnd' : 'schlecht'}</span>`);
+  if (chips.length) teile.push(`<div><span class="muted">Bedingungen</span><div class="chips" style="margin-top:4px">${chips.join('')}</div></div>`);
+  return teile.length ? `<div class="extra">${teile.join('')}</div>` : '';
+}
+function huetten(t) {
+  const h = t.huetten.slice(0, 3);
+  if (!h.length) return '';
+  const sonnig = t.wetter.sonne >= .4;
+  return `<details data-det="h-${esc(t.id)}"><summary class="muted">${icon('sonne')} Hütten-Tipps (${h.length})</summary>
+  <p class="muted" style="font-size:.82rem;margin:6px 0">Gereiht nach Sonnenlage und Nähe zur Piste. Bewertungen und Preise gibt es in keiner offenen Quelle, dafür der Link zu Google Maps.${sonnig ? '' : ' An diesem Tag ist wenig Sonne vorhergesagt.'}</p>
+  <ul class="huetten">${h.map(x => {
+    const wo = [];
+    if (x.piste) wo.push(`<span class="farbe ${x.piste.farbe || ''}"></span>${x.piste.farbe ? `an ${FARBNAME[x.piste.farbe]} Piste` : 'an einer Piste'}${x.piste.nummer ? ` Nr. ${esc(x.piste.nummer)}` : ''}${x.piste.name ? ` „${esc(x.piste.name)}“` : ''}`);
+    if (x.lift) wo.push(x.lift.wo === 'nahe' ? `nahe ${esc(x.lift.name)}` : `${x.lift.wo} ${esc(x.lift.name)}`);
+    const extra = [x.terrasse ? 'Terrasse' : '', x.selbstbedienung === true ? 'Selbstbedienung' : x.selbstbedienung === false ? 'Bedienung am Tisch' : ''].filter(Boolean);
+    const suche = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.name)}%20${x.punkt[1]},${x.punkt[0]}`;
+    return `<li><b>${esc(x.name)}</b> <span class="muted">${esc(x.art)}, ${de(x.hoehe)} m${x.lage ? ', ' + esc(x.lage) : ''}</span>
+      <div>${wo.join(' · ') || 'Lage zur Piste unbekannt'}</div>${extra.length ? `<div class="muted">${extra.join(' · ')}</div>` : ''}
+      <div class="knoepfe"><a class="pille klein" href="${suche}" target="_blank" rel="noopener">Bewertungen bei Google Maps</a><a class="pille klein" href="${esc(x.osm)}" target="_blank" rel="noopener">Karte</a>${x.web ? `<a class="pille klein" href="${esc(x.web)}" target="_blank" rel="noopener">Website</a>` : ''}</div></li>`;
+  }).join('')}</ul></details>`;
+}
+function tagebuchKnoepfe(t) {
+  const e = tagebuch.find(x => x.datum === datum && x.id === t.id);
+  return `<div class="tagebuch"><span class="muted">Heute hier gewesen?</span>
+    <button class="pille klein" data-tb="1" data-tbid="${esc(t.id)}" aria-pressed="${e?.daumen === 1}">War gut</button>
+    <button class="pille klein" data-tb="-1" data-tbid="${esc(t.id)}" aria-pressed="${e?.daumen === -1}">War nicht gut</button></div>`;
+}
+function tagebuchZeigen() {
+  const v = Bewertung.gewichtVorschlag(tagebuch, ein.werte);
+  $('tagebuchBox').innerHTML = `<h3 style="font-size:1rem;margin:14px 0 6px">Mein Tagebuch</h3>
+  ${tagebuch.length ? `<ul style="margin:0 0 8px;padding-left:18px;font-size:.875rem">${tagebuch.slice(-8).reverse().map(e => `<li>${datumKurz(e.datum)} ${esc(e.name)}: ${e.daumen > 0 ? 'gut' : 'nicht gut'} <button class="pille klein" data-tbweg="${esc(e.datum + '|' + e.id)}">Löschen</button></li>`).join('')}</ul>` : '<p class="muted" style="font-size:.875rem">Noch keine Einträge. Unter jedem Gebiet kannst du heute „War gut“ oder „War nicht gut“ antippen.</p>'}
+  ${v ? `<p style="font-size:.875rem">Vorschlag aus deinen Tagen: ${Object.entries(v).map(([k, w]) => `${KRITERIEN[k][0]} ${w}`).join(', ')}</p><button class="pille klein" data-vorschlag="1">Vorschlag übernehmen</button>`
+      : tagebuch.length ? '<p class="muted" style="font-size:.875rem">Für einen Gewichtungsvorschlag braucht es mindestens zwei gute und zwei nicht so gute Tage.</p>' : ''}
+  <p class="muted" style="font-size:.8rem">Das Tagebuch bleibt auf diesem Gerät.</p>`;
 }
 
 const X = lon => (lon - 10) * 400 / 3, Y = lat => (48.22 - lat) * 196.6;
@@ -342,8 +411,10 @@ function zeigen() {
   $('tage').scrollLeft = scroll;
   $('profile').innerHTML = Object.entries(PROFILE).map(([k, [n, i]]) => `<button class="pille" data-profil="${k}" aria-pressed="${ein.profil === k}">${icon(i)}${n}</button>`).join('')
     + (ein.fav.length ? `<button class="pille" data-nurfav="1" aria-pressed="${ein.nurFav}">${icon('stern')}Nur Favoriten</button>` : '');
-  $('kurz').textContent = `bis ${ein.werte.max_min} min, ab ${ein.werte.min_km} km${ein.profil ? '' : ', eigene Gewichtung'}`;
+  $('kurz').textContent = `bis ${ein.werte.max_min} min, ab ${ein.werte.min_km} km${ein.mix && ein.mix !== 'alle' ? ', ' + Bewertung.MIX[ein.mix][0] : ''}${ein.profil ? '' : ', eigene Gewichtung'}`;
   for (const i of $('regler').querySelectorAll('input')) { i.value = ein.werte[i.name]; ausgabe(i); }
+  $('mix').value = ein.mix || 'alle';
+  tagebuchZeigen();
 
   const warn = [...daten.warnungen];
   if (alter > 6) warn.push(`Die Daten sind ${de(alter)} Stunden alt. Lifte und Schnee können sich inzwischen geändert haben.`);
@@ -385,6 +456,8 @@ $('regler').innerHTML = Object.entries(GRENZEN).map(([k, [n, a, b, s]]) => [k, n
   .concat(Object.entries(KRITERIEN).map(([k, [n, f]]) => [k, 'Gewicht ' + n, 0, 10, 1, f]))
   .map(([k, n, a, b, s, f]) => `<label>${n} <output></output><input type="range" name="${k}" min="${a}" max="${b}" step="${s}" value="${ein.werte[k]}" style="accent-color:${f}"></label>`).join('');
 $('regler').querySelectorAll('input').forEach(ausgabe);
+$('mix').innerHTML = Object.entries(Bewertung.MIX).map(([k, [n]]) => `<option value="${k}">${n}</option>`).join('');
+$('mix').addEventListener('change', e => { ein.mix = e.target.value; alle = false; bald(); });
 $('regler').addEventListener('input', e => {
   ein.werte[e.target.name] = +e.target.value;
   if (KRITERIEN[e.target.name]) ein.profil = null;
@@ -399,7 +472,15 @@ document.addEventListener('click', e => {
   if (punkt) return void ($('kartentext').textContent = punkt.dataset.text);
   const b = e.target.closest('button');
   if (!b || !daten) return;
-  const { tag, profil, fav, aus, sort, nurfav, ein: zurueck } = b.dataset;
+  const { tag, profil, fav, aus, sort, nurfav, ein: zurueck, tb, tbid, tbweg, vorschlag } = b.dataset;
+  if (tb) {
+    const t = daten.tag.treffer.find(x => x.id === tbid);
+    tagebuch = tagebuch.filter(x => !(x.datum === datum && x.id === tbid));
+    if (b.getAttribute('aria-pressed') !== 'true') tagebuch.push({ datum, id: tbid, name: t.name, daumen: +tb, teile: t.teile });
+    tagebuchMerken(); return zeigen();
+  }
+  if (tbweg) { tagebuch = tagebuch.filter(x => x.datum + '|' + x.id !== tbweg); tagebuchMerken(); return zeigen(); }
+  if (vorschlag) { Object.assign(ein.werte, Bewertung.gewichtVorschlag(tagebuch, ein.werte)); ein.profil = null; return bald(); }
   if (tag) { datum = tag; alle = false; laden(); }
   else if (profil) { ein.profil = profil; Object.assign(ein.werte, daten.profile[profil]); bald(); }
   else if (sort) { ein.sort = sort; merken(); zeigen(); }
@@ -431,6 +512,8 @@ document.addEventListener('keydown', e => {
 setInterval(() => document.hidden || holen(), 6e5);
 document.addEventListener('visibilitychange', () => document.hidden || !stand || Date.now() / 1000 - stand.geladen < 1800 || holen());
 holen();
+// Offline: Seite und letzter Datenstand bleiben auf dem Gerät
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
 </html>

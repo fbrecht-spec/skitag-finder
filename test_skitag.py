@@ -80,14 +80,79 @@ class Veraltet(unittest.TestCase):
 
 
 class Verbund(unittest.TestCase):
-    def test_ein_eintrag_naechster_einstieg_bester_bericht(self):
-        areas = [dict(id=i, name=n, path='/x_' + i, lat=47, lon=11) for i, n in (('60', 'Söll - SkiWelt'), ('62', 'Scheffau - SkiWelt'))]
-        places = {i: dict(punkt=[11, 47]) for i in ('60', '62')}
-        route = {'60': dict(min=80, km=1), '62': dict(min=70, km=1)}
-        out = daten.zusammenfassen(areas, {'60': bericht(km='20'), '62': bericht(km='10')}, places, route)
-        self.assertEqual(len(out), 1)
+    def test_nach_namen_naechster_einstieg(self):
+        areas = [dict(id=i, name=n, path='/x_' + i, lat=47, lon=11) for i, n in (('2994', 'Söll - SkiWelt'), ('2993', 'Scheffau - SkiWelt'))]
+        places = {i: dict(punkt=[11, 47]) for i in ('2994', '2993')}
+        route = {'2994': dict(min=80, km=1), '2993': dict(min=70, km=1)}
+        gleich = dict(lifte='83')
+        out = daten.zusammenfassen(areas, {'Söll - SkiWelt': bericht(km='20', **gleich), 'Scheffau - SkiWelt': bericht(km='10', **gleich)}, places, route)
+        self.assertEqual((len(out), out[0]['name']), (1, 'SkiWelt'))
         self.assertEqual([e['name'] for e in out[0]['einstiege']], ['Scheffau', 'Söll'])
-        self.assertEqual(out[0]['bericht']['km_offen'], 20)
+        self.assertEqual(out[0]['bericht']['km_offen'], 20)  # beide melden das ganze Gebiet: der beste zählt
+
+    def test_teilgebiete_werden_addiert(self):
+        def r(offen, gesamt, km):
+            return dict(lifte_offen=offen, lifte=gesamt, km_offen=km, km=km * 2, zu=False, widerspruch=False, stand='2026-12-20')
+        x = daten.verbund_bericht([r(9, 13, 20), r(16, 20, 38), r(11, 15, 25)])
+        self.assertEqual((x['lifte_offen'], x['lifte'], x['km_offen'], x['summe']), (36, 48, 83, 3))
+        ganz = daten.verbund_bericht([r(3, 5, 0), r(6, 7, 0), r(26, 27, 55), r(43, 47, 93)])  # einer meldet alles
+        self.assertEqual(ganz['lifte'], 47)
+        zwei = daten.verbund_bericht([r(11, 12, 36), r(20, 25, 48)])
+        self.assertEqual(zwei['lifte'], 37)
+
+    def test_zuordnung(self):
+        self.assertEqual([daten.verbund(n) for n in ('Westendorf - SkiWelt', 'Hochfügen', 'Kitzbühel', 'Sölden', 'Gerlosstein')],
+                         ['SkiWelt', 'Hochzillertal-Hochfügen', 'Kitzbühel (KitzSki)', None, None])
+
+
+class Quellen(unittest.TestCase):
+    def test_skiinfo(self):
+        page = ('<tr><th scope="row"><a href="/tirol/axamer-lizum/schneehoehen-schneebericht">Axamer - Lizum</a></th>'
+                '<td>70-80 cm</td><td>5<!-- --> / <span>9</span></td><td>11 / 24</td></tr>')
+        self.assertEqual(daten.skiinfo_liste(page)[0] | {}, dict(name='Axamer - Lizum', url='https://www.skiinfo.de/tirol/axamer-lizum/schneehoehen-schneebericht',
+                         schnee_min=70.0, schnee_max=80.0, lifte_offen=5.0, lifte=9.0))
+        d = daten.skiinfo_detail('» 26. Nov Vsl. Saisonstart: 12. Apr Vsl. Saison bis: x Zuletzt aktualisiert: 19. Dez.', dt.date(2026, 12, 20))
+        self.assertEqual(d, dict(stand='2026-12-19', saison=dict(start='2026-11-26', ende='2027-04-12')))
+        self.assertEqual(daten.skiinfo_detail('2. Jan Vsl. Saisonstart: 14. Mär Vsl. Saison bis:', dt.date(2026, 12, 20))['saison'],
+                         dict(start='2027-01-02', ende='2027-03-14'))
+
+    def test_neuerer_bericht_gewinnt(self):
+        sc, si = dict(stand='2026-12-18', lifte=9), dict(stand='2026-12-20', lifte=9)
+        self.assertIs(daten.bericht_waehlen(sc, si), si)
+        self.assertIs(daten.bericht_waehlen(si, dict(si)), si)  # gleicher Tag: Snowcard
+        self.assertIs(daten.bericht_waehlen(None, si), si)
+
+    def test_lawinenstufe_nach_hoehe(self):
+        r = [dict(mainValue='considerable', elevation=dict(upperBound='1800')), dict(mainValue='high', elevation=dict(lowerBound='1800'))]
+        self.assertEqual((daten.stufe_bei(r, 1500), daten.stufe_bei(r, 2200)), (3, 4))
+        self.assertEqual(daten.stufe_bei([dict(mainValue='low', elevation=dict(lowerBound='treeline'))], 2000), 1)
+        quadrat = [[0, 0], [1, 0], [1, 1], [0, 1]]
+        self.assertEqual((daten.im_polygon(.5, .5, quadrat), daten.im_polygon(2, .5, quadrat)), (True, False))
+
+    def test_snowcard_bedingungen(self):
+        text = 'Besondere Benutzungsbedingungen Die Hungerburgbahn ist nicht gültig. Hinweis zum Ski-Weltcup 34 € Die Snow Card Tirol dient'
+        self.assertEqual(daten.bedingungen(text), daten.bedingungen(text.replace('34', '40')))  # Preise ändern nichts
+        self.assertNotEqual(daten.bedingungen(text), daten.bedingungen(text.replace('Hungerburgbahn', 'Nordkette')))
+
+
+class Push(unittest.TestCase):
+    def stand(self, neu=25, sonne=.8, regen=0):
+        import benachrichtigen  # noqa
+        morgen = (HEUTE + dt.timedelta(days=1)).isoformat()
+        g = dict(name='A', einstiege=[dict(min=90)], snowcard={}, bericht=dict(stand=HEUTE.isoformat(), zu=False),
+                 wetter={morgen: dict(neu_vorher=neu - 5, neu_tag=5, sonne=sonne, regen=regen)})
+        cfg = dict(verkehr=dict(samstag=1.25, sonntag=1.15, ferien=1.2), ferien=[], push=dict(max_min=150, neuschnee_cm=20, sonne=.6))
+        return dict(heute=HEUTE.isoformat(), gebiete=[g], config=cfg, warnungen=['Lawinenlagebericht nicht verfügbar'])
+
+    def test_pulveralarm_und_stoerung_je_einmal(self):
+        import benachrichtigen
+        from zoneinfo import ZoneInfo
+        jetzt = dt.datetime.combine(HEUTE, dt.time(10), ZoneInfo('Europe/Berlin'))
+        n = benachrichtigen.nachrichten(self.stand(), jetzt, {}, '')
+        self.assertEqual([x[1].split(',')[0] for x in n], ['Pulveralarm für morgen', 'Skitag-Finder: Datenproblem'])
+        self.assertEqual(benachrichtigen.nachrichten(self.stand(), jetzt, {k: 'x' for k, *_ in n}, ''), [])
+        self.assertEqual(len(benachrichtigen.nachrichten(self.stand(neu=10), jetzt, {}, '')), 1)
+        self.assertEqual(len(benachrichtigen.nachrichten(self.stand(regen=2), jetzt, {}, '')), 1)
 
 
 class Wetter(unittest.TestCase):
@@ -114,7 +179,7 @@ class Server(unittest.TestCase):
     def test_veroeffentlichung_enthaelt_keine_startkoordinaten(self):
         text = json.dumps(app.veroeffentlichen(self.stand()))
         self.assertNotIn(str(daten.START[0]), text)
-        self.assertEqual(sorted(app.veroeffentlichen(self.stand())['config']), ['ferien', 'start_name', 'verkehr'])
+        self.assertEqual(sorted(app.veroeffentlichen(self.stand())['config']), ['ferien', 'push', 'start_name', 'verkehr'])
 
     def test_lager_behaelt_alten_stand_bei_ausfall(self):
         alt = dict(self.stand(), geladen=0)

@@ -58,12 +58,13 @@ LAGER = Lager()
 
 def veroeffentlichen(stand):
     """Der Stand samt Angaben, die die Seite zum Bewerten braucht (ohne Startkoordinaten)."""
-    config = {k: daten.CONFIG[k] for k in ('start_name', 'verkehr', 'ferien')}
+    config = {k: daten.CONFIG[k] for k in ('start_name', 'verkehr', 'ferien', 'push') if k in daten.CONFIG}
     return dict(stand, config=config)
 
 
 DATEIEN = {'/': ('index.html', 'text/html; charset=utf-8'), '/bewertung.js': ('bewertung.js', 'text/javascript; charset=utf-8'),
-           '/apple-touch-icon.png': ('apple-touch-icon.png', 'image/png')}
+           '/apple-touch-icon.png': ('apple-touch-icon.png', 'image/png'),
+           '/sw.js': ('sw.js', 'text/javascript; charset=utf-8')}
 
 
 class Handler(BaseHTTPRequestHandler):

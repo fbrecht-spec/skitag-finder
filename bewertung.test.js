@@ -78,3 +78,35 @@ test('antwort: 16 Tage, Eingaben werden geprüft, Tage ohne Wetter bleiben leer'
   assert.equal(a.tage[5].beste.length, 0);
   assert.equal(B.antwort(stand, { ...ein, datum: '2020-01-01' }, HEUTE).datum, TAG);
 });
+
+test('Snow Card nur Berg- und Talfahrt, Pisten-Mix-Filter', () => {
+  const zug = { ...gebiet('z'), snowcard: { nur_fahrt: true, hinweise: [] } };
+  const sport = { ...gebiet('s'), pisten: { blau: .3, rot: .5, schwarz: .2 } };
+  const leicht = { ...gebiet('l'), pisten: { blau: .7, rot: .25, schwarz: .05 } };
+  const x = B.rangliste({ gebiete: [zug, sport, leicht, gebiet('u')] }, TAG, B.PROFILE.ausgewogen, 200, 0, CONFIG, [], [], 'sportlich');
+  assert.deepEqual(x.treffer.map(t => t.id).sort(), ['s', 'u']);
+  assert.match(x.raus.find(r => r.id === 'z').grund, /Berg- und Talfahrt/);
+  assert.ok(x.treffer.find(t => t.id === 'u').hinweise.some(h => h.includes('Pisten-Mix unbekannt')));
+});
+
+test('Schneequalität', () => {
+  const w = (kw = {}) => wetter({ tmax: -2, nacht_min: -6, neu_vorher: 0, neu_tag: 0, sonne: .3, ...kw });
+  const q = (heute, vortag = {}) => B.schneequalitaet({ [TAG]: w(heute), '2026-12-15': w(vortag) }, TAG).art;
+  assert.equal(q({ neu_vorher: 15 }), 'pulver');
+  assert.equal(q({ regen: 2 }), 'nass');
+  assert.equal(q({}, { regen: 3 }), 'hart');
+  assert.equal(q({ tmax: 3, sonne: .8 }), 'firn');
+  assert.equal(q({}), 'griffig');
+});
+
+test('schlechte Sicht kostet Wetterpunkte', () => {
+  const w = wetter({ sicht: 1 });
+  assert.ok(B.wetterpunkte({ ...w, sicht: 0 }) < B.wetterpunkte(w));
+});
+
+test('Tagebuch: Gewichtsvorschlag', () => {
+  const e = (d, anfahrt, wetter) => ({ daumen: d, teile: { anfahrt, wetter, pisten: .5, schneehoehe: .5, neuschnee: .5 } });
+  assert.equal(B.gewichtVorschlag([e(1, .9, .5)], B.PROFILE.ausgewogen), null);
+  const v = B.gewichtVorschlag([e(1, .2, .9), e(1, .3, .9), e(-1, .9, .2), e(-1, .8, .3)], B.PROFILE.ausgewogen);
+  assert.ok(v.wetter > B.PROFILE.ausgewogen.wetter && v.anfahrt < B.PROFILE.ausgewogen.anfahrt);
+});

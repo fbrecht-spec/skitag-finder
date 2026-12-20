@@ -15,6 +15,14 @@
   // Ab diesem Teilwert darf etwas als Stärke gelten, auch wenn alle anderen schlechter sind
   const MINDESTENS = { anfahrt: .6, wetter: .7, pisten: .6, schneehoehe: .6, neuschnee: .5 };
 
+  // Pisten-Mix-Filter: Anteile aus OpenStreetMap
+  const MIX = {
+    alle: ['Alle', () => true],
+    leicht: ['Viel Blau (ab 40 %)', p => p.blau >= .4],
+    sportlich: ['Sportlich (ab 55 % Rot und Schwarz)', p => p.rot + p.schwarz >= .55],
+    schwarz: ['Anspruchsvoll (ab 12 % Schwarz)', p => p.schwarz >= .12],
+  };
+  const LAWINE = ['', 'gering', 'mäßig', 'erheblich', 'groß', 'sehr groß'];
   const clamp = x => Math.min(1, Math.max(0, x));
   const iso = d => d.toISOString().slice(0, 10);
   const plusTage = (isoTag, n) => iso(new Date(Date.parse(isoTag + 'T12:00:00Z') + n * 864e5));
@@ -29,11 +37,29 @@
     const temp = w.tmittel;
     const angenehm = temp < -8 ? clamp((temp + 20) / 12) : clamp((8 - temp) / 8);
     const wind = 1 - clamp((w.boeen - 25) / 50);
-    return .45 * w.sonne + .20 * w.trocken + .20 * wind + .15 * angenehm;
+    if (w.sicht == null) return .45 * w.sonne + .20 * w.trocken + .20 * wind + .15 * angenehm;
+    // Sicht: Anteil der Stunden mit mindestens 3 km Sichtweite (Nebel, Wolken auf Pistenhöhe)
+    return .35 * w.sonne + .15 * w.sicht + .20 * w.trocken + .18 * wind + .12 * angenehm;
   }
 
-  function ausschluss(g, w, minuten, groesse, maxMin, minKm) {
+  // Grobe Schätzung der Schneequalität aus dem Wetter des Tages und der drei Tage davor
+  function schneequalitaet(wetter, datum) {
+    const w = wetter[datum];
+    if (!w) return null;
+    const vor = [1, 2, 3].map(n => wetter[plusTage(datum, -n)]).filter(Boolean);
+    const neu = (w.neu_vorher || 0) + w.neu_tag;
+    const regenVorher = vor.some(v => v.regen >= 1 || v.tmax >= 4);
+    const frost = w.nacht_min != null && w.nacht_min <= -2;
+    if (w.regen >= 1 || w.tmax >= 5) return { art: 'nass', text: 'Nasser, schwerer Schnee', gut: false };
+    if (neu >= 10 && w.tmax <= 0) return { art: 'pulver', text: `Pulver (${Math.round(neu)} cm neu)`, gut: true };
+    if (regenVorher && frost && neu < 5) return { art: 'hart', text: 'Hart bis eisig nach Tauwetter', gut: false };
+    if (frost && w.tmax >= 1 && w.sonne >= .5 && neu < 5) return { art: 'firn', text: 'Firn: morgens hart, später weich', gut: true };
+    return { art: 'griffig', text: 'Griffiger Pistenschnee', gut: true };
+  }
+
+  function ausschluss(g, w, minuten, groesse, maxMin, minKm, mix = 'alle') {
     const r = g.bericht;
+    if (g.snowcard && g.snowcard.nur_fahrt) return 'Snow Card gilt hier nur für Berg- und Talfahrt';
     if (!g.einstiege.length) return 'keine Fahrzeit bekannt';
     if (!w) return 'keine Wetterdaten';
     if (!r) return 'kein aktueller Bericht';
@@ -44,6 +70,7 @@
       if (r.km_offen) return `zu klein (${r.km_offen.toFixed(1).replace('.', ',')} km offen)`;
       return `zu klein (${Math.round(r.lifte_offen)} von ${Math.round(r.lifte)} Liften offen)`;
     }
+    if (mix !== 'alle' && MIX[mix] && g.pisten && !MIX[mix][1](g.pisten)) return `Pisten-Mix passt nicht (${MIX[mix][0]})`;
     return null;
   }
 
@@ -62,7 +89,7 @@
     return { stark: stark.slice(0, 3), schwach: schwach.slice(0, 2) };
   }
 
-  function rangliste(stand, datum, gewichte, maxMin, minKm, config, aus = [], nur = []) {
+  function rangliste(stand, datum, gewichte, maxMin, minKm, config, aus = [], nur = [], mix = 'alle') {
     const faktor = verkehrsfaktor(datum, config), treffer = [], raus = [];
     for (const g of stand.gebiete) {
       if (aus.includes(g.id)) { raus.push({ id: g.id, name: g.name, pos: g.berg, grund: 'von dir ausgeblendet', ausgeblendet: true }); continue; }
@@ -70,7 +97,7 @@
       const w = g.wetter[datum], r = g.bericht;
       const minuten = g.einstiege.length ? Math.round(g.einstiege[0].min * faktor) : null;
       const groesse = r ? (r.km_offen || (r.lifte_offen ? r.lifte_offen * KM_JE_LIFT : null)) : null;
-      const grund = ausschluss(g, w, minuten, groesse, maxMin, minKm);
+      const grund = ausschluss(g, w, minuten, groesse, maxMin, minKm, mix);
       if (grund) { raus.push({ id: g.id, name: g.name, pos: g.berg, grund }); continue; }
       const neu = (w.neu_vorher || 0) + w.neu_tag;
       const teile = {
@@ -89,10 +116,22 @@
       if (!r.km_offen) hinweise.push('Offene Kilometer nicht gemeldet, nach Liftzahl eingeordnet');
       if (!r.schnee_max) hinweise.push('Schneehöhe nicht gemeldet, neutral gewertet');
       if (r.widerspruch) hinweise.push('Snowcard meldet zugleich „geschlossen“, bitte prüfen');
+      if (r.quelle === 'skiinfo') hinweise.push('Lifte und Schnee laut skiinfo.de, die Snowcard ist älter');
+      if (r.summe) hinweise.push(`Lifte und Kilometer aus ${r.summe} Teilgebieten zusammengezählt`);
+      for (const h of (g.snowcard && g.snowcard.hinweise) || []) hinweise.push(h);
+      if (mix !== 'alle' && !g.pisten) hinweise.push('Pisten-Mix unbekannt, daher nicht gefiltert');
+      const s = g.saison;
+      if (s && datum > s.ende) hinweise.push(`Nach dem voraussichtlichen Saisonende (${s.ende.slice(8)}.${s.ende.slice(5, 7)}.)`);
+      if (s && datum < s.start) hinweise.push(`Vor dem voraussichtlichen Saisonstart (${s.start.slice(8)}.${s.start.slice(5, 7)}.)`);
+      const lawine = (g.lawine || {})[datum] || null;
+      if (lawine >= 3) hinweise.push(`Lawinenwarnstufe ${lawine} (${LAWINE[lawine]}): Varianten und Skirouten meiden, Sperren möglich`);
+      if (w.sicht != null && w.sicht < .5) hinweise.push('Oft schlechte Sicht (Nebel oder Wolken auf Pistenhöhe)');
       const summe = KRITERIEN.reduce((s, k) => s + gewichte[k], 0);
       const genau = summe ? 100 * KRITERIEN.reduce((s, k) => s + gewichte[k] * teile[k], 0) / summe : 0;
       treffer.push({ id: g.id, name: g.name, pos: g.berg, url: g.url, punkte: Math.round(genau), genau, teile, minuten,
-        einstiege: g.einstiege, bericht: r, wetter: w, schnee_diff: g.schnee_diff, hinweise });
+        einstiege: g.einstiege, bericht: r, wetter: w, schnee_diff: g.schnee_diff, hinweise,
+        pisten: g.pisten || null, huetten: g.huetten || [], liftzeiten: g.liftzeiten || null, saison: g.saison || null,
+        lawine, qualitaet: schneequalitaet(g.wetter, datum), skiinfo: g.skiinfo || null });
     }
     treffer.sort((a, b) => b.genau - a.genau);
     for (const t of treffer) t.grund = begruendung(t, treffer, gewichte);
@@ -106,7 +145,7 @@
     for (const k of KRITERIEN) g[k] = ein.werte[k];
     const tage = Array.from({ length: TAGE }, (_, n) => plusTage(heute, n));
     const datum = tage.includes(ein.datum) ? ein.datum : tage[1];
-    const liste = d => rangliste(stand, d, g, ein.werte.max_min, ein.werte.min_km, config, ein.aus || [], ein.nur || []);
+    const liste = d => rangliste(stand, d, g, ein.werte.max_min, ein.werte.min_km, config, ein.aus || [], ein.nur || [], ein.mix || 'alle');
     const tag = liste(datum);
     return {
       heute, datum, geladen: stand.geladen, warnungen: stand.warnungen, start: config.start_name, profile: PROFILE, tag,
@@ -115,6 +154,17 @@
     };
   }
 
-  const api = { KRITERIEN, PROFILE, TAGE, clamp, verkehrsfaktor, wetterpunkte, rangliste, begruendung, antwort };
+  // Tagebuch: schlägt Gewichte vor, die zu den Tagen mit Daumen hoch passen
+  function gewichtVorschlag(eintraege, gewichte) {
+    const hoch = eintraege.filter(e => e.daumen > 0), runter = eintraege.filter(e => e.daumen < 0);
+    if (hoch.length < 2 || runter.length < 2) return null;
+    const mittel = (l, k) => l.reduce((s, e) => s + (e.teile[k] || 0), 0) / l.length;
+    const neu = {};
+    for (const k of KRITERIEN) neu[k] = Math.max(0, Math.min(10, Math.round(gewichte[k] + 10 * (mittel(hoch, k) - mittel(runter, k)))));
+    return neu;
+  }
+
+  const api = { KRITERIEN, PROFILE, TAGE, MIX, LAWINE, clamp, verkehrsfaktor, wetterpunkte, schneequalitaet, rangliste,
+    begruendung, antwort, gewichtVorschlag };
   if (typeof module !== 'undefined') module.exports = api; else root.Bewertung = api;
 })(typeof window !== 'undefined' ? window : globalThis);

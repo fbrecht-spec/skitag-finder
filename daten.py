@@ -33,13 +33,41 @@ TAGE = 16  # heute bis +15
 SNOWCARD = 'https://www.snowcard.tirol.at'
 AGENT = 'Skitag-Finder/2.0 (personal desktop use)'
 
-# Einträge, die zum selben Skigebiet gehören: werden zu einem Gebiet zusammengefasst
+OSM = ROOT / 'osm.json'  # Pisten, Hütten und Lifte aus OpenStreetMap, erzeugt von osm.py
+
+# Per Lift verbundene Einträge werden zu einem Gebiet: Name -> (Muster für die Snowcard-Namen, erwartete Anzahl).
+# Zuordnung über Namen, weil die Snowcard ihre Kennnummern gelegentlich ändert.
 VERBUND = {
-    'SkiWelt': ('58', '60', '61', '62', '63', '1834'),
-    'Ski Juwel': ('2564', '2546'),
-    'Mayrhofen / Tux': ('2982', '2913', '2983', '24', '2985', '25', '2984'),
-    'Zillertal Arena': ('2908', '2909', '2912', '2910'),
+    'SkiWelt': (r' - SkiWelt$', 6),
+    'Ski Juwel': (r' - Ski Juwel', 2),
+    'Mayrhofen / Tux': (r'^(Mayrhofen|Mayrhofen-Finkenberg-Rastkogel-Eggalm|Finkenberg|Finkenberger Almbahnen'
+                        r'|Rastkogel|Rastkogelbahnen|Eggalm)$', 7),
+    'Zillertal Arena': (r'^(Zell am Ziller|Gerlos|Königsleiten|Hochkrimml)( - Zillertal Arena)?$', 4),
+    'Kitzbühel (KitzSki)': (r'^(Kitzbühel|Mittersill - Paß Thurn - Kitzbühel)$', 2),
+    'Hochzillertal-Hochfügen': (r'^(Hochzillertal-Kaltenbach|Hochfügen)$', 2),
 }
+
+# Besondere Benutzungsbedingungen der Snow Card (Startseite). Ändert sich der Abschnitt, warnt die App.
+SNOWCARD_NUR_FAHRT = r'^Tiroler Zugspitzbahn$'
+SNOWCARD_HINWEIS = {
+    r'^Ischgl': 'An Konzerttagen in Ischgl und Samnaun gilt die Snow Card nicht',
+    r'^Innsbruck Nordkettenbahnen': 'Die Hungerburgbahn (Standseilbahn aus der Stadt) ist nicht in der Snow Card enthalten',
+}
+SNOWCARD_BEDINGUNGEN = 'baa9c492'  # Prüfsumme des Abschnitts, siehe bedingungen()
+
+
+def verbund(name):
+    return next((v for v, (muster, _) in VERBUND.items() if re.search(muster, name)), None)
+
+
+def bedingungen(page):
+    """Prüfsumme der Besonderen Benutzungsbedingungen (ohne wechselnde Termine und Preise)."""
+    t = plain(page)
+    m = re.search(r'Besondere Benutzungsbedingungen(.*?)Die Snow Card Tirol dient', t)
+    if not m:
+        return None
+    kern = re.sub(r'Hinweis zum Ski-Weltcup.*', '', m[1])
+    return hashlib.sha1(re.sub(r'[\d€.,()]', '', kern).encode()).hexdigest()[:8]
 
 
 class Abruf:
@@ -48,14 +76,14 @@ class Abruf:
     def __init__(self):
         self.alt = {}  # Quelle -> Zeitpunkt der ältesten ersatzweise benutzten Daten
 
-    def __call__(self, url, ttl, quelle, pause=0):
+    def __call__(self, url, ttl, quelle, pause=0, dauer=25):
         # Langlebiges (Orte, Fahrzeiten) getrennt von Kurzlebigem, damit nur Ersteres aufbewahrt werden kann
         path = CACHE / ('lang' if ttl >= 86400 else 'kurz') / hashlib.sha1(url.encode()).hexdigest()
         if path.exists() and time.time() - path.stat().st_mtime < ttl:
             return path.read_text(encoding='utf-8')
         time.sleep(pause)
         try:
-            out = subprocess.run(['curl', '-sS', '--fail', '--compressed', '--connect-timeout', '6', '--max-time', '25',
+            out = subprocess.run(['curl', '-sSL', '--fail', '--compressed', '--connect-timeout', '6', '--max-time', str(dauer),
                                   '-A', AGENT, url], capture_output=True, check=True).stdout.decode('utf-8', 'replace')
         except subprocess.CalledProcessError as exc:
             if not path.exists():
@@ -139,7 +167,11 @@ def geocode(fetch, query):
 def orte(fetch, areas):
     """Anfahrtsziel je Gebiet, einmalig bestimmt und in orte.json gespeichert."""
     known = json.loads(ORTE.read_text(encoding='utf-8')) if ORTE.exists() else {}
+    namen = {v['name']: v for v in known.values()}
     for g in areas:
+        if g['id'] not in known and g['name'] in namen:  # Snowcard hat die Nummer geändert
+            known[g['id']] = namen[g['name']]
+            ORTE.write_text(json.dumps(known, ensure_ascii=False, indent=1), encoding='utf-8')
         if g['id'] in known:
             continue
         addr = address(fetch, g)
@@ -184,8 +216,11 @@ def tageswerte(h, hoehe):
     for day, i in start.items():
         part = {k: v[i:i + 7] for k, v in h.items()}
         before = h['snowfall'][i - 72:i] if i >= 72 else []
-        if any(len(v) < 7 or None in v for v in part.values()):
+        nacht = h['temperature_2m'][i - 9:i] if i >= 9 else []
+        if any(len(v) < 7 or None in v for k, v in part.items() if k not in ('visibility', 'cloud_cover_low')):
             continue
+        sicht = part.get('visibility') or []
+        sicht = sum(x >= 3000 for x in sicht) / 7 if len(sicht) == 7 and None not in sicht else None
         sonne = min(1, sum(part['sunshine_duration']) / (7 * 3600))
         out[day] = dict(
             symbol=symbol(sonne, sum(part['rain']), sum(part['snowfall']), 1),
@@ -195,7 +230,8 @@ def tageswerte(h, hoehe):
             tmittel=sum(part['temperature_2m']) / 7, boeen=max(part['wind_gusts_10m']),
             sonne=sonne,
             trocken=sum(x < 0.1 for x in part['precipitation']) / 7, regen=sum(part['rain']),
-            neu_tag=sum(part['snowfall']), neu_vorher=sum(before) if before and None not in before else None)
+            neu_tag=sum(part['snowfall']), neu_vorher=sum(before) if before and None not in before else None,
+            sicht=sicht, nacht_min=min(nacht) if nacht and None not in nacht else None)
     return out
 
 
@@ -208,7 +244,7 @@ def wetter(fetch, points):
             latitude=','.join(str(p[1]) for p in part), longitude=','.join(str(p[0]) for p in part),
             elevation=','.join(str(p[2]) if p[2] is not None else 'nan' for p in part),
             timezone='Europe/Berlin', past_days=3, forecast_days=TAGE,
-            hourly='temperature_2m,wind_gusts_10m,precipitation,rain,snowfall,sunshine_duration'), safe=',')
+            hourly='temperature_2m,wind_gusts_10m,precipitation,rain,snowfall,sunshine_duration,visibility,cloud_cover_low'), safe=',')
         data = json.loads(fetch(url, 3600, 'Wetter'))
         for key, j in zip(keys[n:n + 60], data if isinstance(data, list) else [data]):
             out[key] = tageswerte(j['hourly'], round(j['elevation']))
@@ -245,6 +281,7 @@ def neueste(bekannt, geholt):
 
 def berichte_merken(geholt):
     bekannt = json.loads(BERICHTE.read_text(encoding='utf-8')) if BERICHTE.exists() else {}
+    bekannt = {k: v for k, v in bekannt.items() if not k.isdigit()}  # früher nach Snowcard-Nummer gespeichert
     out = neueste(bekannt, geholt)
     tmp = BERICHTE.with_suffix('.tmp')
     tmp.write_text(json.dumps(out, ensure_ascii=False, indent=0, sort_keys=True), encoding='utf-8')
@@ -259,28 +296,190 @@ def veraltet_hinweis(reports):
         return f'{alt} von {len(reports)} Snowcard-Berichten sind älter als 3 Tage. Diese Gebiete werden nicht gewertet.'
 
 
+def verbund_bericht(fresh):
+    """Ein Bericht für mehrere Einträge. Melden alle das ganze Gebiet (gleiche Liftzahl) oder einer das Ganze,
+    zählt der beste. Melden sie Teilgebiete, werden Lifte und Kilometer addiert."""
+    if not fresh:
+        return None
+    beste = max(fresh, key=lambda r: (not r['zu'], r['km_offen'] or 0, r['lifte_offen'] or 0))
+    gesamt = [r['lifte'] for r in fresh if r['lifte']]
+    if len(fresh) == 1 or len(set(gesamt)) <= 1:
+        return beste
+    ganz = [r for r in fresh if r['lifte'] and len(gesamt) > 2 and r['lifte'] >= .9 * (sum(gesamt) - r['lifte'])]
+    if ganz:
+        return max(ganz, key=lambda r: (not r['zu'], r['km_offen'] or 0, r['lifte_offen'] or 0))
+
+    def summe(k):
+        werte = [r[k] for r in fresh if r[k] is not None]
+        return sum(werte) if werte else None
+    return dict(beste, lifte_offen=summe('lifte_offen'), lifte=summe('lifte'), km_offen=summe('km_offen'),
+                km=summe('km'), zu=all(r['zu'] for r in fresh), widerspruch=False,
+                stand=min(r['stand'] for r in fresh), summe=len(fresh))
+
+
 def zusammenfassen(areas, reports, places, route):
     """Ein Eintrag je Skigebiet. Im Verbund zählt der vollständigste aktuelle Bericht, der nächste Einstieg zuerst."""
-    group = {i: name for name, ids in VERBUND.items() for i in ids}
     buckets = {}
     for g in areas:
-        buckets.setdefault(group.get(g['id'], g['name']), []).append(g)
+        buckets.setdefault(verbund(g['name']) or g['name'], []).append(g)
     out = []
     for name, members in buckets.items():
-        fresh = [reports[g['id']] for g in members if reports.get(g['id']) and reports[g['id']]['aktuell']]
-        best = max(fresh, key=lambda r: (not r['zu'], r['km_offen'] or 0, r['lifte_offen'] or 0), default=None)
+        fresh = [reports[g['name']] for g in members if reports.get(g['name']) and reports[g['name']]['aktuell']]
+        best = verbund_bericht(fresh)
         if best:
             snow = max(fresh, key=lambda r: r['schnee_max'] or 0)
             best = dict(best, schnee_min=snow['schnee_min'], schnee_max=snow['schnee_max'],
                         widerspruch=best['widerspruch'] and all(r['status'] == 'closed' for r in fresh))
-        entries = sorted((dict(name=re.sub(r' - (SkiWelt|Ski Juwel.*)$', '', g['name']), url=detail_url(g),
-                               ziel=places[g['id']]['punkt'], **route[g['id']])
+        entries = sorted((dict(name=re.sub(r' - (SkiWelt|Ski Juwel.*|Zillertal Arena|Kitzbühel)$', '', g['name']),
+                               url=detail_url(g), ziel=places[g['id']]['punkt'], **route[g['id']])
                           for g in members if g['id'] in places and g['id'] in route), key=lambda e: e['min'])
         place = next((places[g['id']] for g in members if 'berg' in places.get(g['id'], {})), None)
         first = members[0]
         berg = place['berg'] if place else [first['lon'], first['lat'], None] if first['lat'] is not None else None
-        out.append(dict(id=first['id'], name=name, url=detail_url(first), einstiege=entries, bericht=best,
-                        berg=berg, tal=place['tal'] if place else None))
+        out.append(dict(id=name, name=name, url=detail_url(first), einstiege=entries, bericht=best,
+                        mitglieder=[g['name'] for g in members], berg=berg, tal=place['tal'] if place else None))
+    return out
+
+
+# --- skiinfo.de: zweite Quelle für Lifte und Schnee, dazu Saisondauer -------------------------------------
+SKIINFO = 'https://www.skiinfo.de'
+MONATE = dict(Jan=1, Feb=2, Mär=3, Mar=3, Apr=4, Mai=5, Jun=6, Jul=7, Aug=8, Sep=9, Okt=10, Nov=11, Dez=12)
+FUELLWORTE = {'skiwelt', 'ski', 'juwel', 'zillertal', 'arena', 'bergbahnen', 'bergbahn', 'skigebiet', 'skilifte',
+              'lifte', 'im', 'in', 'i', 'tirol', 'the', 'und', 'am', 'an', 'der', 'die', 'das', 'seilbahn', 'seilbahnen'}
+
+
+def woerter(name):
+    return {w for w in re.findall(r'[a-zäöüß]+', name.lower()) if w not in FUELLWORTE and len(w) > 1}
+
+
+def letzter_tag(tag, monat, heute):
+    """Datum ohne Jahr -> jüngster möglicher Tag bis heute."""
+    for jahr in (heute.year, heute.year - 1):
+        try:
+            d = dt.date(jahr, monat, tag)
+        except ValueError:
+            continue
+        if d <= heute:
+            return d
+    return None
+
+
+def skiinfo_liste(page):
+    rows = []
+    for href, name, cells in re.findall(r'<th[^>]*>\s*<a[^>]*href="(/tirol/[^"]+/schneehoehen-schneebericht)"[^>]*>'
+                                        r'(.*?)</a>\s*</th>(.*?)</tr>', page, re.S):
+        tds = [plain(x) for x in re.findall(r'<td[^>]*>(.*?)</td>', cells, re.S)]
+        if len(tds) < 2:
+            continue
+        schnee = re.findall(r'\d+', tds[0])
+        lifte = re.match(r'(\d+) / (\d+)', tds[1])
+        rows.append(dict(name=plain(name), url=SKIINFO + href,
+                         schnee_min=float(schnee[0]) if schnee else None, schnee_max=float(schnee[-1]) if schnee else None,
+                         lifte_offen=float(lifte[1]) if lifte else None, lifte=float(lifte[2]) if lifte else None))
+    return rows
+
+
+def skiinfo_detail(page, heute):
+    t = plain(page)
+    m = re.search(r'Zuletzt aktualisiert: (\d+)\. (\w{3})', t)
+    stand = letzter_tag(int(m[1]), MONATE.get(m[2]), heute) if m and MONATE.get(m[2]) else None
+    saison = {}
+    for key, label in (('start', 'Saisonstart'), ('ende', 'Saison bis')):
+        s = re.search(r'(\d+)\. (\w{3})\w* Vsl\. ' + label, t)
+        if s and MONATE.get(s[2]):
+            saison[key] = (int(s[1]), MONATE[s[2]])
+    if len(saison) == 2:  # Saison läuft über den Jahreswechsel
+        jahr = heute.year if heute.month >= 8 else heute.year - 1
+        (t1, m1), (t2, m2) = saison['start'], saison['ende']
+        saison = dict(start=dt.date(jahr + (m1 < 8), m1, t1).isoformat(), ende=dt.date(jahr + (m2 < 8), m2, t2).isoformat())
+        if saison['ende'] < heute.isoformat():  # Angaben der Vorsaison
+            saison = None
+    else:
+        saison = None
+    return dict(stand=stand.isoformat() if stand else None, saison=saison)
+
+
+def skiinfo(fetch, areas, heute):
+    """{Snowcard-Name: Bericht im Snowcard-Format, ergänzt um Saison}. Nur für Gebiete der Snowcard-Liste."""
+    rows = skiinfo_liste(fetch(SKIINFO + '/tirol/schneehoehen-schneebericht', 1800, 'skiinfo'))
+    out = {}
+    for g in areas:
+        mine = woerter(g['name'])
+        score = [(len(mine & woerter(r['name'])) / len(mine | woerter(r['name'])), r) for r in rows if mine]
+        best = max(score, key=lambda x: x[0], default=(0, None))
+        if best[0] >= .5:
+            out[g['name']] = best[1]
+    with ThreadPoolExecutor(4) as pool:
+        details = dict(zip(out, pool.map(lambda r: safe_detail(fetch, r['url'], heute), out.values())))
+    return {name: dict(r, quelle='skiinfo', zeit=None, status=None, km=None, km_offen=None, pisten=None,
+                       pisten_offen=None, letzter_schneefall=None, **details[name]) for name, r in out.items()}
+
+
+def safe_detail(fetch, url, heute):
+    try:
+        return skiinfo_detail(fetch(url, 6 * 3600, 'skiinfo', pause=.3), heute)
+    except Exception:
+        return dict(stand=None, saison=None)
+
+
+# --- Lawinenwarndienst Tirol (avalanche.report, offene Daten) ---------------------------------------------
+STUFEN = dict(low=1, moderate=2, considerable=3, high=4, very_high=5)
+
+
+def im_polygon(x, y, ring):
+    inside = False
+    for (x1, y1), (x2, y2) in zip(ring, ring[1:] + ring[:1]):
+        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
+            inside = not inside
+    return inside
+
+
+def region(punkt, regionen):
+    for f in regionen['features']:
+        if f['properties'].get('end_date'):
+            continue
+        geo = f['geometry']
+        polys = geo['coordinates'] if geo['type'] == 'MultiPolygon' else [geo['coordinates']]
+        if any(im_polygon(punkt[0], punkt[1], p[0]) for p in polys):
+            return f['properties']['id']
+    return None
+
+
+def stufe_bei(ratings, hoehe):
+    def grenze(v):
+        return 1800 if v == 'treeline' else float(v)
+    werte = []
+    for r in ratings:
+        e = r.get('elevation') or {}
+        lo = grenze(e['lowerBound']) if 'lowerBound' in e else -1
+        hi = grenze(e['upperBound']) if 'upperBound' in e else 9999
+        if lo <= (hoehe or 2000) <= hi and r['mainValue'] in STUFEN:
+            werte.append(STUFEN[r['mainValue']])
+    return max(werte, default=None)
+
+
+def lawinen(fetch, resorts, heute):
+    """{Gebiet: {Datum: Warnstufe 1 bis 5 in Höhe des Bergpunkts}} für heute und, ab etwa 17 Uhr, morgen."""
+    regionen = json.loads(fetch('https://regions.avalanches.org/micro-regions/AT-07_micro-regions.geojson.json',
+                                86400 * 30, 'Lawinen'))
+    tage = {}
+    morgen = (dt.date.fromisoformat(heute) + dt.timedelta(days=1)).isoformat()
+    for d in (heute, morgen):
+        try:
+            j = json.loads(fetch(f'https://static.avalanche.report/bulletins/{d}/{d}_AT-07_de_CAAMLv6.json', 1800, 'Lawinen'))
+        except Exception:
+            continue  # Lagebericht für morgen erscheint erst am Nachmittag
+        for b in j.get('bulletins', []):
+            tag = b['validTime']['endTime'][:10]
+            for r in b['regions']:
+                tage.setdefault(tag, {})[r['regionID']] = b['dangerRatings']
+    out = {}
+    for g in resorts:
+        if not g['berg']:
+            continue
+        rid = region(g['berg'], regionen)
+        werte = {tag: stufe_bei(reg[rid], g['berg'][2]) for tag, reg in tage.items() if rid in reg}
+        out[g['id']] = {t: w for t, w in werte.items() if w}
     return out
 
 
@@ -299,6 +498,15 @@ def schneeverlauf(resorts, heute):
     tmp.replace(VERLAUF)
 
 
+def bericht_waehlen(snowcard, zweit):
+    """Der neuere von Snowcard- und skiinfo-Bericht; bei gleichem Tag die Snowcard (sie meldet offene Kilometer)."""
+    if not snowcard:
+        return zweit
+    if zweit and zweit['stand'] and zweit['lifte'] and (snowcard['stand'] or '') < zweit['stand']:
+        return zweit
+    return snowcard
+
+
 def laden():
     """Vollständiger Stand. Wirft nur, wenn nicht einmal die Gebietsliste verfügbar ist."""
     fetch, warn, heute = Abruf(), [], dt.date.today().isoformat()
@@ -308,34 +516,62 @@ def laden():
             return fn()
         except Exception as exc:
             print(f'{label}: {type(exc).__name__}: {exc}', file=sys.stderr)
-            warn.append(label)
+            warn.append(label + ' nicht verfügbar')
             return {}
 
+    startseite = fetch(SNOWCARD + '/', 86400, 'Snowcard')
     areas = gebiete(fetch)
+    if bedingungen(startseite) != SNOWCARD_BEDINGUNGEN:
+        warn.append('Die Snow Card hat ihre besonderen Benutzungsbedingungen geändert. Bitte auf snowcard.tirol.at prüfen.')
     with ThreadPoolExecutor(8) as pool:
         places = safe('Anfahrtsziele', lambda: orte(fetch, areas))
         route = pool.submit(safe, 'Fahrzeiten', lambda: routen(fetch, places))
+        zweit = pool.submit(safe, 'skiinfo', lambda: skiinfo(fetch, areas, dt.date.fromisoformat(heute)))
         raw = list(pool.map(lambda g: safe('Bericht ' + g['name'], lambda: parse_detail(
             fetch(detail_url(g), 1800, 'Snowcard'))), areas))
+        zweit = zweit.result()
     if sum(not r or r['stand'] is None or r['lifte'] is None for r in raw) > len(raw) * .25:
         warn.append('Viele Snowcard-Berichte sind unlesbar, vermutlich wurde die Seite umgebaut')
     for g, r in zip(areas, raw):
-        if r and g['id'] == '2911':  # Gerlosstein zeigt die Zahlen der ganzen Zillertal Arena
+        if r and g['name'] == 'Gerlosstein':  # zeigt die Zahlen der ganzen Zillertal Arena
             r.update(lifte_offen=None, lifte=None, km_offen=None, km=None)
-    geholt = {g['id']: r for g, r in zip(areas, raw) if r}
+    geholt = {}
+    for g, r in zip(areas, raw):
+        z = zweit.get(g['name'])
+        z = {k: v for k, v in z.items() if k not in ('name', 'url', 'saison')} if z else None
+        wahl = bericht_waehlen(dict(r, quelle='snowcard') if r else None, z)
+        if wahl:
+            geholt[g['name']] = wahl
     roh = safe('Gemerkte Berichte', lambda: berichte_merken(geholt)) or geholt
-    reports = {g['id']: saeubern(roh[g['id']], heute) for g in areas if g['id'] in roh}
-    behalten = sum(r['aktuell'] and r.get('behalten', False) for r in reports.values())
-    if behalten > len(reports) * .1:
-        warn.append(f'Die Snowcard zeigt gerade ältere Werte als zuvor. Für {behalten} Einträge gilt der letzte neuere Bericht.')
+    reports = {g['name']: saeubern(roh[g['name']], heute) for g in areas if g['name'] in roh}
     if veraltet_hinweis(reports):
         warn.append(veraltet_hinweis(reports))
+    behalten = sum(r['aktuell'] and r.get('behalten', False) for r in reports.values())
+    if behalten > len(reports) * .1:
+        warn.append(f'Die Quellen zeigen gerade ältere Werte als zuvor. Für {behalten} Einträge gilt der letzte neuere Bericht.')
     resorts = zusammenfassen(areas, reports, places, route.result())
+    for v, (muster, anzahl) in VERBUND.items():
+        n = sum(bool(re.search(muster, g['name'])) for g in areas)
+        if n == 0:  # die Snowcard-Liste schwankt, einzelne fehlende Einträge sind normal
+            warn.append(f'Verbund {v}: kein Snowcard-Eintrag gefunden, Namen geändert?')
+        elif n < anzahl:
+            print(f'Verbund {v}: {n} von {anzahl} Einträgen', file=sys.stderr)
+    osm = json.loads(OSM.read_text(encoding='utf-8')) if OSM.exists() else {}
+    for g in resorts:
+        g['snowcard'] = dict(
+            nur_fahrt=bool(re.search(SNOWCARD_NUR_FAHRT, g['name'])),
+            hinweise=[h for m, h in SNOWCARD_HINWEIS.items() if any(re.search(m, x) for x in g['mitglieder'])])
+        g['saison'] = next((zweit[x]['saison'] for x in g['mitglieder'] if zweit.get(x, {}).get('saison')), None)
+        g['skiinfo'] = next((dict(url=zweit[x]['url']) for x in g['mitglieder'] if x in zweit), None)
+        o = osm.get(g['name'], {})
+        g['pisten'], g['huetten'], g['liftzeiten'] = o.get('pisten'), o.get('huetten', []), o.get('liftzeiten')
     points = {(g['id'], k): g[k] for g in resorts for k in ('berg', 'tal') if g[k]}
     weather = safe('Wetter', lambda: wetter(fetch, points))
+    lawine = safe('Lawinenlagebericht', lambda: lawinen(fetch, resorts, heute))
     for g in resorts:
         g['wetter'] = weather.get((g['id'], 'berg'), {})
         g['wetter_tal'] = weather.get((g['id'], 'tal'), {})
+        g['lawine'] = lawine.get(g['id'], {})
     safe('Schneeverlauf', lambda: schneeverlauf(resorts, heute))
     for source, stamp in fetch.alt.items():
         warn.append(f'{source} nicht erreichbar, Stand von {dt.datetime.fromtimestamp(stamp):%d.%m. %H:%M} Uhr')
