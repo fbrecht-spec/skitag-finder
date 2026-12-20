@@ -125,7 +125,7 @@ test('geschlossen nur außerhalb der Saison', () => {
   const saison = { start: '2026-12-01', ende: '2027-04-12' };
   const zuGemeldet = { ...gebiet('a', { zu: true }), saison };
   assert.equal(B.geschlossen(zuGemeldet, TAG), null);  // in der Saison zählt „closed“ nicht
-  assert.match(B.geschlossen({ ...gebiet('b'), saison: { start: '2026-12-26', ende: '2027-03-14' } }, TAG), /beginnt am 26\.12\./);
+  assert.match(B.geschlossen({ ...gebiet('b', { lifte_offen: 0 }), saison: { start: '2026-12-26', ende: '2027-03-14' } }, TAG), /beginnt am 26\.12\./);
   assert.match(B.geschlossen({ ...gebiet('c'), saison }, '2027-04-20'), /endete am 12\.04\./);
   assert.match(B.geschlossen(gebiet('d', { zu: true }), TAG), /Saisonzeiten unbekannt/);
   assert.equal(B.geschlossen({ ...gebiet('f'), saison: { start: '2026-12-25', ende: '2027-03-07' } }, TAG), null);  // Lifte offen vor dem Saisonstart laut skiinfo
