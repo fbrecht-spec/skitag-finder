@@ -115,7 +115,7 @@
       if (tal && tal.tmittel < w.tmittel) hinweise.push('Oben wärmer als im Tal: im Tal ist Nebel möglich');
       if (!r.km_offen) hinweise.push('Offene Kilometer nicht gemeldet, nach Liftzahl eingeordnet');
       if (!r.schnee_max) hinweise.push('Schneehöhe nicht gemeldet, neutral gewertet');
-      if (r.widerspruch) hinweise.push('Snowcard meldet zugleich „geschlossen“, bitte prüfen');
+      if (r.widerspruch) hinweise.push('Snowcard zeigt „geschlossen“, meldet aber offene Lifte (oft nach Liftschluss), bitte prüfen');
       if (r.quelle === 'skiinfo') hinweise.push('Lifte und Schnee laut skiinfo.de, die Snowcard ist älter');
       if (r.summe) hinweise.push(`Lifte und Kilometer aus ${r.summe} Teilgebieten zusammengezählt`);
       for (const h of (g.snowcard && g.snowcard.hinweise) || []) hinweise.push(h);

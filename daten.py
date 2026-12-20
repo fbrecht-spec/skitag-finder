@@ -268,7 +268,8 @@ def saeubern(r, heute):
         r['km'] = None
     if not r['schnee_max']:
         r['schnee_min'] = r['schnee_max'] = None
-    r['zu'] = not r['km_offen'] and (r['lifte_offen'] == 0 or r['status'] == 'closed')
+    # Offene Lifte zählen mehr als der Status: die Snowcard zeigt abends nach Liftschluss oft „closed“
+    r['zu'] = not r['km_offen'] and (r['lifte_offen'] == 0 or (r['status'] == 'closed' and not r['lifte_offen']))
     r['widerspruch'] = r['status'] == 'closed' and not r['zu']
     return r
 

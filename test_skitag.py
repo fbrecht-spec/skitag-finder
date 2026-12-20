@@ -41,10 +41,12 @@ class Berichte(unittest.TestCase):
 
     def test_geschlossen(self):
         self.assertTrue(bericht(lifte='0', km='0')['zu'])
-        self.assertTrue(bericht(status='closed', km='0')['zu'])
+        self.assertTrue(bericht(status='closed', lifte='0', km='0')['zu'])
 
     def test_widerspruch(self):
         r = bericht(status='closed')
+        self.assertTrue(r['widerspruch'] and not r['zu'])
+        r = bericht(status='closed', km='0')  # Steinplatte: „closed“, aber Lifte offen, keine km gemeldet
         self.assertTrue(r['widerspruch'] and not r['zu'])
 
     def test_fehlende_schneehoehe(self):
