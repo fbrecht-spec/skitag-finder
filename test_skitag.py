@@ -135,24 +135,6 @@ class Quellen(unittest.TestCase):
         self.assertNotEqual(daten.bedingungen(text), daten.bedingungen(text.replace('Hungerburgbahn', 'Nordkette')))
 
 
-class Push(unittest.TestCase):
-    def stand(self, neu=25, sonne=.8, regen=0):
-        import benachrichtigen  # noqa
-        morgen = (HEUTE + dt.timedelta(days=1)).isoformat()
-        g = dict(name='A', einstiege=[dict(min=90)], snowcard={}, bericht=dict(stand=HEUTE.isoformat(), zu=False),
-                 wetter={morgen: dict(neu_vorher=neu - 5, neu_tag=5, sonne=sonne, regen=regen)})
-        cfg = dict(verkehr=dict(samstag=1.25, sonntag=1.15, ferien=1.2), ferien=[], push=dict(max_min=150, neuschnee_cm=20, sonne=.6))
-        return dict(heute=HEUTE.isoformat(), gebiete=[g], config=cfg, warnungen=['Lawinenlagebericht nicht verfügbar'])
-
-    def test_nur_stoerung_je_einmal(self):
-        import benachrichtigen
-        from zoneinfo import ZoneInfo
-        jetzt = dt.datetime.combine(HEUTE, dt.time(10), ZoneInfo('Europe/Berlin'))
-        n = benachrichtigen.nachrichten(self.stand(), jetzt, {}, '')
-        self.assertEqual([x[1] for x in n], ['Skitag-Finder: Datenproblem'])  # Pulver nur in der App
-        self.assertEqual(benachrichtigen.nachrichten(self.stand(), jetzt, {k: 'x' for k, *_ in n}, ''), [])
-
-
 class Wetter(unittest.TestCase):
     def test_tageswerte(self):
         zeiten = [f'2026-12-{d:02}T{h:02}:00' for d in range(10, 15) for h in range(24)]

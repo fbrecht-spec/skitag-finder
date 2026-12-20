@@ -9,7 +9,7 @@ Start: Doppelklick auf `Start.command` (oder `python3 app.py`), dann http://127.
 - `app.py`  lokaler Server, aktualisiert alle 30 Minuten im Hintergrund
 - `bauen.py`  erzeugt die Seite zum Veröffentlichen (`python3 bauen.py site`)
 - `osm.py`  erzeugt `osm.json` (Pistenanteile blau/rot/schwarz, Hütten mit Hanglage und nächster Piste, Liftzeiten) aus OpenStreetMap und EU-DEM-Höhen. Von Hand ausführen, etwa einmal pro Saison: `python3 osm.py`
-- `benachrichtigen.py`  Push-Nachrichten über ntfy.sh nur bei Datenproblemen, läuft im Zeitplan auf GitHub. Der Pulveralarm (morgen ab 20 cm Neuschnee und 60 % Sonne in Reichweite, einstellbar in `config.json` unter `pulveralarm`) steht nur oben in der App.
+- Der Pulveralarm (morgen ab 20 cm Neuschnee und 60 % Sonne in Reichweite, einstellbar in `config.json` unter `pulveralarm`) steht nur oben in der App.
 - `sw.js`  Offline-Modus: Seite und letzter Datenstand bleiben auf dem Gerät
 - `.github/workflows/`  Zeitplan: holt alle 30 Minuten Daten und veröffentlicht über GitHub Pages
 - `index.html`  Oberfläche mit Panorama, Wettersymbolen und Karte (alles eingebettet, keine fremden Skripte)
@@ -50,6 +50,3 @@ Die Seite ist für jeden mit der Adresse erreichbar, sie enthält nur öffentlic
 - Schneequalität ist eine Schätzung aus Temperatur, Regen und Neuschnee. Sonnenlage der Hütten: Hangrichtung aus dem Geländemodell.
 - Bewertungen und Preise der Hütten gibt es in keiner offenen Quelle. Die App verlinkt dafür Google Maps.
 
-## Push-Nachrichten
-
-Nur für Datenprobleme. Einmalig die App „ntfy“ auf dem iPhone installieren und den Kanal abonnieren, der im GitHub-Secret `NTFY_TOPIC` steht. Der Kanalname ist das einzige Geheimnis: Wer ihn kennt, kann mitlesen.

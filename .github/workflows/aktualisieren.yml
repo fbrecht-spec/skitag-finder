@@ -34,7 +34,6 @@ jobs:
           path: |
             verlauf.json
             berichte.json
-            gesendet.json
             cache/lang
           key: verlauf-${{ github.run_id }}
           restore-keys: verlauf-
@@ -44,13 +43,6 @@ jobs:
           SKITAG_START: ${{ secrets.SKITAG_START }}
           SKITAG_START_NAME: ${{ secrets.SKITAG_START_NAME }}
         run: python3 bauen.py site
-
-      - name: Push-Nachrichten (Pulveralarm, Störungen)
-        env:
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-          SEITE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
-        run: python3 benachrichtigen.py site/daten.json
-
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
