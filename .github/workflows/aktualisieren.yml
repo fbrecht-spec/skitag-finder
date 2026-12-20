@@ -35,6 +35,7 @@ jobs:
             verlauf.json
             berichte.json
             cache/lang
+            cache/wetter
           key: verlauf-${{ github.run_id }}
           restore-keys: verlauf-
 

@@ -78,7 +78,9 @@ class Abruf:
 
     def __call__(self, url, ttl, quelle, pause=0, dauer=25):
         # Langlebiges (Orte, Fahrzeiten) getrennt von Kurzlebigem, damit nur Ersteres aufbewahrt werden kann
-        path = CACHE / ('lang' if ttl >= 86400 else 'kurz') / hashlib.sha1(url.encode()).hexdigest()
+        # Wetter eigens, damit es auf GitHub zwischen den Läufen erhalten bleibt (Open-Meteo-Tageslimit)
+        ordner = 'lang' if ttl >= 86400 else 'wetter' if quelle == 'Wetter' else 'kurz'
+        path = CACHE / ordner / hashlib.sha1(url.encode()).hexdigest()
         if path.exists() and time.time() - path.stat().st_mtime < ttl:
             return path.read_text(encoding='utf-8')
         time.sleep(pause)
@@ -245,7 +247,8 @@ def wetter(fetch, points):
             elevation=','.join(str(p[2]) if p[2] is not None else 'nan' for p in part),
             timezone='Europe/Berlin', past_days=3, forecast_days=TAGE,
             hourly='temperature_2m,wind_gusts_10m,precipitation,rain,snowfall,sunshine_duration,visibility,cloud_cover_low'), safe=',')
-        data = json.loads(fetch(url, 3600, 'Wetter'))
+        # 160 Punkte über 19 Tage zählen bei Open-Meteo als etwa 320 Abrufe: alle 2 Stunden bleibt unter 10.000 am Tag
+        data = json.loads(fetch(url, 2 * 3600 - 300, 'Wetter'))
         for key, j in zip(keys[n:n + 60], data if isinstance(data, list) else [data]):
             out[key] = tageswerte(j['hourly'], round(j['elevation']))
     return out
