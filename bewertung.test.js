@@ -133,3 +133,13 @@ test('geschlossen nur außerhalb der Saison', () => {
   const x = liste([zuGemeldet]);
   assert.deepEqual(x.treffer.map(t => t.id), ['a']);
 });
+
+test('Favoriten gelten immer als geöffnet', () => {
+  const cfg = { ...CONFIG, favoriten: ['Gz', 'Gl'] };
+  const zu = { ...gebiet('z', { zu: true, lifte_offen: 0 }), saison: { start: '2027-01-10', ende: '2027-03-01' } };
+  const leer = gebiet('l', { lifte_offen: null, lifte: null, km_offen: null });
+  const x = B.rangliste({ gebiete: [zu, leer] }, TAG, B.PROFILE.ausgewogen, 300, 0, cfg);
+  assert.deepEqual(x.treffer.map(t => t.id).sort(), ['l', 'z']);
+  assert.ok(x.treffer.find(t => t.id === 'l').hinweise.some(h => h.includes('Favorit')));
+  assert.equal(B.rangliste({ gebiete: [zu] }, TAG, B.PROFILE.ausgewogen, 300, 0, CONFIG).treffer.length, 0);
+});

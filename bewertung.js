@@ -58,7 +58,8 @@
   }
 
   // Geschlossen nur außerhalb der Saison. Ohne bekannte Saison gilt die Meldung der Snowcard.
-  function geschlossen(g, datum) {
+  function geschlossen(g, datum, favoriten = []) {
+    if (favoriten.includes(g.name)) return null;  // deine Favoriten gelten immer als geöffnet
     const s = g.saison, kurz = iso => `${iso.slice(8)}.${iso.slice(5, 7)}.`;
     if (s) {
       const laeuft = g.bericht && g.bericht.lifte_offen > 0;  // offene Lifte: die Saison hat schon begonnen
@@ -69,13 +70,13 @@
     return g.bericht && g.bericht.zu ? 'als geschlossen gemeldet (Saisonzeiten unbekannt)' : null;
   }
 
-  function ausschluss(g, w, minuten, groesse, maxMin, minKm, mix = 'alle', datum = null) {
+  function ausschluss(g, w, minuten, groesse, maxMin, minKm, mix = 'alle', datum = null, favoriten = []) {
     const r = g.bericht;
     if (g.snowcard && g.snowcard.nur_fahrt) return 'Snow Card gilt hier nur für Berg- und Talfahrt';
     if (!g.einstiege.length) return 'keine Fahrzeit bekannt';
     if (!w) return 'keine Wetterdaten';
     if (!r) return 'kein aktueller Bericht';
-    const zu = geschlossen(g, datum);
+    const zu = geschlossen(g, datum, favoriten);
     if (zu) return zu;
     if (groesse == null) return r.lifte_offen === 0 ? 'Snowcard meldet keine offenen Lifte' : 'keine Angaben zu offenen Liften und Pisten';
     if (minuten > maxMin) return `zu weit (${minuten} min)`;
@@ -109,8 +110,10 @@
       if (nur.length && !nur.includes(g.id)) continue;
       const w = g.wetter[datum], r = g.bericht;
       const minuten = g.einstiege.length ? Math.round(g.einstiege[0].min * faktor) : null;
-      const groesse = r ? (r.km_offen || (r.lifte_offen ? r.lifte_offen * KM_JE_LIFT : null)) : null;
-      const grund = ausschluss(g, w, minuten, groesse, maxMin, minKm, mix, datum);
+      const fav = (config.favoriten || []).includes(g.name);
+      let groesse = r ? (r.km_offen || (r.lifte_offen ? r.lifte_offen * KM_JE_LIFT : null)) : null;
+      if (fav && r && groesse == null) groesse = r.km || (r.lifte || 6) * KM_JE_LIFT;  // Favorit ohne Liftmeldung: als geöffnet angenommen
+      const grund = ausschluss(g, w, minuten, groesse, maxMin, minKm, mix, datum, config.favoriten || []);
       if (grund) { raus.push({ id: g.id, name: g.name, pos: g.berg, grund }); continue; }
       const neu = (w.neu_vorher || 0) + w.neu_tag;
       const teile = {
@@ -128,6 +131,7 @@
       if (tal && tal.tmittel < w.tmittel) hinweise.push('Oben wärmer als im Tal: im Tal ist Nebel möglich');
       if (!r.km_offen) hinweise.push('Offene Kilometer nicht gemeldet, nach Liftzahl eingeordnet');
       if (!r.schnee_max) hinweise.push(w.schnee_modell != null ? `Schneehöhe nicht gemeldet; Wettermodell: etwa ${Math.round(w.schnee_modell)} cm ohne Kunstschnee, oft zu niedrig. Neutral gewertet` : 'Schneehöhe nicht gemeldet, neutral gewertet');
+      if (fav && r.lifte_offen == null) hinweise.push('Offene Lifte nicht gemeldet, als Favorit trotzdem als geöffnet gewertet');
       if (r.widerspruch) hinweise.push('Snowcard zeigt „geschlossen“, meldet aber offene Lifte (oft nach Liftschluss), bitte prüfen');
       if (r.quelle === 'skiinfo') hinweise.push('Lifte und Schnee laut skiinfo.de, die Snowcard ist älter');
       if (r.summe) hinweise.push(`Lifte und Kilometer aus ${r.summe} Teilgebieten zusammengezählt`);
@@ -183,7 +187,7 @@
     const f = verkehrsfaktor(datum, stand.config), out = [];
     for (const g of stand.gebiete) {
       const r = g.bericht, w = g.wetter[datum];
-      if (!r || !w || !g.einstiege.length || geschlossen(g, datum) || (g.snowcard || {}).nur_fahrt || !r.stand) continue;
+      if (!r || !w || !g.einstiege.length || geschlossen(g, datum, stand.config.favoriten || []) || (g.snowcard || {}).nur_fahrt || !r.stand) continue;
       if ((Date.parse(heute) - Date.parse(r.stand)) / 864e5 > 3) continue;
       const minuten = Math.round(g.einstiege[0].min * f), neu = (w.neu_vorher || 0) + w.neu_tag;
       if (minuten <= maxMin && neu >= regel.neuschnee_cm && w.sonne >= regel.sonne && (w.regen || 0) < 1)

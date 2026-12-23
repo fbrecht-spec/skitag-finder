@@ -151,6 +151,11 @@ footer{padding:24px 0 40px}
 .pulver{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;cursor:pointer;margin:14px 0;padding:12px 16px;border-radius:16px;color:#fff;font:inherit;
   background:linear-gradient(120deg,#5b5bd6,#2b8be0 55%,#5ab8ea);box-shadow:0 6px 18px rgba(43,139,224,.3)}
 .pulver .icon{width:28px;height:28px;flex:none}.pulver b{font-size:1.02rem}.pulver small{display:block;opacity:.92;font-size:.85rem}
+.wkarte{margin-top:16px}.wkarte svg{width:100%;height:auto;display:block}
+.wkarte .stunde{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}
+.wkarte text{font-size:9px;font-weight:700;fill:var(--text);paint-order:stroke;stroke:var(--card);stroke-width:3px;text-anchor:middle}
+.knopf-neu{border:0;background:rgba(255,255,255,.22);color:inherit;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.knopf-neu[aria-busy="true"] .icon{animation:dreh 1s linear infinite}@keyframes dreh{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -192,7 +197,7 @@ footer{padding:24px 0 40px}
     <div class="fall" id="fall"></div>
   </div>
   <div class="breite">
-    <div class="leiste"><h1><svg class="icon" aria-hidden="true"><use href="#i-berg"/></svg>Skitag-Finder</h1><div id="stand" role="status">Lade aktuelle Daten …</div></div>
+    <div class="leiste"><h1><svg class="icon" aria-hidden="true"><use href="#i-berg"/></svg>Skitag-Finder</h1><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div id="stand" role="status">Lade aktuelle Daten …</div><button class="knopf-neu" id="neu" type="button" aria-label="Daten aktualisieren"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>Aktualisieren</button></div></div>
     <div class="sieger" id="sieger"></div>
   </div>
 </header>
@@ -215,6 +220,10 @@ footer{padding:24px 0 40px}
       <svg id="karte" viewBox="0 0 400 318"><path d="M61 131L58 141L62 146L63 155L58 159L58 165L53 166L44 180L23 188L30 191L26 193L29 198L26 202L30 210L18 224L21 230L16 236L21 243L13 254L15 260L21 270L31 266L32 253L42 255L41 250L46 242L52 240L57 245L57 248L65 252L63 268L74 270L73 272L89 264L102 275L97 281L105 280L118 286L137 286L139 278L144 275L143 269L147 262L146 257L155 252L155 247L176 241L187 247L197 238L205 243L217 237L233 246L256 233L284 225L278 202L281 192L277 187L281 180L286 183L297 178L302 180L306 174L317 179L329 176L333 174L331 167L334 162L344 163L352 154L351 149L360 146L350 132L356 126L354 124L343 121L343 116L333 117L325 107L325 103L301 106L299 103L301 94L288 102L294 121L270 120L268 117L247 121L246 126L218 123L214 126L210 139L192 138L185 147L189 152L178 151L169 162L163 162L167 156L161 155L149 162L130 161L131 155L124 147L125 145L116 145L116 141L122 139L119 134L104 139L92 130L80 128L76 135L61 131ZM283 239L284 247L289 252L286 257L292 258L295 265L299 261L306 266L308 271L304 276L305 283L314 284L318 296L342 308L359 307L359 298L363 298L363 291L379 289L387 284L391 286L395 282L379 267L378 257L366 248L363 241L370 232L362 231L357 222L336 210L315 212L313 218L296 228L294 235L283 239Z" fill="var(--land)" stroke="var(--card)" stroke-width="1.500"/><g id="orte"></g><g id="pins"></g></svg>
       <div id="kartentext" aria-live="polite"></div>
       <div class="legende"><span class="top">ab 80 Punkte</span><span class="gut">ab 65</span><span class="ok">ab 50</span><span class="mau">darunter</span><span style="--f:var(--muted)">nicht gewertet</span></div>
+      <div class="wkarte" id="wkarteBox" hidden><h2 style="font-size:1.05rem;margin:0 0 4px">Wetterkarte Österreich</h2><div class="muted" id="wkarteTag" style="font-size:.85rem"></div>
+        <div class="stunde" id="wkarteStunden" role="group" aria-label="Uhrzeit"></div>
+        <svg id="wkarte" viewBox="0 0 400 206" role="img" aria-label="Wetter in Österreich"><path d="M51 113L50 117L52 119L52 122L50 124L50 126L48 127L45 132L40 135L37 134L39 131L38 130L40 126L37 125L37 127L34 127L33 128L32 124L33 123L33 120L32 121L30 118L28 119L28 117L26 116L27 114L24 115L22 114L22 115L19 114L19 111L18 110L16 110L15 115L12 115L6 114L6 117L7 120L11 121L10 122L10 124L11 125L11 127L8 128L7 131L4 135L6 137L5 138L7 139L6 142L9 144L9 145L9 147L9 149L8 149L8 150L12 150L20 154L22 153L21 154L23 156L21 158L22 160L29 162L31 165L33 165L33 167L40 165L40 163L40 160L44 161L44 159L45 158L46 156L48 155L50 157L50 158L53 160L52 164L52 166L56 166L56 167L62 164L67 168L65 171L68 170L70 172L71 171L73 173L75 172L80 173L81 170L83 168L83 166L84 163L84 162L85 160L87 160L87 158L90 158L95 156L97 156L100 158L103 154L107 156L111 154L113 156L115 155L117 157L126 152L140 148L142 150L141 151L140 153L138 153L136 154L137 156L137 158L139 160L137 161L140 162L141 165L142 163L144 164L146 167L144 169L145 171L148 172L150 176L159 181L165 181L167 183L170 182L172 183L173 184L174 185L185 185L190 186L193 189L197 189L200 187L203 188L207 188L208 189L210 189L210 190L213 190L222 192L228 191L232 194L235 193L238 195L240 198L246 197L249 198L254 197L255 199L256 199L259 198L261 202L262 202L262 198L268 196L269 193L269 194L270 192L274 192L274 189L276 185L279 185L279 184L281 183L282 185L285 181L290 181L295 182L304 181L306 182L307 184L309 184L311 182L311 180L313 178L315 179L316 178L316 177L322 178L326 176L330 177L336 181L336 177L334 176L333 174L334 168L337 167L341 164L343 162L344 159L345 160L347 158L348 158L349 154L350 155L351 155L352 154L356 156L360 155L358 153L356 153L361 151L358 149L358 148L361 145L360 144L357 144L357 141L355 140L357 137L356 136L358 136L359 134L358 130L356 128L357 128L358 126L357 124L359 124L359 126L360 124L363 124L368 121L368 119L367 117L369 116L370 114L368 112L368 109L367 108L363 108L356 105L357 104L357 102L358 103L360 102L362 101L362 98L365 97L371 99L372 103L376 103L378 100L379 103L390 101L389 100L388 95L389 94L386 90L389 89L391 85L390 84L391 82L390 82L393 79L391 77L390 78L388 77L390 76L389 75L389 74L389 73L390 72L388 69L386 69L384 66L382 62L383 59L380 58L380 56L380 55L377 53L377 51L377 50L378 48L377 45L380 42L381 42L381 41L382 40L383 38L382 36L382 33L381 32L381 29L380 25L375 26L371 24L369 24L368 20L364 20L362 18L361 19L358 18L356 21L353 24L352 23L351 24L339 23L334 20L331 19L332 17L329 16L329 16L329 15L326 14L326 13L323 13L321 15L318 15L314 11L309 10L307 7L305 7L302 5L299 5L297 4L296 7L294 7L291 8L292 7L291 4L286 4L286 3L284 2L283 3L283 4L282 6L283 11L282 13L282 16L281 16L281 20L282 21L281 22L277 20L273 21L273 24L269 27L268 30L269 34L268 35L266 35L265 34L264 34L263 32L261 34L258 33L256 30L255 31L255 32L254 35L252 35L252 36L250 36L249 38L246 35L235 34L236 33L234 33L235 32L233 31L235 30L235 28L224 21L222 25L224 26L223 27L223 33L222 34L222 36L220 38L220 37L218 40L207 35L205 37L203 37L204 41L203 45L203 47L202 51L198 55L194 57L190 57L182 60L179 64L174 64L170 70L169 70L169 74L173 78L175 82L178 84L181 91L177 97L178 97L176 100L180 102L182 100L185 103L186 107L184 110L185 111L183 111L184 112L183 115L183 116L183 118L181 120L180 118L179 119L176 117L173 114L171 113L170 111L172 109L169 106L170 104L169 105L167 104L161 104L159 107L156 108L153 104L152 102L149 103L147 102L143 104L142 102L144 100L143 99L140 101L138 102L140 109L131 109L130 108L123 109L122 111L111 110L111 111L110 111L108 116L105 117L102 116L99 119L100 120L101 121L96 121L94 123L94 124L93 125L91 125L92 123L90 122L86 124L85 125L78 125L78 122L75 119L76 119L72 118L73 117L75 116L73 114L68 116L66 114L63 114L63 113L59 112L57 115L51 113Z" fill="var(--land)" stroke="var(--line)" stroke-width="1"/><g id="wkarteOrte"></g></svg>
+        <div class="muted" style="font-size:.75rem">Wetter im Tal laut Open-Meteo, Berge können anders sein.</div></div>
     </aside>
   </div>
   <footer class="muted">Nur Gebiete der Snow Card Tirol. Lifte, Pisten, Schneehöhe: Snow Card Tirol (iSKI), ersatzweise skiinfo.de. Wetter, Neuschnee, Sicht: Open-Meteo (Modellwerte am Berg). Lawinenwarnstufe: Lawinenwarndienst Tirol (avalanche.report). Pistenanteile, Hütten, Lifte und Karte: © OpenStreetMap-Mitwirkende, Höhen: OpenTopoData (EU-DEM). Fahrzeit: OSRM, ohne Verkehr. Schneequalität und Sonnenlage der Hütten sind Schätzungen.</footer>
@@ -258,7 +267,10 @@ async function holen() {
     const res = await fetch('daten.json', { cache: 'no-store' });
     const json = await res.json();
     if (!res.ok) throw new Error(json.fehler);
-    stand = json; rechnen();
+    stand = json;
+    // Deine Bergfex-Favoriten einmalig als Favoriten markieren
+    if (!ein.favStart && json.config.favoriten) { ein.fav = [...new Set([...ein.fav, ...json.config.favoriten.filter(n => json.gebiete.some(g => g.id === n))])]; ein.favStart = true; merken(); }
+    rechnen();
   } catch (err) {
     $('stand').textContent = stand ? 'Aktualisieren fehlgeschlagen, es gilt der letzte Stand.'
       : err instanceof TypeError || err instanceof SyntaxError ? 'Keine Daten erreichbar. Bitte Internetverbindung prüfen.' : err.message;
@@ -397,6 +409,22 @@ function tagebuchZeigen() {
   <p class="muted" style="font-size:.8rem">Das Tagebuch bleibt auf diesem Gerät.</p>`;
 }
 
+let wStunde = 12;
+function wetterkarte() {
+  const k = stand?.karte, tag = k?.tage[datum];
+  $('wkarteBox').hidden = !tag;
+  if (!tag) return;
+  $('wkarteTag').textContent = tagText(datum, { weekday: 'long', day: 'numeric', month: 'long' }) + `, ${wStunde}:00 Uhr`;
+  $('wkarteStunden').innerHTML = [10, 11, 12, 13, 14, 15].map(h => `<button class="pille klein" data-wstunde="${h}" aria-pressed="${h === wStunde}">${h} Uhr</button>`).join('');
+  const WX = lon => (lon - 9.45) * 51, WY = lat => (49.05 - lat) * 75.6;
+  $('wkarteOrte').innerHTML = k.orte.map(([n, lon, lat], i) => {
+    const w = tag[i][wStunde - 10];
+    if (!w) return '';
+    const x = WX(lon), y = WY(lat);
+    return `<g><title>${esc(n)}: ${WETTER[w[0]]}, ${w[1]} °C</title><use href="#w-${w[0]}" x="${x - 11}" y="${y - 16}" width="22" height="22"/><text x="${x}" y="${y + 15}">${w[1]}°</text></g>`;
+  }).join('');
+}
+
 const X = lon => (lon - 10) * 400 / 3, Y = lat => (48.22 - lat) * 196.6;
 function landkarte({ treffer, raus }) {
   const p = treffer.filter(t => t.pos).map(t => ({ t, x0: X(t.pos[0]), y0: Y(t.pos[1]), x: X(t.pos[0]), y: Y(t.pos[1]) }));
@@ -483,7 +511,7 @@ function zeigen() {
   $('rausBox').hidden = !tag.raus.length;
   $('rausTitel').textContent = `${tag.raus.length} Gebiete nicht gewertet`;
   $('raus').innerHTML = tag.raus.map(x => `<li>${esc(x.name)}: ${esc(x.grund)}${x.ausgeblendet ? ` <button class="pille klein" data-ein="${esc(x.id)}">Wieder anzeigen</button>` : ''}</li>`).join('');
-  landkarte(tag); aktiv(null);
+  landkarte(tag); aktiv(null); wetterkarte();
 
   document.querySelectorAll('[data-det]').forEach(d => d.open = offen.has(d.dataset.det));
   if (fv !== undefined && !document.contains(f)) document.querySelector(`[data-${fk}="${CSS.escape(fv)}"]`)?.focus({ preventScroll: true });
@@ -520,8 +548,10 @@ document.addEventListener('click', e => {
   const punkt = e.target.closest('.punkt');
   if (punkt) return void ($('kartentext').textContent = punkt.dataset.text);
   const b = e.target.closest('button');
+  if (b?.id === 'neu') return neuLaden();
   if (!b || !daten) return;
-  const { tag, profil, fav, aus, sort, nurfav, ein: zurueck, tb, tbid, tbweg, vorschlag } = b.dataset;
+  const { tag, profil, fav, aus, sort, nurfav, ein: zurueck, tb, tbid, tbweg, vorschlag, wstunde } = b.dataset;
+  if (wstunde) { wStunde = +wstunde; return wetterkarte(); }
   if (tb) {
     const t = daten.tag.treffer.find(x => x.id === tbid);
     tagebuch = tagebuch.filter(x => !(x.datum === datum && x.id === tbid));
@@ -564,6 +594,11 @@ document.addEventListener('toggle', e => {
   const d = e.target;
   if (d.open && d.dataset?.det?.startsWith('h-')) { const t = daten?.tag.treffer.find(x => 'h-' + x.id === d.dataset.det); if (t) googleLaden(t); }
 }, true);
+async function neuLaden() {
+  const k = $('neu'); k.setAttribute('aria-busy', 'true'); k.disabled = true;
+  await holen(); await new Promise(r => setTimeout(r, 400));
+  k.removeAttribute('aria-busy'); k.disabled = false;
+}
 holen();
 // Offline: Seite und letzter Datenstand bleiben auf dem Gerät
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});

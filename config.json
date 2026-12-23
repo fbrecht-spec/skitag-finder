@@ -28,5 +28,31 @@
  "pulveralarm": {
   "neuschnee_cm": 20,
   "sonne": 0.6
- }
+ },
+ "favoriten": [
+  "Kühtai",
+  "Lermoos-Grubigstein",
+  "Ski Juwel",
+  "Stubaier Gletscher",
+  "Hochalmlifte Christlum - Achenkirch",
+  "Mayrhofen / Tux",
+  "Rosshütte - Seefeld in Tirol",
+  "Kappl",
+  "SkiWelt",
+  "Sölden",
+  "Hochzillertal-Hochfügen",
+  "Karwendel-Bergbahn - Pertisau",
+  "Rofan Seilbahn - Maurach",
+  "Axamer Lizum",
+  "St. Johann in Tirol",
+  "Hintertuxer Gletscher",
+  "Kössen",
+  "Zillertal Arena",
+  "Spieljochbahn Fügen",
+  "Ischgl - Silvretta Arena",
+  "Schlick 2000",
+  "Ehrwalder Alm",
+  "Steinplatte - Winklmoosalm",
+  "Kitzbühel (KitzSki)"
+ ]
 }

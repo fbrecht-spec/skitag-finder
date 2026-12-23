@@ -102,6 +102,30 @@ class Verbund(unittest.TestCase):
         zwei = daten.verbund_bericht([r(11, 12, 36), r(20, 25, 48)])
         self.assertEqual(zwei['lifte'], 37)
 
+    def test_verbund_quellen(self):
+        def r(offen, gesamt, km, stand='2026-12-22'):
+            return daten.saeubern(dict(lifte_offen=offen, lifte=gesamt, km_offen=km, km=km and km * 2, status='open',
+                                       stand=stand, schnee_min=None, schnee_max=None, letzter_schneefall=None), '2026-12-23')
+        orte = [dict(name=n) for n in 'abc']
+        karte = dict(a=r(14, 14, 31), b=r(19, 20, 44), c=r(11, 15, 25))
+        info = dict(a=r(76, 81, None), b=r(76, 81, None), c=r(76, 81, None))
+        self.assertEqual(daten.verbund_quellen(orte, karte, info)['lifte'], 49)  # alle Orte gemeldet: Snowcard-Summe
+        self.assertEqual(daten.verbund_quellen(orte, dict(a=karte['a']), info)['lifte'], 81)  # nur ein Ort: skiinfo
+        mayr = daten.verbund_bericht([r(3, 5, 0), r(7, 7, 0), r(26, 27, 56), r(8, 8, 0)])
+        self.assertEqual(mayr['lifte'], 47)  # 27 Lifte sind nicht „das Ganze“, sondern ein Teil
+
+    def test_skiinfo_ganzes_gebiet_nicht_addieren(self):
+        def r(offen, gesamt, km, quelle='snowcard', stand='2026-12-22'):
+            return dict(lifte_offen=offen, lifte=gesamt, km_offen=km, km=km and km * 2, zu=False, widerspruch=False,
+                        stand=stand, quelle=quelle)
+        teile = [r(14, 14, 31), r(19, 20, 44), r(11, 15, 25, stand='2026-12-20')]
+        ganz = [r(76, 81, None, 'skiinfo', '2026-12-23'), r(76, 81, None, 'skiinfo', '2026-12-23')]
+        x = daten.verbund_bericht(teile + ganz)
+        self.assertEqual((x['lifte_offen'], x['lifte'], x['km_offen']), (44, 49, 100))  # Snowcard-Summe mit km
+        ohne_km = [dict(t, km_offen=None) for t in teile]
+        self.assertEqual(daten.verbund_bericht(ohne_km + ganz)['lifte'], 81)  # dann das ganze Gebiet von skiinfo
+        self.assertEqual(daten.verbund_bericht(ganz)['lifte'], 81)
+
     def test_zuordnung(self):
         self.assertEqual([daten.verbund(n) for n in ('Westendorf - SkiWelt', 'Hochfügen', 'Kitzbühel', 'Sölden', 'Gerlosstein')],
                          ['SkiWelt', 'Hochzillertal-Hochfügen', 'Kitzbühel (KitzSki)', None, None])
@@ -161,7 +185,7 @@ class Server(unittest.TestCase):
     def test_veroeffentlichung_enthaelt_keine_startkoordinaten(self):
         text = json.dumps(app.veroeffentlichen(self.stand()))
         self.assertNotIn(str(daten.START[0]), text)
-        self.assertEqual(sorted(app.veroeffentlichen(self.stand())['config']), ['ferien', 'pulveralarm', 'start_name', 'verkehr'])
+        self.assertEqual(sorted(app.veroeffentlichen(self.stand())['config']), ['favoriten', 'ferien', 'pulveralarm', 'start_name', 'verkehr'])
 
     def test_lager_behaelt_alten_stand_bei_ausfall(self):
         alt = dict(self.stand(), geladen=0)
