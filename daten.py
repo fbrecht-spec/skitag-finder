@@ -258,36 +258,6 @@ def wetter(fetch, points):
     return out
 
 
-# --- Wetterkarte Österreich: Stundenwetter 10 bis 15 Uhr an festen Orten -----------------------------------
-KARTE_ORTE = [('Bregenz', 9.75, 47.50), ('Bludenz', 9.82, 47.15), ('Reutte', 10.72, 47.49), ('Landeck', 10.57, 47.14),
-              ('Sölden', 11.01, 46.97), ('Innsbruck', 11.39, 47.27), ('Mayrhofen', 11.86, 47.17), ('Kitzbühel', 12.39, 47.45),
-              ('Lienz', 12.77, 46.83), ('Zell am See', 12.80, 47.32), ('Salzburg', 13.04, 47.80), ('Bischofshofen', 13.22, 47.42),
-              ('Spittal', 13.50, 46.80), ('Tamsweg', 13.81, 47.13), ('Bad Ischl', 13.62, 47.71), ('Schladming', 13.69, 47.39),
-              ('Villach', 13.85, 46.61), ('Klagenfurt', 14.31, 46.62), ('Linz', 14.29, 48.31), ('Steyr', 14.42, 48.04),
-              ('Freistadt', 14.50, 48.51), ('Judenburg', 14.66, 47.17), ('Leoben', 15.09, 47.38), ('Graz', 15.44, 47.07),
-              ('Zwettl', 15.17, 48.60), ('St. Pölten', 15.63, 48.20), ('Mariazell', 15.32, 47.77), ('Leibnitz', 15.54, 46.78),
-              ('Wr. Neustadt', 16.24, 47.81), ('Wien', 16.37, 48.21), ('Hollabrunn', 16.08, 48.56), ('Eisenstadt', 16.52, 47.85),
-              ('Oberwart', 16.20, 47.29), ('Mistelbach', 16.57, 48.57)]
-
-
-def wetterkarte(fetch):
-    """{orte: [[Name, lon, lat]], tage: {Datum: [[[Symbol, Temperatur] je Stunde 10 bis 15] je Ort]}}"""
-    url = 'https://api.open-meteo.com/v1/forecast?' + urlencode(dict(
-        latitude=','.join(str(o[2]) for o in KARTE_ORTE), longitude=','.join(str(o[1]) for o in KARTE_ORTE),
-        timezone='Europe/Berlin', forecast_days=TAGE, hourly='temperature_2m,sunshine_duration,rain,snowfall'), safe=',')
-    data = json.loads(fetch(url, 2 * 3600 - 300, 'Wetter'))
-    tage = {}
-    for n, j in enumerate(data):
-        h = j['hourly']
-        for i, t in enumerate(h['time']):
-            if not 10 <= int(t[11:13]) <= 15 or None in (h['temperature_2m'][i], h['sunshine_duration'][i]):
-                continue
-            tag = tage.setdefault(t[:10], [[None] * 6 for _ in KARTE_ORTE])
-            tag[n][int(t[11:13]) - 10] = [symbol(h['sunshine_duration'][i] / 3600, h['rain'][i] or 0, h['snowfall'][i] or 0, .1),
-                                          round(h['temperature_2m'][i])]
-    return dict(orte=[[o[0], o[1], o[2]] for o in KARTE_ORTE], tage=tage)
-
-
 def saeubern(r, heute):
     """Plausibilitätsregeln für einen Snowcard-Bericht. Unklare Werte werden None, nie geschätzt."""
     r = dict(r)
@@ -673,5 +643,4 @@ def laden():
     safe('Schneeverlauf', lambda: schneeverlauf(resorts, heute))
     for source, stamp in fetch.alt.items():
         warn.append(f'{source} nicht erreichbar, Stand von {dt.datetime.fromtimestamp(stamp):%d.%m. %H:%M} Uhr')
-    karte = safe('Wetterkarte', lambda: wetterkarte(fetch)) or None
-    return dict(heute=heute, geladen=time.time(), warnungen=warn, gebiete=resorts, karte=karte)
+    return dict(heute=heute, geladen=time.time(), warnungen=warn, gebiete=resorts)
